@@ -83,4 +83,44 @@ class AuthService
             'message' => 'Inscription réussie ! Vous pouvez maintenant vous connecter.'
         ];
     }
+
+    public function login(string $email, string $password): array
+    {
+        $email = trim($email);
+
+        if ($email === '' || $password === '') {
+            return [
+                'success' => false,
+                'message' => 'Veuillez remplir tous les champs.'
+            ];
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return [
+                'success' => false,
+                'message' => 'Adresse email invalide.'
+            ];
+        }
+
+        $user = $this->userRepository->findByEmail($email);
+
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            return [
+                'success' => false,
+                'message' => 'Email ou mot de passe incorrect.'
+            ];
+        }
+
+        return [
+            'success' => true,
+            'message' => 'Connexion réussie.',
+            'user' => [
+                'id' => $user['id'],
+                'nom' => $user['nom'],
+                'prenom' => $user['prenom'],
+                'email' => $user['email'],
+                'role' => $user['role']
+            ]
+        ];
+    }
 }
