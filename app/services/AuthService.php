@@ -68,19 +68,17 @@ class AuthService
                 $passwordHash
             );
         } catch (PDOException $e) {
-            if (str_contains($e->getMessage(), 'UNIQUE constraint failed')) {
-                return [
-                    'success' => false,
-                    'message' => 'Cette adresse email est déjà utilisée.'
-                ];
-            }
+            error_log($e->getMessage());
 
-            throw $e;
+            return [
+                'success' => false,
+                'message' => 'Impossible de créer le compte pour le moment.'
+            ];
         }
 
         return [
             'success' => true,
-            'message' => 'Inscription réussie ! Vous pouvez maintenant vous connecter.'
+            'message' => 'Inscription réussie. Vous pouvez maintenant vous connecter.'
         ];
     }
 
@@ -98,13 +96,16 @@ class AuthService
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return [
                 'success' => false,
-                'message' => 'Adresse email invalide.'
+                'message' => 'Email ou mot de passe incorrect.'
             ];
         }
 
         $user = $this->userRepository->findByEmail($email);
 
-        if (!$user || !password_verify($password, $user['password_hash'])) {
+        if (
+            !$user ||
+            !password_verify($password, $user['password_hash'])
+        ) {
             return [
                 'success' => false,
                 'message' => 'Email ou mot de passe incorrect.'

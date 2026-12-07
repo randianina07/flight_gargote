@@ -12,14 +12,28 @@ class AuthController
     public function showRegister(): void
     {
         Flight::render('auth/register.php', [
-            'error' => null,
-            'success' => null,
-            'old' => []
+            'error' => $_SESSION['flash_error'] ?? null,
+            'success' => $_SESSION['flash_success'] ?? null,
+            'old' => [],
+            'csrfToken' => csrfToken()
         ]);
+
+        unset($_SESSION['flash_error'], $_SESSION['flash_success']);
     }
 
     public function register(): void
     {
+        if (!verifyCsrfToken()) {
+            http_response_code(419);
+            Flight::render('auth/register.php', [
+                'error' => 'Le formulaire a expiré. Veuillez réessayer.',
+                'success' => null,
+                'old' => [],
+                'csrfToken' => csrfToken()
+            ]);
+            return;
+        }
+
         $data = Flight::request()->data->getData();
 
         $result = $this->authService->register($data);
@@ -31,20 +45,34 @@ class AuthController
                 'nom' => $data['nom'] ?? '',
                 'prenom' => $data['prenom'] ?? '',
                 'email' => $data['email'] ?? ''
-            ]
+            ],
+            'csrfToken' => csrfToken()
         ]);
     }
 
     public function showLogin(): void
     {
         Flight::render('auth/login.php', [
-            'error' => null,
-            'old' => []
+            'error' => $_SESSION['flash_error'] ?? null,
+            'old' => [],
+            'csrfToken' => csrfToken()
         ]);
+
+        unset($_SESSION['flash_error']);
     }
 
     public function login(): void
     {
+        if (!verifyCsrfToken()) {
+            http_response_code(419);
+            Flight::render('auth/login.php', [
+                'error' => 'Le formulaire a expiré. Veuillez réessayer.',
+                'old' => [],
+                'csrfToken' => csrfToken()
+            ]);
+            return;
+        }
+
         $data = Flight::request()->data->getData();
 
         $result = $this->authService->login(
@@ -57,7 +85,8 @@ class AuthController
                 'error' => $result['message'],
                 'old' => [
                     'email' => $data['email'] ?? ''
-                ]
+                ],
+                'csrfToken' => csrfToken()
             ]);
             return;
         }
@@ -66,11 +95,19 @@ class AuthController
 
         $_SESSION['user'] = $result['user'];
 
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
         Flight::redirect('/dashboard');
     }
 
     public function logout(): void
     {
+        if (!verifyCsrfToken()) {
+            http_response_code(419);
+            echo 'Requête invalide.';
+            return;
+        }
+
         $_SESSION = [];
 
         if (ini_get('session.use_cookies')) {

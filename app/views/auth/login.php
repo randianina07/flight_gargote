@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Connexion - Gargote</title>
 
     <style>
@@ -27,9 +25,7 @@
             box-shadow: 0 3px 12px #ccc;
         }
 
-        h2 {
-            text-align: center;
-        }
+        h2 { text-align: center; }
 
         label {
             display: block;
@@ -53,6 +49,11 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
         .error {
             padding: 10px;
             color: #b00020;
@@ -74,7 +75,13 @@
         </p>
     <?php endif; ?>
 
-    <form method="POST" action="/login">
+    <form method="POST" action="/login" id="loginForm">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
+        >
 
         <label>Email</label>
 
@@ -83,6 +90,7 @@
             name="email"
             value="<?= htmlspecialchars($old['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
             required
+            autocomplete="email"
         >
 
         <label>Mot de passe</label>
@@ -91,9 +99,12 @@
             type="password"
             name="password"
             required
+            autocomplete="current-password"
         >
 
-        <button type="submit">Se connecter</button>
+        <button type="submit" id="loginButton">
+            Se connecter
+        </button>
 
     </form>
 
@@ -103,6 +114,15 @@
     </p>
 
 </div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function () {
+    const button = document.getElementById('loginButton');
+
+    button.disabled = true;
+    button.textContent = 'Connexion en cours...';
+});
+</script>
 
 </body>
 </html>

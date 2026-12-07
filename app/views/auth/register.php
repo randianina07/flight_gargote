@@ -86,6 +86,11 @@
     <?php endif; ?>
 
     <form method="POST" action="/register">
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
+        >
 
         <label>Nom</label>
         <input
@@ -127,7 +132,9 @@
             required
         >
 
-        <button type="submit">S'inscrire</button>
+        <button type="submit" id="registerButton">
+            S'inscrire
+        </button>
     </form>
 
     <p style="text-align:center">
@@ -136,5 +143,14 @@
     </p>
 
 </div>
+
+<script>
+document.querySelector('form').addEventListener('submit', function () {
+    const button = document.getElementById('registerButton');
+
+    button.disabled = true;
+    button.textContent = 'Inscription en cours...';
+});
+</script>
 </body>
 </html>

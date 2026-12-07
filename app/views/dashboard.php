@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Tableau de bord - Gargote</title>
 </head>
 
@@ -15,7 +13,7 @@
     <h2>
         Bonjour,
         <?= htmlspecialchars(
-            $_SESSION['user']['prenom'] . ' ' . $_SESSION['user']['nom'],
+            $user['prenom'] . ' ' . $user['nom'],
             ENT_QUOTES,
             'UTF-8'
         ) ?>
@@ -23,17 +21,36 @@
 
     <p>
         Email :
-        <?= htmlspecialchars($_SESSION['user']['email'], ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($user['email'], ENT_QUOTES, 'UTF-8') ?>
     </p>
 
     <p>
         Rôle :
-        <?= htmlspecialchars($_SESSION['user']['role'], ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?>
     </p>
 
-    <form method="POST" action="/logout">
-        <button type="submit">Se déconnecter</button>
+    <form method="POST" action="/logout" id="logoutForm">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
+        >
+
+        <button type="submit" id="logoutButton">
+            Se déconnecter
+        </button>
+
     </form>
+
+    <script>
+    document.getElementById('logoutForm').addEventListener('submit', function () {
+        const button = document.getElementById('logoutButton');
+
+        button.disabled = true;
+        button.textContent = 'Déconnexion...';
+    });
+    </script>
 
 </body>
 </html>
