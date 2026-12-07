@@ -1,81 +1,37 @@
 <?php
-class AuthController {
 
-  public static function showRegister() {
-    Flight::render('auth/register', [
-      'values' => ['nom'=>'','prenom'=>'','email'=>'','telephone'=>''],
-      'errors' => ['nom'=>'','prenom'=>'','email'=>'','password'=>'','confirm_password'=>'','telephone'=>''],
-      'success' => false
-    ]);
-  }
+class AuthController
+{
+    private AuthService $authService;
 
-  public static function validateRegisterAjax() {
-    header('Content-Type: application/json; charset=utf-8');
-
-    try {
-      $pdo  = Flight::db();
-      $repo = new UserRepository($pdo);
-
-      $req = Flight::request();
-
-      $input = [
-        'nom' => $req->data->nom,
-        'prenom' => $req->data->prenom,
-        'email' => $req->data->email,
-        'password' => $req->data->password,
-        'confirm_password' => $req->data->confirm_password,
-        'telephone' => $req->data->telephone,
-      ];
-
-      $res = Validator::validateRegister($input, $repo);
-
-      Flight::json([
-        'ok' => $res['ok'],
-        'errors' => $res['errors'],
-        'values' => $res['values'],
-      ]);
-    } catch (Throwable $e) {
-      http_response_code(500);
-      Flight::json([
-        'ok' => false,
-        'errors' => ['_global' => 'Erreur serveur lors de la validation.'],
-        'values' => []
-      ]);
-    }
-  }
-
-  public static function postRegister() {
-    $pdo  = Flight::db();
-    $repo = new UserRepository($pdo);
-    $svc  = new UserService($repo);
-
-    $req = Flight::request();
-
-    $input = [
-      'nom' => $req->data->nom,
-      'prenom' => $req->data->prenom,
-      'email' => $req->data->email,
-      'password' => $req->data->password,
-      'confirm_password' => $req->data->confirm_password,
-      'telephone' => $req->data->telephone,
-    ];
-
-    $res = Validator::validateRegister($input, $repo);
-
-    if ($res['ok']) {
-      $svc->register($res['values'], (string)$input['password']);
-      Flight::render('auth/register', [
-        'values' => ['nom'=>'','prenom'=>'','email'=>'','telephone'=>''],
-        'errors' => ['nom'=>'','prenom'=>'','email'=>'','password'=>'','confirm_password'=>'','telephone'=>''],
-        'success' => true
-      ]);
-      return;
+    public function __construct(AuthService $authService)
+    {
+        $this->authService = $authService;
     }
 
-    Flight::render('auth/register', [
-      'values' => $res['values'],
-      'errors' => $res['errors'],
-      'success' => false
-    ]);
-  }
+    public function showRegister(): void
+    {
+        Flight::render('auth/register.php', [
+            'error' => null,
+            'success' => null,
+            'old' => []
+        ]);
+    }
+
+    public function register(): void
+    {
+        $data = Flight::request()->data->getData();
+
+        $result = $this->authService->register($data);
+
+        Flight::render('auth/register.php', [
+            'error' => $result['success'] ? null : $result['message'],
+            'success' => $result['success'] ? $result['message'] : null,
+            'old' => [
+                'nom' => $data['nom'] ?? '',
+                'prenom' => $data['prenom'] ?? '',
+                'email' => $data['email'] ?? ''
+            ]
+        ]);
+    }
 }
