@@ -9,6 +9,10 @@ require_once __DIR__ . '/repositories/UserRepository.php';
 require_once __DIR__ . '/services/AuthService.php';
 require_once __DIR__ . '/controllers/AuthController.php';
 
+require_once __DIR__ . '/repositories/ClientRepository.php';
+require_once __DIR__ . '/services/ClientService.php';
+require_once __DIR__ . '/controllers/ClientController.php';
+
 $db = getDatabaseConnection();
 
 $schema = file_get_contents(__DIR__ . '/../database/schema.sql');
@@ -18,6 +22,11 @@ $userRepository = new UserRepository($db);
 $authService = new AuthService($userRepository);
 $authController = new AuthController($authService);
 
+$clientRepository = new ClientRepository($db);
+$clientService = new ClientService($clientRepository);
+$clientController = new ClientController($clientService);
+
+Flight::set('clientController', $clientController);
 Flight::set('authController', $authController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');

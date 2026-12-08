@@ -74,3 +74,61 @@ Flight::route('GET /403', function () {
     http_response_code(403);
     Flight::render('errors/403.php');
 });
+
+// Consultation de la liste des clients
+Flight::route('GET /clients', function () {
+    AuthMiddleware::requireRole([
+        'UTILISATEUR',
+        'GESTIONNAIRE'
+    ]);
+
+    Flight::get('clientController')->index();
+});
+
+// Formulaire de création
+Flight::route('GET /clients/nouveau', function () {
+    AuthMiddleware::requireRole([
+        'UTILISATEUR',
+        'GESTIONNAIRE'
+    ]);
+
+    Flight::get('clientController')->createForm();
+});
+
+// Enregistrement d'un nouveau client
+Flight::route('POST /clients', function () {
+    AuthMiddleware::requireRole([
+        'UTILISATEUR',
+        'GESTIONNAIRE'
+    ]);
+
+    Flight::get('clientController')->store();
+});
+
+// Consultation des détails
+Flight::route('GET /clients/@id:[0-9]+', function ($id) {
+    AuthMiddleware::requireRole([
+        'UTILISATEUR',
+        'GESTIONNAIRE'
+    ]);
+
+    Flight::get('clientController')->show((int) $id);
+});
+
+// Formulaire de modification : gestionnaire uniquement
+Flight::route('GET /clients/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requireRole([
+        'GESTIONNAIRE'
+    ]);
+
+    Flight::get('clientController')->editForm((int) $id);
+});
+
+// Enregistrement des modifications
+Flight::route('POST /clients/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requireRole([
+        'GESTIONNAIRE'
+    ]);
+
+    Flight::get('clientController')->update((int) $id);
+});
