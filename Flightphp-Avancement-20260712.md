@@ -7,13 +7,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (nom, prénom) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (nom, prénom) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (nom, prénom) | randianina07 |
+| ETU 1 (numéro étudiant du membre 1) | ETU004060 |
+| Membre 2 (nom, prénom) | meltine-sun |
+| ETU 2 (numéro étudiant du membre 2) | ETU003912 |
+| Contexte choisi (gargote, papeterie, autre) | gargote |
+| Nom du projet | gargote matsiro |
+| Adresse du dépôt Git | https://github.com/randianina07/flight_gargote.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -23,8 +23,8 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire | … |
-| 2 | Environnement installé | À faire | … |
+| 1 | Organisation du binôme | À faire | 07/12/2026 15:00 |
+| 2 | Environnement installé | À faire | 07/12/2026 15:30 |
 | 3 | Premier « Hello » avec Flight | À faire | … |
 | 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
 | 5 | Modèle de données et base SQLite | À faire | … |
@@ -37,23 +37,24 @@
 
 ## Étape 1 : Organisation du binôme
 
-- [ ] Contexte et nom du projet choisis
-- [ ] Dépôt Git partagé créé, les deux membres y ont accès
-- [ ] `.gitignore` en place (au minimum `vendor/`)
-- [ ] Règles de travail écrites (branches, messages de commit)
+- [X] Contexte et nom du projet choisis
+- [X] Dépôt Git partagé créé, les deux membres y ont accès
+- [X] `.gitignore` en place (au minimum `vendor/`)
+- [X] Règles de travail écrites (branches, messages de commit)
 
-**Répartition du travail pour cette étape :** …
+**Répartition du travail pour cette étape :** Contexte , dépôt et .gitignore = randianina07
+; règles : meltine-sun
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :** aucune difficulté majeure 
 
 ---
 
 ## Étape 2 : Environnement
 
-- [ ] PHP installé (version : …)
-- [ ] Composer installé (version : …)
-- [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
-- [ ] Environnement identique ou comparable chez les deux membres
+- [X] PHP installé (version : 8.3.6)
+- [X] Composer installé (version :2.7.1)
+- [X] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
+- [X] Environnement identique ou comparable chez les deux membres
 
 **Difficultés rencontrées et solutions trouvées :** …
 
@@ -61,7 +62,7 @@
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
+- [X] FlightPHP installé
 - [ ] Une première route répond dans le navigateur
 - [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
 - [ ] Le rôle de chaque dossier ou fichier principal est compris
