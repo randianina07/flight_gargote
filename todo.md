@@ -171,7 +171,7 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 - [ ] Réaliser la réinitialisation du mot de passe par e-mail si le niveau avancé est retenu.
 
 ## 3.2 Module Rôles et autorisations
-- [ ] Créer les rôles Visiteur, Utilisateur, Gestionnaire et Administrateur.
+- [X] Créer les rôles Visiteur, Utilisateur, Gestionnaire et Administrateur.
 - [ ] Mettre en place une vérification des permissions côté serveur pour chaque route et chaque action protégée.
 - [ ] Adapter le menu, les pages et les boutons visibles selon le rôle connecté.
 - [ ] Visiteur : autoriser uniquement la consultation des informations publiques, par exemple le menu, les produits disponibles et les prix.
