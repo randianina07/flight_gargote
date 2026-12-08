@@ -121,4 +121,121 @@ class UserRepository
             'total' => $total
         ];
     }
+
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT id, nom, prenom, email, role, statut, created_at
+            FROM users WHERE id = :id LIMIT 1"
+        );
+
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    public function emailExists(string $email, ?int $exceptId = null): bool
+    {
+        $sql = "SELECT COUNT(*) FROM users WHERE email = :email";
+        $params = ['email' => $email];
+
+        if ($exceptId !== null) {
+            $sql .= " AND id != :id";
+            $params['id'] = $exceptId;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int) $stmt->fetchColumn() > 0;
+    }
+
+    public function createAccount(
+        string $nom,
+        string $prenom,
+        string $email,
+        string $passwordHash,
+        string $role
+    ): bool {
+        $sql = "
+            INSERT INTO users
+                (nom, prenom, email, password_hash, role, statut)
+            VALUES
+                (:nom, :prenom, :email, :password_hash, :role, 'Actif')
+        ";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'email' => $email,
+            'password_hash' => $passwordHash,
+            'role' => $role
+        ]);
+    }
+
+    public function updateAccount(
+        int $id,
+        string $nom,
+        string $prenom,
+        string $email
+    ): bool {
+        $stmt = $this->db->prepare("
+            UPDATE users
+            SET nom = :nom, prenom = :prenom, email = :email
+            WHERE id = :id
+        ");
+
+        return $stmt->execute([
+            'id' => $id,
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'email' => $email
+        ]);
+    }
+
+    public function updateRole(int $id, string $role): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE users SET role = :role WHERE id = :id"
+        );
+
+        return $stmt->execute([
+            'id' => $id,
+            'role' => $role
+        ]);
+    }
+
+    public function updateStatus(int $id, string $statut): bool
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE users SET statut = :statut WHERE id = :id"
+        );
+
+        return $stmt->execute([
+            'id' => $id,
+            'statut' => $statut
+        ]);
+    }
+
+    public function countActiveAdministrators(): int
+    {
+        $stmt = $this->db->prepare("
+            SELECT COUNT(*)
+            FROM users
+            WHERE role = 'ADMINISTRATEUR'
+            AND statut = 'Actif'
+        ");
+
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    // Suppression logique : le compte est désactivé
+    public function softDelete(int $id): bool
+    {
+        return $this->updateStatus($id, 'Inactif');
+    }
 }
