@@ -300,19 +300,21 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 
 > **Important :** les rôles définissent les droits dans l'application ; les Membres 1 et 2 définissent qui développe chaque module. Même si chacun a un responsable principal, les deux membres doivent participer à la conception, aux tests et à la démonstration.
 
+**Droits par rôle :**
 
-| Fonctionnalités | Visiteur | Utilisateur | Gestionnaire | Administrateur |
-|---|:---:|:---:|:---:|:---:|
-| Consulter les produits | ✓ | ✓ | ✓ | — |
-| Consulter les catégories | ✓ | ✓ | ✓ | — |
-| Gérer les clients | — | Partiel | ✓ | — |
-| Gérer les produits | — | — | ✓ | — |
-| Gérer les catégories | — | — | ✓ | — |
-| Créer une commande | — | ✓ | ✓ | — |
-| Modifier une commande | — | ✓ | ✓ | — |
-| Annuler une commande | — | — | ✓ | — |
-| Consulter les ventes | — | — | ✓ | — |
-| Consulter le tableau de bord | — | — | ✓ | — |
-| Gérer les comptes | — | — | — | ✓ |
-| Attribuer les rôles | — | — | — | ✓ |
-| Consulter le journal des actions | — | — | — | ✓ |
+| Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
+|---|---|---|---|---|
+| Consulter les produits |oui |oui |oui | oui |
+| Consulter les catégories |oui |oui |oui | oui |
+| Gérer les clients | non | Partiel |oui | non |
+| Gérer les produits | non | non |oui | non |
+| Gérer les catégories | non | non |oui | non |
+| Créer une commande | non |oui |oui | non |
+| Modifier une commande | non |oui |oui | non |
+| Annuler une commande | non | non |oui | non |
+| Consulter les ventes | non | non |oui | oui |
+| Consulter le tableau de bord | non | non |oui | oui |
+| Gérer les comptes | non | non | non |oui |
+| Attribuer les rôles | non | non | non |oui |
+| Consulter le journal des actions | non | non | non |oui |
+
