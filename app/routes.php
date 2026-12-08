@@ -45,21 +45,22 @@ Flight::route('POST /login', function () {
     Flight::get('authController')->login();
 });
 
-// Tableau de bord privé
-Flight::route('GET /dashboard', function () {
-    AuthMiddleware::requireLogin();
+// Test 
+// Flight::route('GET /dashboard', function () {
+//     AuthMiddleware::requireLogin();
 
-    Flight::render('dashboard.php', [
-        'user' => $_SESSION['user'],
-        'csrfToken' => csrfToken()
-    ]);
-});
+//     Flight::render('dashboard.php', [
+//         'user' => $_SESSION['user'],
+//         'csrfToken' => csrfToken()
+//     ]);
+// });
 
-// Exemple de route réservée à l'administrateur
-Flight::route('GET /admin', function () {
-    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+//Liste des utilisateurs 
+Flight::route('GET /admin/utilisateurs', function () {
+    AuthMiddleware::requirePermission('comptes.gerer');
 
-    Flight::render('admin/dashboard.php');
+    $userController = Flight::get('userController');
+    $userController->index();
 });
 
 // Déconnexion
@@ -74,3 +75,4 @@ Flight::route('GET /403', function () {
     http_response_code(403);
     Flight::render('errors/403.php');
 });
+

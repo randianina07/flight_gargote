@@ -182,8 +182,8 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 - [ ] Tester les routes directement, même lorsque le bouton correspondant est masqué dans l'interface.
 
 ## 3.3 Module Gestion des utilisateurs
-- [ ] Créer la liste des utilisateurs.
-- [ ] Afficher le nom, l'adresse e-mail, le rôle et le statut du compte.
+- [X] Créer la liste des utilisateurs.
+- [X] Afficher le nom, l'adresse e-mail, le rôle et le statut du compte.
 - [ ] Créer un compte utilisateur.
 - [ ] Modifier les informations d'un compte.
 - [ ] Attribuer ou modifier un rôle.
