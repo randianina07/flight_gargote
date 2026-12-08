@@ -1,36 +1,117 @@
-# Mini squelette FlightPHP MVC – Validation AJAX (PHP 7 + Bootstrap)
+# Gargote — Application de gestion
 
-## Objectif
-- Formulaire d’inscription avec **validation AJAX** (endpoint JSON) + **soumission finale** (POST classique).
-- **Une seule source de vérité** des règles de validation côté serveur (`app/services/Validator.php`).
+Application web de gestion d'une gargote réalisée en PHP avec FlightPHP, SQLite et une architecture MVC.
 
-## Prérequis
-- PHP 7.x
-- MySQL
-- Apache (XAMPP/WAMP/MAMP)
-- FlightPHP installé (recommandé via Composer)
+## 1. Fonctionnalités du projet
 
-## Installation Flight (option Composer)
-1) Ouvrir un terminal dans le dossier du projet
-2) Installer les dépendances :
+Le projet est développé en binôme.
+
+### Membre 1 — Gestion commerciale
+- Gestion des clients.
+- Gestion des catégories de plats et boissons.
+- Gestion des produits, de leurs prix et de leur disponibilité.
+- Gestion des commandes et de leurs lignes.
+- Recherche, filtres, tri et pagination.
+
+### Membre 2 — Authentification et administration
+- Inscription, connexion et déconnexion.
+- Gestion des sessions et des rôles.
+- Gestion des comptes et des permissions.
+- Tableau de bord et statistiques.
+
+## 2. Technologies
+
+- PHP 8.3 ou supérieur.
+- FlightPHP 3.
+- SQLite.
+- PDO avec l'extension `pdo_sqlite`.
+- Composer.
+- Bootstrap 5 pour les interfaces.
+- HTML et JavaScript.
+
+Bootstrap est chargé depuis le CDN officiel dans les pages qui l'utilisent. Une connexion Internet est donc nécessaire pour charger les styles Bootstrap, sauf si une copie complète de Bootstrap 5 est placée localement dans `public/css/`.
+
+## 3. Prérequis
+
+Vérifier que PHP, Composer et l'extension SQLite sont disponibles :
+
+```bash
+php -v
+composer --version
+php -m | grep -Ei 'pdo|sqlite'
+```
+
+La liste des modules PHP doit contenir au minimum `PDO` et `pdo_sqlite`.
+
+Sur Ubuntu, si l'extension SQLite manque :
+
+```bash
+sudo apt update
+sudo apt install php-sqlite3
+```
+
+Après installation, vérifier à nouveau :
+
+```bash
+php -m | grep -Ei 'pdo|sqlite'
+```
+
+## 4. Installation
+
+Cloner le dépôt puis entrer dans son dossier :
+
+```bash
+git clone <URL_DU_DEPOT>
+cd flight_gargote
+```
+
+Installer les dépendances PHP :
+
 ```bash
 composer install
 ```
-> Si vous êtes offline, vous pouvez préparer le dossier `vendor/` une fois en ligne et le copier sur les PCs des étudiants.
 
-## Configuration DB
-1) Créer la base et la table : `database/schema.sql`
-2) Configurer l’accès DB : `app/config.php`
+FlightPHP est installé dans `vendor/` par Composer. Le dossier `vendor/` n'est pas versionné dans Git.
 
-## Lancement (XAMPP)
-- Placez le projet dans `htdocs/` (ou équivalent).
-- Accès : `http://localhost/flight-mvc-validation-skeleton/public/register`
+## 5. Configuration de la base de données
 
-## Routes
-- GET  /register                 -> page formulaire
-- POST /register                 -> inscription (revalide + insert)
-- POST /api/validate/register     -> validation AJAX (JSON)
+La base SQLite utilisée par l'application se trouve ici :
 
-## Notes pédagogiques
-- AJAX améliore l’UX.
-- La sécurité reste côté serveur : `POST /register` **revalide toujours**.
+```text
+database/gargote.sqlite
+```
+
+Le fichier de structure est :
+
+```text
+database/schema.sql
+```
+
+Au démarrage, `app/bootstrap.php` exécute le schéma avec `CREATE TABLE IF NOT EXISTS`. Les tables manquantes sont donc créées automatiquement sans supprimer les données existantes.
+
+Pour insérer les données commerciales de démonstration, exécuter depuis la racine du projet :
+
+```bash
+sqlite3 database/gargote.sqlite < database/seed.sql
+```
+
+La commande `sqlite3` est facultative si vous utilisez un outil graphique comme DBeaver : ouvrir `database/gargote.sqlite`, puis exécuter le contenu de `database/seed.sql`.
+
+Les données de démonstration commerciales comprennent des catégories, des produits et des clients. Les comptes utilisateurs sont créés par le module d'authentification.
+
+## 6. Démarrer l'application
+
+Depuis la racine du projet :
+
+```bash
+php -S 127.0.0.1:8000 -t public public/index.php
+```
+
+Ouvrir ensuite :
+
+- Application : http://127.0.0.1:8000/
+- Inscription : http://127.0.0.1:8000/register
+- Connexion : http://127.0.0.1:8000/login
+
+Pour arrêter le serveur, revenir dans le terminal et appuyer sur `Ctrl + C`.
+
