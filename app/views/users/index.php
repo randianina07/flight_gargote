@@ -124,6 +124,24 @@ $params = [
             padding: 25px;
             color: #777;
         }
+
+        .statut {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .statut-actif {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .statut-inactif {
+            background: #fee2e2;
+            color: #991b1b;
+        }
     </style>
 </head>
 
@@ -221,7 +239,7 @@ $params = [
         <?php if (empty($users)): ?>
 
             <tr>
-                <td colspan="6" class="empty">
+                <td colspan="7" class="empty">
                     Aucun utilisateur trouvé.
                 </td>
             </tr>
@@ -240,7 +258,18 @@ $params = [
                         </span>
                     </td>
                     <td><?= $e($user['created_at'] ?? '') ?></td>
-                    <td><?= $e($user['statut'] ?? '') ?></td>
+                    <td>
+                        <?php
+                            $userStatut = $user['statut'] ?? '';
+                            $classeStatut = strtolower($userStatut) === 'actif'
+                                ? 'statut-actif'
+                                : 'statut-inactif';
+                        ?>
+
+                        <span class="statut <?= $classeStatut ?>">
+                            <?= $e($userStatut) ?>
+                        </span>
+                    </td>
                 </tr>
             <?php endforeach; ?>
 
