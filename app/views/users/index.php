@@ -220,6 +220,9 @@ $params = [
 
     </form>
 
+    <a href="/admin/utilisateurs/nouveau">
+        + Créer un utilisateur
+    </a>
     <!-- Tableau des utilisateurs -->
     <table>
         <thead>
@@ -231,6 +234,7 @@ $params = [
                 <th>Rôle</th>
                 <th>Date de création</th>
                 <th>Statut</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -269,6 +273,64 @@ $params = [
                         <span class="statut <?= $classeStatut ?>">
                             <?= $e($userStatut) ?>
                         </span>
+                    </td>
+                    <td>
+                        <a href="/admin/utilisateurs/<?= (int)$user['id'] ?>/modifier">
+                            Modifier
+                        </a>
+
+                        <form method="POST"
+                            action="/admin/utilisateurs/<?= (int)$user['id'] ?>/role"
+                            style="display:inline">
+
+                            <input type="hidden" name="csrf_token"
+                                value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
+
+                            <select name="role">
+                                <option value="UTILISATEUR"
+                                    <?= $user['role'] === 'UTILISATEUR' ? 'selected' : '' ?>>
+                                    Utilisateur
+                                </option>
+
+                                <option value="GESTIONNAIRE"
+                                    <?= $user['role'] === 'GESTIONNAIRE' ? 'selected' : '' ?>>
+                                    Gestionnaire
+                                </option>
+
+                                <option value="ADMINISTRATEUR"
+                                    <?= $user['role'] === 'ADMINISTRATEUR' ? 'selected' : '' ?>>
+                                    Administrateur
+                                </option>
+                            </select>
+
+                            <button type="submit">Changer le rôle</button>
+                        </form>
+
+                        <form method="POST"
+                            action="/admin/utilisateurs/<?= (int)$user['id'] ?>/statut"
+                            style="display:inline">
+
+                            <input type="hidden" name="csrf_token"
+                                value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
+
+                            <input type="hidden" name="statut"
+                                value="<?= $user['statut'] === 'Actif' ? 'Inactif' : 'Actif' ?>">
+
+                            <button type="submit">
+                                <?= $user['statut'] === 'Actif' ? 'Désactiver' : 'Activer' ?>
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                            action="/admin/utilisateurs/<?= (int)$user['id'] ?>/supprimer"
+                            style="display:inline"
+                            onsubmit="return confirm('Voulez-vous vraiment désactiver ce compte ? Son historique sera conservé.');">
+
+                            <input type="hidden" name="csrf_token"
+                                value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
+
+                            <button type="submit">Supprimer</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>
