@@ -220,9 +220,13 @@ $params = [
 
     </form>
 
-    <a href="/admin/utilisateurs/nouveau">
-        + Créer un utilisateur
-    </a>
+    <div class="top-actions">
+        <a href="/admin/utilisateurs/nouveau">+ Créer un utilisateur</a>
+        <a href="/profile">Mon profil</a>
+        <?php include __DIR__ . '/../partials/logout.php'; ?>
+    </div>
+
+
     <!-- Tableau des utilisateurs -->
     <table>
         <thead>

@@ -10,6 +10,7 @@ require_once __DIR__ . '/services/AuthService.php';
 require_once __DIR__ . '/controllers/AuthController.php';
 require_once __DIR__ . '/services/UserService.php';
 require_once __DIR__ . '/controllers/UserController.php';
+require_once __DIR__ . '/controllers/ProfileController.php';
 
 $db = getDatabaseConnection();
 
@@ -21,8 +22,10 @@ $authService = new AuthService($userRepository);
 $authController = new AuthController($authService);
 $userService = new UserService($userRepository);
 $userController = new UserController($userService);
+$profileController = new ProfileController($db);
 
 Flight::set('authController', $authController);
 Flight::set('userController', $userController);
+Flight::set('profileController', $profileController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');
