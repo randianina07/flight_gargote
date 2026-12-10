@@ -45,21 +45,58 @@ Flight::route('POST /login', function () {
     Flight::get('authController')->login();
 });
 
-// Tableau de bord privé
-Flight::route('GET /dashboard', function () {
-    AuthMiddleware::requireLogin();
+// Test 
+// Flight::route('GET /dashboard', function () {
+//     AuthMiddleware::requireLogin();
 
-    Flight::render('dashboard.php', [
-        'user' => $_SESSION['user'],
-        'csrfToken' => csrfToken()
-    ]);
+//     Flight::render('dashboard.php', [
+//         'user' => $_SESSION['user'],
+//         'csrfToken' => csrfToken()
+//     ]);
+// });
+
+//Liste des utilisateurs 
+Flight::route('GET /admin/utilisateurs', function () {
+    AuthMiddleware::requirePermission('comptes.gerer');
+
+    $userController = Flight::get('userController');
+    $userController->index();
 });
 
-// Exemple de route réservée à l'administrateur
-Flight::route('GET /admin', function () {
+Flight::route('GET /admin/utilisateurs/nouveau', function () {
     AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    $userController = Flight::get('userController');
+    $userController->createForm();
+});
 
-    Flight::render('admin/dashboard.php');
+Flight::route('POST /admin/utilisateurs/creer', function () {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->store();
+});
+
+Flight::route('GET /admin/utilisateurs/@id/modifier', function ($id) {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->editForm((int) $id);
+});
+
+Flight::route('POST /admin/utilisateurs/@id/modifier', function ($id) {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->update((int) $id);
+});
+
+Flight::route('POST /admin/utilisateurs/@id/role', function ($id) {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->changeRole((int) $id);
+});
+
+Flight::route('POST /admin/utilisateurs/@id/statut', function ($id) {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->changeStatus((int) $id);
+});
+
+Flight::route('POST /admin/utilisateurs/@id/supprimer', function ($id) {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->delete((int) $id);
 });
 
 // Déconnexion

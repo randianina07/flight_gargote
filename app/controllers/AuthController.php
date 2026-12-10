@@ -97,7 +97,7 @@ class AuthController
 
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-        Flight::redirect('/dashboard');
+        Flight::redirect('/admin/utilisateurs');
     }
 
     public function logout(): void

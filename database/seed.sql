@@ -5,13 +5,15 @@ INSERT OR IGNORE INTO users (
     prenom,
     email,
     password_hash,
-    role
+    role,
+    statut
 ) VALUES (
     'Admin',
     'Principal',
     'admin@gargote.local',
-    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.',
-    'ADMINISTRATEUR'
+    '$2y$10$38mRESn/UH0tu7dnTA6N1uNOcRYiOQqvcJdcjo9uLK9aNYrljhr2.',
+    'ADMINISTRATEUR',
+    'Actif'
 );
 
 -- Gestionnaire
@@ -25,7 +27,7 @@ INSERT OR IGNORE INTO users (
     'Rakoto',
     'Jean',
     'gestionnaire@gargote.local',
-    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.',
+    '$2y$10$38mRESn/UH0tu7dnTA6N1uNOcRYiOQqvcJdcjo9uLK9aNYrljhr2.',
     'GESTIONNAIRE'
 );
 
@@ -35,11 +37,13 @@ INSERT OR IGNORE INTO users (
     prenom,
     email,
     password_hash,
-    role
+    role,
+    statut
 ) VALUES (
     'Rabe',
     'Paul',
     'utilisateur@gargote.local',
-    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.',
-    'UTILISATEUR'
+    '$2y$10$38mRESn/UH0tu7dnTA6N1uNOcRYiOQqvcJdcjo9uLK9aNYrljhr2.',
+    'UTILISATEUR',
+    'Inactif'
 );

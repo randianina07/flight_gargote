@@ -182,16 +182,16 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 - [ ] Tester les routes directement, même lorsque le bouton correspondant est masqué dans l'interface.
 
 ## 3.3 Module Gestion des utilisateurs
-- [ ] Créer la liste des utilisateurs.
-- [ ] Afficher le nom, l'adresse e-mail, le rôle et le statut du compte.
-- [ ] Créer un compte utilisateur.
-- [ ] Modifier les informations d'un compte.
-- [ ] Attribuer ou modifier un rôle.
-- [ ] Activer ou désactiver un compte.
-- [ ] Encadrer la suppression d'un compte afin de préserver les commandes historiques.
-- [ ] Empêcher la désactivation accidentelle du dernier Administrateur.
-- [ ] Afficher des messages de confirmation et d'erreur.
-- [ ] Réserver toutes ces opérations au rôle Administrateur.
+- [X] Créer la liste des utilisateurs.
+- [X] Afficher le nom, l'adresse e-mail, le rôle et le statut du compte.
+- [X] Créer un compte utilisateur.
+- [X] Modifier les informations d'un compte.
+- [X] Attribuer ou modifier un rôle.
+- [X] Activer ou désactiver un compte.
+- [X] Encadrer la suppression d'un compte afin de préserver les commandes historiques.
+- [X] Empêcher la désactivation accidentelle du dernier Administrateur.
+- [X] Afficher des messages de confirmation et d'erreur.
+- [X] Réserver toutes ces opérations au rôle Administrateur.
 
 ## 3.4 Module Profil et paramètres
 - [ ] Créer la page de profil.
