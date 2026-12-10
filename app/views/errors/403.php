@@ -14,7 +14,7 @@
         pour accéder à cette page.
     </p>
 
-    <a href="/dashboard">Retour au tableau de bord</a>
+    <a href="<?= htmlspecialchars(AuthMiddleware::homeUrl(), ENT_QUOTES, 'UTF-8') ?>">Retour à l'accueil</a>
 
 </body>
 </html>

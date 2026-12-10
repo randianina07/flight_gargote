@@ -37,7 +37,8 @@ class UserController
             'role' => $role,
             'statut' => $statut,
             'sort' => $sort,
-            'direction' => $direction
+            'direction' => $direction,
+            'csrfToken' => csrfToken()
         ]);
     }
 

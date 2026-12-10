@@ -6,7 +6,7 @@ require_once __DIR__ . '/repositories/UserRepository.php';
 // Accueil
 Flight::route('GET /', function () {
     if (!empty($_SESSION['user'])) {
-        Flight::redirect('/dashboard');
+        Flight::redirect(AuthMiddleware::homeUrl());
     } else {
         Flight::redirect('/login');
     }
@@ -15,7 +15,7 @@ Flight::route('GET /', function () {
 // Inscription
 Flight::route('GET /register', function () {
     if (!empty($_SESSION['user'])) {
-        Flight::redirect('/dashboard');
+        Flight::redirect(AuthMiddleware::homeUrl());
         return;
     }
 
@@ -24,7 +24,7 @@ Flight::route('GET /register', function () {
 
 Flight::route('POST /register', function () {
     if (!empty($_SESSION['user'])) {
-        Flight::redirect('/dashboard');
+        Flight::redirect(AuthMiddleware::homeUrl());
         return;
     }
 
@@ -34,7 +34,7 @@ Flight::route('POST /register', function () {
 // Connexion
 Flight::route('GET /login', function () {
     if (!empty($_SESSION['user'])) {
-        Flight::redirect('/dashboard');
+        Flight::redirect(AuthMiddleware::homeUrl());
         return;
     }
 
@@ -46,14 +46,14 @@ Flight::route('POST /login', function () {
 });
 
 // Test 
-// Flight::route('GET /dashboard', function () {
-//     AuthMiddleware::requireLogin();
+Flight::route('GET /dashboard', function () {
+    AuthMiddleware::requireLogin();
 
-//     Flight::render('dashboard.php', [
-//         'user' => $_SESSION['user'],
-//         'csrfToken' => csrfToken()
-//     ]);
-// });
+    Flight::render('dashboard.php', [
+        'user' => $_SESSION['user'],
+        'csrfToken' => csrfToken()
+    ]);
+});
 
 //Liste des utilisateurs 
 Flight::route('GET /admin/utilisateurs', function () {
@@ -97,6 +97,21 @@ Flight::route('POST /admin/utilisateurs/@id/statut', function ($id) {
 Flight::route('POST /admin/utilisateurs/@id/supprimer', function ($id) {
     AuthMiddleware::requireRole(['ADMINISTRATEUR']);
     Flight::get('userController')->delete((int) $id);
+});
+
+// Profil de l'utilisateur connecté
+Flight::route('GET /profile', function () {
+    Flight::get('profileController')->index();
+});
+
+// Modification des informations personnelles
+Flight::route('POST /profile/update', function () {
+    Flight::get('profileController')->update();
+});
+
+// Changement du mot de passe
+Flight::route('POST /profile/password', function () {
+    Flight::get('profileController')->changePassword();
 });
 
 // Déconnexion
