@@ -4,6 +4,7 @@ $role = $_SESSION['user']['role'] ?? '';
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,141 +12,163 @@ $role = $_SESSION['user']['role'] ?? '';
     <link rel="stylesheet" href="/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/clients.css">
 </head>
+
 <body>
 
-<div class="container mt-5">
+    <div class="container mt-5">
+        <?php if (!empty($_SESSION['message'])): ?>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Liste des clients</h1>
+            <div class="alert alert-success alert-dismissible fade show">
+                <?= htmlspecialchars($_SESSION['message'], ENT_QUOTES, 'UTF-8') ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
 
-        <a href="/dashboard" class="btn btn-secondary">
-            Retour
-        </a>
-    </div>
+            <?php unset($_SESSION['message']); ?>
 
-    <form method="GET" action="/clients" class="mb-4">
-        <div class="input-group">
-            <input
-                type="text"
-                name="recherche"
-                class="form-control"
-                placeholder="Rechercher un client..."
-                value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>"
-            >
+        <?php endif; ?>
 
-            <button type="submit" class="btn btn-primary">
-                Rechercher
-            </button>
+        <?php if (!empty($_SESSION['erreur'])): ?>
 
-            <a href="/clients" class="btn btn-outline-secondary">
-                Réinitialiser
+            <div class="alert alert-danger alert-dismissible fade show">
+                <?= htmlspecialchars($_SESSION['erreur'], ENT_QUOTES, 'UTF-8') ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <?php unset($_SESSION['erreur']); ?>
+
+        <?php endif; ?>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Liste des clients</h1>
+
+            <a href="/dashboard" class="btn btn-secondary">
+                Retour
             </a>
         </div>
-    </form>
 
-  <?php if (in_array($role, ['UTILISATEUR', 'GESTIONNAIRE'], true)): ?>
-    <div class="mb-3">
-        <a href="/clients/nouveau" class="btn btn-success">
-            Ajouter un client
-        </a>
-    </div>
-<?php endif; ?>
+        <form method="GET" action="/clients" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="recherche" class="form-control" placeholder="Rechercher un client..."
+                    value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>">
 
-    <?php if (empty($clients)): ?>
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
 
-        <div class="alert alert-info">
-            Aucun client trouvé.
-        </div>
+                <a href="/clients" class="btn btn-outline-secondary">
+                    Réinitialiser
+                </a>
+            </div>
+        </form>
 
-    <?php else: ?>
+        <?php if (in_array($role, ['UTILISATEUR', 'GESTIONNAIRE'], true)): ?>
+            <div class="mb-3">
+                <a href="/clients/nouveau" class="btn btn-success">
+                    Ajouter un client
+                </a>
+            </div>
+        <?php endif; ?>
 
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped">
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Nom</th>
-                        <th>Prénom</th>
-                        <th>Téléphone</th>
-                        <th>Email</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+        <?php if (empty($clients)): ?>
 
-                <tbody>
-                    <?php foreach ($clients as $client): ?>
+            <div class="alert alert-info">
+                Aucun client trouvé.
+            </div>
+
+        <?php else: ?>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
                         <tr>
-                            <td><?= (int) $client['id'] ?></td>
-
-                            <td>
-                                <?= htmlspecialchars($client['nom'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($client['prenom'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($client['telephone'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($client['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <a
-                                    href="/clients/<?= (int) $client['id'] ?>"
-                                    class="btn btn-sm btn-info"
-                                >
-                                    Détails
-                                </a>
-
-                                <?php if ($role === 'GESTIONNAIRE'): ?>
-                                    <a
-                                        href="/clients/<?= (int) $client['id'] ?>/modifier"
-                                        class="btn btn-sm btn-warning"
-                                    >
-                                        Modifier
-                                    </a>
-                                <?php endif; ?>
-                            </td>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Téléphone</th>
+                            <th>Email</th>
+                            <th>Actions</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
+                    </thead>
 
-    <?php endif; ?>
+                    <tbody>
+                        <?php foreach ($clients as $client): ?>
+                            <tr>
+                                <td><?= (int) $client['id'] ?></td>
 
-    <?php if ($nombrePages > 1): ?>
+                                <td>
+                                    <?= htmlspecialchars($client['nom'], ENT_QUOTES, 'UTF-8') ?>
+                                </td>
 
-        <nav aria-label="Pagination">
-            <ul class="pagination">
+                                <td>
+                                    <?= htmlspecialchars($client['prenom'], ENT_QUOTES, 'UTF-8') ?>
+                                </td>
 
-                <?php for ($i = 1; $i <= $nombrePages; $i++): ?>
+                                <td>
+                                    <?= htmlspecialchars($client['telephone'], ENT_QUOTES, 'UTF-8') ?>
+                                </td>
 
-                    <li class="page-item <?= $page === $i ? 'active' : '' ?>">
-                        <a
-                            class="page-link"
-                            href="/clients?recherche=<?= urlencode($recherche) ?>&page=<?= $i ?>"
-                        >
-                            <?= $i ?>
-                        </a>
-                    </li>
+                                <td>
+                                    <?= htmlspecialchars($client['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                                </td>
 
-                <?php endfor; ?>
+                                <td>
+                                    <a href="/clients/<?= (int) $client['id'] ?>" class="btn btn-sm btn-info">
+                                        Détails
+                                    </a>
 
-            </ul>
-        </nav>
+                                    <?php if ($role === 'GESTIONNAIRE'): ?>
 
-    <?php endif; ?>
+                                        <a href="/clients/<?= (int) $client['id'] ?>/modifier" class="btn btn-sm btn-warning">
+                                            Modifier
+                                        </a>
 
-    <p class="text-muted">
-        Nombre total de clients : <?= (int) $total ?>
-    </p>
+                                        <form method="POST" action="/clients/<?= (int) $client['id'] ?>/supprimer"
+                                            style="display: inline;"
+                                            onsubmit="return confirm('Voulez-vous vraiment supprimer ce client ? Cette action est irréversible.');">
+                                            <input type="hidden" name="csrf_token"
+                                                value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
 
-</div>
+                                            <button type="submit" class="btn btn-sm btn-danger">
+                                                Supprimer
+                                            </button>
+                                        </form>
+
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+
+        <?php endif; ?>
+
+        <?php if ($nombrePages > 1): ?>
+
+            <nav aria-label="Pagination">
+                <ul class="pagination">
+
+                    <?php for ($i = 1; $i <= $nombrePages; $i++): ?>
+
+                        <li class="page-item <?= $page === $i ? 'active' : '' ?>">
+                            <a class="page-link" href="/clients?recherche=<?= urlencode($recherche) ?>&page=<?= $i ?>">
+                                <?= $i ?>
+                            </a>
+                        </li>
+
+                    <?php endfor; ?>
+
+                </ul>
+            </nav>
+
+        <?php endif; ?>
+
+        <p class="text-muted">
+            Nombre total de clients : <?= (int) $total ?>
+        </p>
+
+    </div>
 
 </body>
+
 </html>

@@ -63,9 +63,9 @@
 ## Étape 3 : Premier « Hello » avec Flight
 
 - [X] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
+- [X] Une première route répond dans le navigateur
 - [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [X] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
@@ -75,8 +75,8 @@
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [X] Cahier des charges lu par les deux membres
+- [X] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [ ] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
@@ -95,12 +95,12 @@
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [X] Attributs, types, clés et contraintes définis pour chaque entité
+- [X] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [X] Fichier `schema.sql` écrit
+- [X] Fichier `seed.sql` avec des données de démonstration
+- [X] Base SQLite créée à partir des scripts
+- [X] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 

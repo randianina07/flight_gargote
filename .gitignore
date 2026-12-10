@@ -1,3 +1,4 @@
 vendor/
 notepersonel.md
 php-errors.log
+database/gargote.sqlite
