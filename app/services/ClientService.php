@@ -214,4 +214,15 @@ class ClientService
     {
         return $this->clientRepository->countAll($recherche);
     }
+
+    public function supprimer(int $id): bool
+{
+    $client = $this->clientRepository->findById($id);
+
+    if (!$client) {
+        throw new RuntimeException("Le client demandé n'existe pas.");
+    }
+
+    return $this->clientRepository->delete($id);
+}
 }

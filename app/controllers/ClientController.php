@@ -123,4 +123,22 @@ class ClientController
 
         Flight::redirect('/clients/' . $id);
     }
+
+    public function supprimer(int $id): void
+{
+    if (!verifyCsrfToken()) {
+        Flight::halt(403, "Jeton de sécurité invalide.");
+    }
+
+    try {
+        $this->clientService->supprimer($id);
+
+        $_SESSION['message'] = "Le client a été supprimé avec succès.";
+
+    } catch (RuntimeException $e) {
+        $_SESSION['erreur'] = $e->getMessage();
+    }
+
+    Flight::redirect('/clients');
+}
 }

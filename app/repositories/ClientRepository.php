@@ -182,4 +182,15 @@ class ClientRepository
             'adresse' => $adresse
         ]);
     }
+    public function delete(int $id): bool
+{
+    $sql = "DELETE FROM client WHERE id = :id";
+
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute([
+        ':id' => $id
+    ]);
+
+    return $stmt->rowCount() > 0;
+}
 }

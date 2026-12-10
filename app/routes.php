@@ -169,3 +169,11 @@ Flight::route('POST /clients/@id:[0-9]+/modifier', function ($id) {
 
     Flight::get('clientController')->update((int) $id);
 });
+
+Flight::route('POST /clients/@id:[0-9]+/supprimer', function ($id) use ($clientController) {
+
+    AuthMiddleware::requireRole(['GESTIONNAIRE']);
+
+    $clientController->supprimer((int) $id);
+
+});
