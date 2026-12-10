@@ -122,16 +122,31 @@ class UserRepository
         ];
     }
 
+    // public function findById(int $id): ?array
+    // {
+    //     $stmt = $this->db->prepare(
+    //         "SELECT id, nom, prenom, email, role, statut, created_at
+    //         FROM users WHERE id = :id LIMIT 1"
+    //     );
+
+    //     $stmt->execute(['id' => $id]);
+
+    //     return $stmt->fetch() ?: null;
+    // }
+
     public function findById(int $id): ?array
     {
-        $stmt = $this->db->prepare(
-            "SELECT id, nom, prenom, email, role, statut, created_at
-            FROM users WHERE id = :id LIMIT 1"
-        );
+        $stmt = $this->db->prepare("
+            SELECT id, nom, prenom, email, password_hash,
+                role, statut, created_at
+            FROM users
+            WHERE id = :id
+            LIMIT 1
+        ");
 
         $stmt->execute(['id' => $id]);
 
-        return $stmt->fetch() ?: null;
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
     public function emailExists(string $email, ?int $exceptId = null): bool
@@ -237,5 +252,57 @@ class UserRepository
     public function softDelete(int $id): bool
     {
         return $this->updateStatus($id, 'Inactif');
+    }
+
+
+    public function updateProfile(
+        int $id,
+        string $nom,
+        string $prenom,
+        string $email
+    ): bool {
+        $stmt = $this->db->prepare("
+            UPDATE users
+            SET nom = :nom,
+                prenom = :prenom,
+                email = :email
+            WHERE id = :id
+        ");
+
+        return $stmt->execute([
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'email' => $email,
+            'id' => $id
+        ]);
+    }
+
+    public function emailExistsForOtherUser(string $email, int $id): bool
+    {
+        $stmt = $this->db->prepare(
+            'SELECT id FROM users
+            WHERE email = :email AND id != :id'
+        );
+
+        $stmt->execute([
+            'email' => $email,
+            'id' => $id
+        ]);
+
+        return (bool) $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function updatePassword(int $id, string $passwordHash): bool
+    {
+        $stmt = $this->db->prepare("
+            UPDATE users
+            SET password_hash = :password_hash
+            WHERE id = :id
+        ");
+
+        return $stmt->execute([
+            'password_hash' => $passwordHash,
+            'id' => $id
+        ]);
     }
 }

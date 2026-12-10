@@ -29,28 +29,9 @@
         <?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?>
     </p>
 
-    <form method="POST" action="/logout" id="logoutForm">
+    <p><a href="/profile">Mon profil</a></p>
 
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
-        >
-
-        <button type="submit" id="logoutButton">
-            Se déconnecter
-        </button>
-
-    </form>
-
-    <script>
-    document.getElementById('logoutForm').addEventListener('submit', function () {
-        const button = document.getElementById('logoutButton');
-
-        button.disabled = true;
-        button.textContent = 'Déconnexion...';
-    });
-    </script>
+    <?php include __DIR__ . '/partials/logout.php'; ?>
 
 </body>
 </html>

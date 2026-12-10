@@ -112,6 +112,13 @@ class AuthService
             ];
         }
 
+        if (($user['statut'] ?? '') !== 'Actif') {
+            return [
+                'success' => false,
+                'message' => 'Ce compte est désactivé. Contactez un administrateur.'
+            ];
+        }
+
         return [
             'success' => true,
             'message' => 'Connexion réussie.',

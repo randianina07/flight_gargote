@@ -194,12 +194,12 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 - [X] Réserver toutes ces opérations au rôle Administrateur.
 
 ## 3.4 Module Profil et paramètres
-- [ ] Créer la page de profil.
-- [ ] Afficher les informations du compte connecté.
-- [ ] Permettre la modification des informations personnelles autorisées.
-- [ ] Permettre le changement de mot de passe.
-- [ ] Demander le mot de passe actuel ou une vérification supplémentaire lorsque nécessaire.
-- [ ] Afficher un message après la modification du profil ou du mot de passe.
+- [X] Créer la page de profil.
+- [X] Afficher les informations du compte connecté.
+- [X] Permettre la modification des informations personnelles autorisées.
+- [X] Permettre le changement de mot de passe.
+- [X] Demander le mot de passe actuel ou une vérification supplémentaire lorsque nécessaire.
+- [X] Afficher un message après la modification du profil ou du mot de passe.
 
 ## 3.5 Module Tableau de bord
 - [ ] Définir avec le Membre 1 la définition exacte d'une vente et du chiffre d'affaires.

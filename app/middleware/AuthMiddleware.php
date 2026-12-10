@@ -54,6 +54,19 @@ class AuthMiddleware
     ];
 
 
+    /**
+     * Page d'accueil selon le rôle de l'utilisateur connecté.
+     */
+    public static function homeUrl(): string
+    {
+        $role = $_SESSION['user']['role'] ?? '';
+
+        return match ($role) {
+            'ADMINISTRATEUR' => '/admin/utilisateurs',
+            default => '/dashboard', // autres rôles : à définir plus tard
+        };
+    }
+
     public static function requireLogin(): void
     {
         if (empty($_SESSION['user'])) {
@@ -106,6 +119,8 @@ class AuthMiddleware
      */
     public static function requirePermission(string $permission): void
     {
+        self::requireLogin();
+
         if (!self::hasPermission($permission)) {
             self::deny();
         }
