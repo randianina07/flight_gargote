@@ -115,4 +115,4 @@ $valeur = function (string $champ) use ($client): string {
 </div>
 
 </body>
-</html>
+<!-- </html> test -->

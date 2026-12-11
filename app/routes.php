@@ -191,4 +191,4 @@ Flight::route('POST /clients/@id:[0-9]+/supprimer', function ($id) {
 
       Flight::get('clientController')->supprimer((int) $id);
 
-});
+});//test

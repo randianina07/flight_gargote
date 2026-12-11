@@ -22,7 +22,7 @@ $schema = file_get_contents(__DIR__ . '/../database/schema.sql');
 $db->exec($schema);
 
 $userRepository = new UserRepository($db);
-$authService = new AuthService($userRepository);
+$authService = new AuthService($userRepository); //test
 $authController = new AuthController($authService);
 $userService = new UserService($userRepository);
 $userController = new UserController($userService);
