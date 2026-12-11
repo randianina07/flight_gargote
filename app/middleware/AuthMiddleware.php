@@ -63,6 +63,8 @@ class AuthMiddleware
 
         return match ($role) {
             'ADMINISTRATEUR' => '/admin/utilisateurs',
+            'UTILISATEUR' => '/clients',
+            'GESTIONNAIRE' => '/clients',
             default => '/dashboard', // autres rôles : à définir plus tard
         };
     }

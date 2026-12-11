@@ -23,9 +23,9 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire | 07/12/2026 15:00 |
-| 2 | Environnement installé | À faire | 07/12/2026 15:30 |
-| 3 | Premier « Hello » avec Flight | À faire | … |
+| 1 | Organisation du binôme | `Terminé` | 07/12/2026 15:00 |
+| 2 | Environnement installé | `Terminé` | 07/12/2026 15:30 |
+| 3 | Premier « Hello » avec Flight | `Terminé`  | … |
 | 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
 | 5 | Modèle de données et base SQLite | À faire | … |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
@@ -63,9 +63,9 @@
 ## Étape 3 : Premier « Hello » avec Flight
 
 - [X] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
+- [X] Une première route répond dans le navigateur
 - [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [X] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
@@ -75,16 +75,27 @@
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [X] Cahier des charges lu par les deux membres
+- [X] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [ ] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
-
+| Consulter les produits |oui |oui |oui | oui |
+| Consulter les catégories |oui |oui |oui | oui |
+| Gérer les clients | non | Partiel |oui | non |
+| Gérer les produits | non | non |oui | non |
+| Gérer les catégories | non | non |oui | non |
+| Créer une commande | non |oui |oui | non |
+| Modifier une commande | non |oui |oui | non |
+| Annuler une commande | non | non |oui | non |
+| Consulter les ventes | non | non |oui | oui |
+| Consulter le tableau de bord | non | non |oui | oui |
+| Gérer les comptes | non | non | non |oui |
+| Attribuer les rôles | non | non | non |oui |
+| Consulter le journal des actions | non | non | non |oui |
 **Pistes de recherche traitées :**
 
 | Piste | Réponse en 3 à 5 lignes | Source consultée |
@@ -95,12 +106,12 @@
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
+- [X] Attributs, types, clés et contraintes définis pour chaque entité
 - [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [X] Fichier `schema.sql` écrit
+- [X] Fichier `seed.sql` avec des données de démonstration
+- [X] Base SQLite créée à partir des scripts
+- [X] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
@@ -114,13 +125,13 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | … | … |
-| Pagination | [ ] | … | … |
-| Détail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Liste | [X] | 08/12/2026 | ETU004060 |
+| Pagination | [X] | 08/12/2026 | ETU004060 |
+| Détail | [X] | 08/12/2026 | ETU004060 |
+| Page 404 pour un identifiant inexistant | [X] | 08/12/2026 | ETU004060 |
+| Formulaire de création avec validation côté serveur | [X] | 08/12/2026 | ETU004060 |
+| Modification | [X] | 08/12/2026 | ETU004060 |
+| Suppression avec confirmation | [ ] | … | ETU004060 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
 
@@ -132,11 +143,11 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Inscription | [X] | 08/12/2026 | ETU3912|
+| Connexion avec mot de passe haché | [X] | 08/12/2026 | ETU3912 |
+| Déconnexion | [X] | 08/12/2026 | ETU3912 |
+| Protection des pages selon le rôle | [X] | 08/12/2026 | ETU3912 |
+| Contrôle des droits sur chaque route | [X] | 08/12/2026 | ETU3912 |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
@@ -157,10 +168,10 @@
 
 ## Étape 9 : Jalon de fin de séance
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` expliquant comment installer et lancer le projet
-- [ ] Base SQLite créée par script
-- [ ] Liste des clients affichée depuis la base
+- [X] Dépôt Git propre, avec un historique de commits lisible
+- [X] `README` expliquant comment installer et lancer le projet
+- [X] Base SQLite créée par script
+- [X] Liste des clients affichée depuis la base
 
 **Adresse du dernier commit : …**
 

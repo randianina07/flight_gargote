@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (user git) | randianina07 |
+| ETU 1 (numéro étudiant du membre 1) | ETU004060 |
+| Membre 2 (user git) | meltine-sun |
+| ETU 2 (numéro étudiant du membre 2) | ETU003912 |
+| Contexte choisi (gargote, papeterie, autre) | gargote |
+| Nom du projet | gargote matsiro |
+| Adresse du dépôt Git |  https://github.com/randianina07/flight_gargote.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -24,9 +24,9 @@
 
 - [X] Inscription, connexion et déconnexion fonctionnent (mot de passe haché)
 - [X] Les rôles et la protection des routes fonctionnent
-- [ ] Les clients : liste, détail, création, modification et suppression avec confirmation
-- [ ] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
-- [ ] Le `README` permet de lancer le projet
+- [X] Les clients : liste, détail, création, modification et suppression avec confirmation
+- [X] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
+- [X] Le `README` permet de lancer le projet
 
 **Points du niveau 1 encore fragiles à corriger avant de continuer :** …
 

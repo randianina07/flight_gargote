@@ -29,4 +29,13 @@ require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../app/bootstrap.php';
 require_once __DIR__ . '/../app/routes.php';
 
+Flight::map('notFound', function () {
+
+    http_response_code(404);
+
+    Flight::render('errors/404.php', [
+        'url' => Flight::request()->url
+    ]);
+});
+
 Flight::start();

@@ -74,20 +74,20 @@
 Le Membre 1 développe les fonctionnalités utilisées au quotidien dans la gargote : gestion des clients, des catégories, des plats et boissons, et enregistrement des commandes.
 
 ## 2.1 Module Clients
-- [ ] Créer la page de liste des clients.
-- [ ] Afficher les informations utiles : nom, téléphone et adresse (selon les champs retenus).
-- [ ] Ajouter la pagination.
-- [ ] Ajouter la recherche par nom ou téléphone.
-- [ ] Ajouter les filtres et le tri utiles.
-- [ ] Créer le formulaire d'ajout d'un client.
-- [ ] Valider les champs obligatoires et le format des données.
-- [ ] Créer le formulaire de modification d'un client.
-- [ ] Créer la fiche détaillée d'un client.
-- [ ] Afficher les commandes associées à ce client, si cette information est prévue.
-- [ ] Ajouter une confirmation avant suppression.
-- [ ] Gérer le cas d'un client inexistant.
-- [ ] Empêcher une suppression qui rendrait incohérentes les commandes historiques.
-- [ ] Afficher les états de chargement, les erreurs, les succès et les listes vides.
+- [X] Créer la page de liste des clients.
+- [X] Afficher les informations utiles : nom, téléphone et adresse (selon les champs retenus).
+- [X] Ajouter la pagination.
+- [X] Ajouter la recherche par nom ou téléphone.
+- [X] Ajouter les filtres et le tri utiles.
+- [X] Créer le formulaire d'ajout d'un client.
+- [X] Valider les champs obligatoires et le format des données.
+- [X] Créer le formulaire de modification d'un client.
+- [X] Créer la fiche détaillée d'un client.
+- [X] Afficher les commandes associées à ce client, si cette information est prévue.
+- [X] Ajouter une confirmation avant suppression.
+- [X] Gérer le cas d'un client inexistant.
+- [X] Empêcher une suppression qui rendrait incohérentes les commandes historiques.
+- [X] Afficher les états de chargement, les erreurs, les succès et les listes vides.
 
 ## 2.2 Module Catégories
 - [ ] Créer la liste des catégories (ex. plats, boissons, desserts).
