@@ -51,7 +51,9 @@ $role = $_SESSION['user']['role'] ?? '';
                     <?php foreach ($categories as $categorie): ?>
                         <option
                             value="<?= (int) $categorie['id'] ?>"
-                            <?= $categorieId === (int) $categorie['id'] ? 'selected' : '' ?>
+                            <?= (int) ($categorieId ?? 0) === (int) $categorie['id']
+                                ? 'selected'
+                                : '' ?>
                         >
                             <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
                         </option>
@@ -60,7 +62,7 @@ $role = $_SESSION['user']['role'] ?? '';
             </div>
 
             <div class="col-md-2">
-                <button class="btn btn-outline-primary w-100">
+                <button type="submit" class="btn btn-outline-primary w-100">
                     Rechercher
                 </button>
             </div>
@@ -107,19 +109,25 @@ $role = $_SESSION['user']['role'] ?? '';
                         </td>
 
                         <td>
-                            <?php if ((int) $produit['stock'] <= (int) $produit['seuil_stock']): ?>
+                            <?php
+                            $quantite = (int) ($produit['stock'] ?? 0);
+                            $seuil = (int) ($produit['seuil_stock'] ?? 5);
+                            ?>
+
+                            <?php if ($quantite <= $seuil): ?>
                                 <span class="badge bg-danger">
-                                    <?= (int) $produit['stock'] ?>
+                                    <?= $quantite ?>
+                                    (Stock faible)
                                 </span>
                             <?php else: ?>
                                 <span class="badge bg-success">
-                                    <?= (int) $produit['stock'] ?>
+                                    <?= $quantite ?>
                                 </span>
                             <?php endif; ?>
                         </td>
 
                         <td>
-                            <?php if ((int) $produit['disponible'] === 1): ?>
+                            <?php if ((int) $produit['actif'] === 1): ?>
                                 <span class="badge bg-success">Disponible</span>
                             <?php else: ?>
                                 <span class="badge bg-secondary">Indisponible</span>
@@ -154,7 +162,7 @@ $role = $_SESSION['user']['role'] ?? '';
                                         value="<?= htmlspecialchars(csrfToken(), ENT_QUOTES, 'UTF-8') ?>"
                                     >
 
-                                    <button class="btn btn-sm btn-danger">
+                                    <button type="submit" class="btn btn-sm btn-danger">
                                         Désactiver
                                     </button>
                                 </form>

@@ -47,3 +47,10 @@ INSERT OR IGNORE INTO users (
     'UTILISATEUR',
     'Inactif'
 );
+
+INSERT OR IGNORE INTO statut_commande (code, libelle, description, ordre)
+VALUES
+('EN_ATTENTE', 'En attente', 'Commande enregistrée et en attente de traitement.', 1),
+('EN_PREPARATION', 'En préparation', 'La commande est en cours de préparation.', 2),
+('TERMINEE', 'Terminée', 'La commande est terminée.', 3),
+('ANNULEE', 'Annulée', 'La commande a été annulée.', 4);

@@ -71,7 +71,9 @@ $valeur = function (string $champ) use ($produit): string {
                 <?php foreach ($categories as $categorie): ?>
                     <option
                         value="<?= (int) $categorie['id'] ?>"
-                        <?= (int) ($produit['categorie_id'] ?? 0) === (int) $categorie['id'] ? 'selected' : '' ?>
+                        <?= (int) ($produit['categorie_id'] ?? 0) === (int) $categorie['id']
+                            ? 'selected'
+                            : '' ?>
                     >
                         <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
                     </option>
@@ -103,47 +105,33 @@ $valeur = function (string $champ) use ($produit): string {
             >
         </div>
 
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label for="stock" class="form-label">Stock *</label>
-                <input
-                    type="number"
-                    id="stock"
-                    name="stock"
-                    class="form-control"
-                    min="0"
-                    step="1"
-                    value="<?= $valeur('stock') ?>"
-                    required
-                >
-            </div>
-
-            <div class="col-md-6 mb-3">
-                <label for="seuil_stock" class="form-label">Seuil d'alerte *</label>
-                <input
-                    type="number"
-                    id="seuil_stock"
-                    name="seuil_stock"
-                    class="form-control"
-                    min="0"
-                    step="1"
-                    value="<?= $valeur('seuil_stock') ?>"
-                    required
-                >
-            </div>
-        </div>
-
         <div class="mb-3">
-            <label for="disponible" class="form-label">Disponibilité</label>
-            <select id="disponible" name="disponible" class="form-select">
-                <option value="1" <?= (string) ($produit['disponible'] ?? '1') === '1' ? 'selected' : '' ?>>
+            <label for="actif" class="form-label">Disponibilité</label>
+            <select id="actif" name="actif" class="form-select">
+                <option
+                    value="1"
+                    <?= (string) ($produit['actif'] ?? '1') === '1'
+                        ? 'selected'
+                        : '' ?>
+                >
                     Disponible
                 </option>
 
-                <option value="0" <?= (string) ($produit['disponible'] ?? '1') === '0' ? 'selected' : '' ?>>
+                <option
+                    value="0"
+                    <?= (string) ($produit['actif'] ?? '1') === '0'
+                        ? 'selected'
+                        : '' ?>
+                >
                     Indisponible
                 </option>
             </select>
+        </div>
+
+        <div class="alert alert-info">
+            Le stock initial est automatiquement créé à 0.
+            Vous pourrez gérer la quantité et le seuil d'alerte
+            depuis le module Stock.
         </div>
 
         <button type="submit" class="btn btn-primary">

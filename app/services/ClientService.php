@@ -23,6 +23,7 @@ class ClientService
         );
         $email = trim($data['email'] ?? '');
         $adresse = trim($data['adresse'] ?? '');
+        
 
         if (
             $nom === '' ||
@@ -225,4 +226,5 @@ class ClientService
 
     return $this->clientRepository->delete($id);
 }
+
 }

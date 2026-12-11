@@ -24,6 +24,7 @@ class ProduitController
             : null;
 
         $page = max(1, (int) ($_GET['page'] ?? 1));
+
         $limite = 10;
         $decalage = ($page - 1) * $limite;
 
@@ -49,7 +50,6 @@ class ProduitController
             'nombrePages' => max(1, (int) ceil($total / $limite))
         ]);
     }
-
     public function show(int $id): void
     {
         $produit = $this->service->obtenirParId($id);
@@ -68,19 +68,19 @@ class ProduitController
     {
         Flight::render('produits/form.php', [
             'produit' => [
-                'disponible' => 1,
-                'stock' => 0,
-                'seuil_stock' => 5
+                'actif' => 1
             ],
             'categories' => $this->service->obtenirCategories(),
             'erreur' => null
         ]);
     }
 
+
     public function store(): void
     {
         if (!$this->verifierCsrf()) {
             Flight::halt(403, 'Jeton de sécurité invalide.');
+            return;
         }
 
         $resultat = $this->service->creer($_POST);
@@ -112,11 +112,11 @@ class ProduitController
             'erreur' => null
         ]);
     }
-
     public function update(int $id): void
     {
         if (!$this->verifierCsrf()) {
             Flight::halt(403, 'Jeton de sécurité invalide.');
+            return;
         }
 
         $resultat = $this->service->modifier($id, $_POST);
@@ -137,6 +137,7 @@ class ProduitController
     {
         if (!$this->verifierCsrf()) {
             Flight::halt(403, 'Jeton de sécurité invalide.');
+            return;
         }
 
         $resultat = $this->service->supprimer($id);

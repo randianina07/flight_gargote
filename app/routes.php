@@ -193,9 +193,6 @@ Flight::route('POST /clients/@id:[0-9]+/supprimer', function ($id) {
 
 });//test
 
-// =========================================================
-// CATEGORIES
-// =========================================================
 
 // Consultation
 Flight::route('GET /categories', function () {
@@ -245,9 +242,6 @@ Flight::route('POST /categories/@id:[0-9]+/supprimer', function ($id) {
 });
 
 
-// =========================================================
-// PRODUITS
-// =========================================================
 
 // Consultation
 Flight::route('GET /produits', function () {
@@ -289,9 +283,44 @@ Flight::route('POST /produits/@id:[0-9]+/modifier', function ($id) {
     Flight::get('produitController')->update((int) $id);
 });
 
-// Désactivation
+
 Flight::route('POST /produits/@id:[0-9]+/supprimer', function ($id) {
     AuthMiddleware::requirePermission('produits.gerer');
 
     Flight::get('produitController')->delete((int) $id);
+});
+
+// Liste des commandes
+Flight::route('GET /commandes', function () {
+    Flight::get('commandeController')->index();
+});
+
+// Formulaire de création
+Flight::route('GET /commandes/nouveau', function () {
+    Flight::get('commandeController')->createForm();
+});
+
+// Enregistrement
+Flight::route('POST /commandes', function () {
+    Flight::get('commandeController')->store();
+});
+
+// Détails
+Flight::route('GET /commandes/@id:[0-9]+', function ($id) {
+    Flight::get('commandeController')->show((int) $id);
+});
+
+// Formulaire de modification
+Flight::route('GET /commandes/@id:[0-9]+/modifier', function ($id) {
+    Flight::get('commandeController')->editForm((int) $id);
+});
+
+// Modification
+Flight::route('POST /commandes/@id:[0-9]+/modifier', function ($id) {
+    Flight::get('commandeController')->update((int) $id);
+});
+
+// Changement de statut
+Flight::route('POST /commandes/@id:[0-9]+/statut', function ($id) {
+    Flight::get('commandeController')->changerStatut((int) $id);
 });
