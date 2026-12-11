@@ -1,9 +1,9 @@
-
 <?php
 
 
 require_once __DIR__ . '/config.php';
 
+date_default_timezone_set('Indian/Antananarivo');
 
 
 require_once __DIR__ . '/helpers/security.php';
@@ -35,6 +35,10 @@ require_once __DIR__ . '/controllers/ProduitController.php';
 require_once __DIR__ . '/repositories/CommandeRepository.php';
 require_once __DIR__ . '/services/CommandeService.php';
 require_once __DIR__ . '/controllers/CommandeController.php';
+
+require_once __DIR__ . '/repositories/DashboardRepository.php';
+require_once __DIR__ . '/services/DashboardService.php';
+require_once __DIR__ . '/controllers/DashboardController.php';
 
 
 
@@ -96,6 +100,10 @@ $commandeService = new CommandeService($commandeRepository);
 $commandeController = new CommandeController($commandeService);
 
 
+$dashboardRepository = new DashboardRepository($db);
+$dashboardService = new DashboardService($dashboardRepository);
+$dashboardController = new DashboardController($dashboardService);
+
 Flight::set('db', $db);
 
 Flight::set('authController', $authController);
@@ -106,5 +114,6 @@ Flight::set('clientController', $clientController);
 Flight::set('categorieController', $categorieController);
 Flight::set('produitController', $produitController);
 Flight::set('commandeController', $commandeController);
+Flight::set('dashboardController', $dashboardController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');

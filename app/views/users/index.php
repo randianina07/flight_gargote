@@ -224,6 +224,7 @@ $params = [
         <a href="/admin/utilisateurs/nouveau">+ Créer un utilisateur</a>
         <a href="/profile">Mon profil</a>
         <?php include __DIR__ . '/../partials/logout.php'; ?>
+        <a href="/dashboard">Tableau de bord</a>
     </div>
 
 

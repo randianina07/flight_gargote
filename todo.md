@@ -202,16 +202,16 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 - [X] Afficher un message après la modification du profil ou du mot de passe.
 
 ## 3.5 Module Tableau de bord
-- [ ] Définir avec le Membre 1 la définition exacte d'une vente et du chiffre d'affaires.
-- [ ] Afficher le nombre de commandes sur une période.
-- [ ] Afficher le chiffre d'affaires sur une période.
-- [ ] Afficher le montant moyen d'une commande si pertinent.
-- [ ] Afficher les produits les plus vendus.
-- [ ] Ajouter des filtres par jour, semaine et mois.
-- [ ] Ajouter au moins un graphique adapté aux données.
-- [ ] Exclure ou traiter explicitement les commandes annulées dans les calculs.
-- [ ] Vérifier les résultats avec un jeu de données dont les totaux sont connus.
-- [ ] Réserver le tableau de bord commercial au Gestionnaire, selon la matrice des droits.
+- [X] Définir avec le Membre 1 la définition exacte d'une vente et du chiffre d'affaires.
+- [X] Afficher le nombre de commandes sur une période.
+- [X] Afficher le chiffre d'affaires sur une période.
+- [X] Afficher le montant moyen d'une commande si pertinent.
+- [X] Afficher les produits les plus vendus.
+- [X] Ajouter des filtres par jour, semaine et mois.
+- [X] Ajouter au moins un graphique adapté aux données.
+- [X] Exclure ou traiter explicitement les commandes annulées dans les calculs.
+- [X] Vérifier les résultats avec un jeu de données dont les totaux sont connus.
+- [X] Réserver le tableau de bord commercial au Gestionnaire, selon la matrice des droits.
 
 ## 3.6 Journal des actions — niveau avancé
 - [ ] Définir avec le Membre 1 les opérations commerciales importantes à tracer.
