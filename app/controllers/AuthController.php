@@ -1,81 +1,131 @@
 <?php
-class AuthController {
 
-  public static function showRegister() {
-    Flight::render('auth/register', [
-      'values' => ['nom'=>'','prenom'=>'','email'=>'','telephone'=>''],
-      'errors' => ['nom'=>'','prenom'=>'','email'=>'','password'=>'','confirm_password'=>'','telephone'=>''],
-      'success' => false
-    ]);
-  }
+class AuthController
+{
+    private AuthService $authService;
 
-  public static function validateRegisterAjax() {
-    header('Content-Type: application/json; charset=utf-8');
-
-    try {
-      $pdo  = Flight::db();
-      $repo = new UserRepository($pdo);
-
-      $req = Flight::request();
-
-      $input = [
-        'nom' => $req->data->nom,
-        'prenom' => $req->data->prenom,
-        'email' => $req->data->email,
-        'password' => $req->data->password,
-        'confirm_password' => $req->data->confirm_password,
-        'telephone' => $req->data->telephone,
-      ];
-
-      $res = Validator::validateRegister($input, $repo);
-
-      Flight::json([
-        'ok' => $res['ok'],
-        'errors' => $res['errors'],
-        'values' => $res['values'],
-      ]);
-    } catch (Throwable $e) {
-      http_response_code(500);
-      Flight::json([
-        'ok' => false,
-        'errors' => ['_global' => 'Erreur serveur lors de la validation.'],
-        'values' => []
-      ]);
-    }
-  }
-
-  public static function postRegister() {
-    $pdo  = Flight::db();
-    $repo = new UserRepository($pdo);
-    $svc  = new UserService($repo);
-
-    $req = Flight::request();
-
-    $input = [
-      'nom' => $req->data->nom,
-      'prenom' => $req->data->prenom,
-      'email' => $req->data->email,
-      'password' => $req->data->password,
-      'confirm_password' => $req->data->confirm_password,
-      'telephone' => $req->data->telephone,
-    ];
-
-    $res = Validator::validateRegister($input, $repo);
-
-    if ($res['ok']) {
-      $svc->register($res['values'], (string)$input['password']);
-      Flight::render('auth/register', [
-        'values' => ['nom'=>'','prenom'=>'','email'=>'','telephone'=>''],
-        'errors' => ['nom'=>'','prenom'=>'','email'=>'','password'=>'','confirm_password'=>'','telephone'=>''],
-        'success' => true
-      ]);
-      return;
+    public function __construct(AuthService $authService)
+    {
+        $this->authService = $authService;
     }
 
-    Flight::render('auth/register', [
-      'values' => $res['values'],
-      'errors' => $res['errors'],
-      'success' => false
-    ]);
-  }
+    public function showRegister(): void
+    {
+        Flight::render('auth/register.php', [
+            'error' => $_SESSION['flash_error'] ?? null,
+            'success' => $_SESSION['flash_success'] ?? null,
+            'old' => [],
+            'csrfToken' => csrfToken()
+        ]);
+
+        unset($_SESSION['flash_error'], $_SESSION['flash_success']);
+    }
+
+    public function register(): void
+    {
+        if (!verifyCsrfToken()) {
+            http_response_code(419);
+            Flight::render('auth/register.php', [
+                'error' => 'Le formulaire a expiré. Veuillez réessayer.',
+                'success' => null,
+                'old' => [],
+                'csrfToken' => csrfToken()
+            ]);
+            return;
+        }
+
+        $data = Flight::request()->data->getData();
+
+        $result = $this->authService->register($data);
+
+        Flight::render('auth/register.php', [
+            'error' => $result['success'] ? null : $result['message'],
+            'success' => $result['success'] ? $result['message'] : null,
+            'old' => [
+                'nom' => $data['nom'] ?? '',
+                'prenom' => $data['prenom'] ?? '',
+                'email' => $data['email'] ?? ''
+            ],
+            'csrfToken' => csrfToken()
+        ]);
+    }
+
+    public function showLogin(): void
+    {
+        Flight::render('auth/login.php', [
+            'error' => $_SESSION['flash_error'] ?? null,
+            'old' => [],
+            'csrfToken' => csrfToken()
+        ]);
+
+        unset($_SESSION['flash_error']);
+    }
+
+    public function login(): void
+    {
+        if (!verifyCsrfToken()) {
+            http_response_code(419);
+            Flight::render('auth/login.php', [
+                'error' => 'Le formulaire a expiré. Veuillez réessayer.',
+                'old' => [],
+                'csrfToken' => csrfToken()
+            ]);
+            return;
+        }
+
+        $data = Flight::request()->data->getData();
+
+        $result = $this->authService->login(
+            $data['email'] ?? '',
+            $data['password'] ?? ''
+        );
+
+        if (!$result['success']) {
+            Flight::render('auth/login.php', [
+                'error' => $result['message'],
+                'old' => [
+                    'email' => $data['email'] ?? ''
+                ],
+                'csrfToken' => csrfToken()
+            ]);
+            return;
+        }
+
+        session_regenerate_id(true);
+
+        $_SESSION['user'] = $result['user'];
+
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+        Flight::redirect(AuthMiddleware::homeUrl());
+    }
+
+    public function logout(): void
+    {
+        if (!verifyCsrfToken()) {
+            http_response_code(419);
+            echo 'Requête invalide.';
+            return;
+        }
+
+        $_SESSION = [];
+
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly']
+            );
+        }
+
+        session_destroy();
+
+        Flight::redirect('/login');
+    }
 }
