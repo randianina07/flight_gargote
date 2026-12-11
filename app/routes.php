@@ -192,3 +192,106 @@ Flight::route('POST /clients/@id:[0-9]+/supprimer', function ($id) {
       Flight::get('clientController')->supprimer((int) $id);
 
 });//test
+
+// =========================================================
+// CATEGORIES
+// =========================================================
+
+// Consultation
+Flight::route('GET /categories', function () {
+    AuthMiddleware::requirePermission('categories.consulter');
+
+    Flight::get('categorieController')->index();
+});
+
+// Création : gestionnaire uniquement
+Flight::route('GET /categories/nouveau', function () {
+    AuthMiddleware::requirePermission('categories.gerer');
+
+    Flight::get('categorieController')->createForm();
+});
+
+Flight::route('POST /categories', function () {
+    AuthMiddleware::requirePermission('categories.gerer');
+
+    Flight::get('categorieController')->store();
+});
+
+// Détails
+Flight::route('GET /categories/@id:[0-9]+', function ($id) {
+    AuthMiddleware::requirePermission('categories.consulter');
+
+    Flight::get('categorieController')->show((int) $id);
+});
+
+// Modification
+Flight::route('GET /categories/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('categories.gerer');
+
+    Flight::get('categorieController')->editForm((int) $id);
+});
+
+Flight::route('POST /categories/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('categories.gerer');
+
+    Flight::get('categorieController')->update((int) $id);
+});
+
+// Suppression
+Flight::route('POST /categories/@id:[0-9]+/supprimer', function ($id) {
+    AuthMiddleware::requirePermission('categories.gerer');
+
+    Flight::get('categorieController')->delete((int) $id);
+});
+
+
+// =========================================================
+// PRODUITS
+// =========================================================
+
+// Consultation
+Flight::route('GET /produits', function () {
+    AuthMiddleware::requirePermission('produits.consulter');
+
+    Flight::get('produitController')->index();
+});
+
+// Création
+Flight::route('GET /produits/nouveau', function () {
+    AuthMiddleware::requirePermission('produits.gerer');
+
+    Flight::get('produitController')->createForm();
+});
+
+Flight::route('POST /produits', function () {
+    AuthMiddleware::requirePermission('produits.gerer');
+
+    Flight::get('produitController')->store();
+});
+
+// Détails
+Flight::route('GET /produits/@id:[0-9]+', function ($id) {
+    AuthMiddleware::requirePermission('produits.consulter');
+
+    Flight::get('produitController')->show((int) $id);
+});
+
+// Modification
+Flight::route('GET /produits/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('produits.gerer');
+
+    Flight::get('produitController')->editForm((int) $id);
+});
+
+Flight::route('POST /produits/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('produits.gerer');
+
+    Flight::get('produitController')->update((int) $id);
+});
+
+// Désactivation
+Flight::route('POST /produits/@id:[0-9]+/supprimer', function ($id) {
+    AuthMiddleware::requirePermission('produits.gerer');
+
+    Flight::get('produitController')->delete((int) $id);
+});
