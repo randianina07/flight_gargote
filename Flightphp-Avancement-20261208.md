@@ -36,7 +36,7 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Produits et catégories | À faire | … |
+| 1 | Produits et catégories | `Terminé`| … |
 | 2 | Commandes et lignes de commande | À faire | … |
 | 3 | Tri, recherche et filtres | À faire | … |
 | 4 | Formulaires complets | À faire | … |
@@ -53,15 +53,15 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [ ] | … | … |
-| Liste des produits avec leur catégorie | [ ] | … | … |
-| Détail d'un produit | [ ] | … | … |
-| Création et modification d'un produit (prix, stock, catégorie) | [ ] | … | … |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
+| Tables `Category` et `Product` ajoutées au schéma | [X] | 11/12/2026 | ETU004060 |
+| Liste des produits avec leur catégorie | [X] | 11/12/2026 | ETU004060 |
+| Détail d'un produit | [ ] | 11/12/2026 | ETU004060 |
+| Création et modification d'un produit (prix, stock, catégorie) | [X] | 11/12/2026 | ETU004060 |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [X] | 11/12/2026 | ETU004060 |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
-…
+ETU004060
 
 ---
 
