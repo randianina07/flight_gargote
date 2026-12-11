@@ -32,6 +32,13 @@ require_once __DIR__ . '/controllers/ClientController.php';
 require_once __DIR__ . '/controllers/CategorieController.php';
 require_once __DIR__ . '/controllers/ProduitController.php';
 
+require_once __DIR__ . '/repositories/CommandeRepository.php';
+require_once __DIR__ . '/services/CommandeService.php';
+require_once __DIR__ . '/controllers/CommandeController.php';
+
+
+
+
 
 
 $db = getDatabaseConnection();
@@ -84,6 +91,9 @@ $produitService = new ProduitService($produitRepository);
 
 $produitController = new ProduitController($produitService);
 
+$commandeRepository = new CommandeRepository($db);
+$commandeService = new CommandeService($commandeRepository);
+$commandeController = new CommandeController($commandeService);
 
 
 Flight::set('db', $db);
@@ -95,7 +105,6 @@ Flight::set('profileController', $profileController);
 Flight::set('clientController', $clientController);
 Flight::set('categorieController', $categorieController);
 Flight::set('produitController', $produitController);
-
-
+Flight::set('commandeController', $commandeController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');

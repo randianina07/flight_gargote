@@ -8,7 +8,6 @@ class ProduitRepository
     {
         $this->db = $db;
     }
-
     public function findAll(
         string $recherche = '',
         ?int $categorieId = null,
@@ -16,9 +15,16 @@ class ProduitRepository
         int $decalage = 0
     ): array {
         $sql = "
-            SELECT p.*, c.nom AS categorie_nom
+            SELECT
+                p.*,
+                c.nom AS categorie_nom,
+                COALESCE(s.quantite, 0) AS stock,
+                COALESCE(s.seuil_alerte, 5) AS seuil_stock
             FROM produit p
-            INNER JOIN categorie c ON c.id = p.categorie_id
+            INNER JOIN categorie c
+                ON c.id = p.categorie_id
+            LEFT JOIN stock s
+                ON s.produit_id = p.id
             WHERE p.deleted_at IS NULL
               AND c.deleted_at IS NULL
               AND (
@@ -56,9 +62,10 @@ class ProduitRepository
 
         $stmt->execute();
 
-        return $stmt->fetchAll();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+   
     public function countAll(
         string $recherche = '',
         ?int $categorieId = null
@@ -66,7 +73,8 @@ class ProduitRepository
         $sql = "
             SELECT COUNT(*)
             FROM produit p
-            INNER JOIN categorie c ON c.id = p.categorie_id
+            INNER JOIN categorie c
+                ON c.id = p.categorie_id
             WHERE p.deleted_at IS NULL
               AND c.deleted_at IS NULL
               AND (
@@ -93,17 +101,25 @@ class ProduitRepository
     public function findById(int $id): ?array
     {
         $stmt = $this->db->prepare("
-            SELECT p.*, c.nom AS categorie_nom
+            SELECT
+                p.*,
+                c.nom AS categorie_nom,
+                COALESCE(s.quantite, 0) AS stock,
+                COALESCE(s.seuil_alerte, 5) AS seuil_stock
             FROM produit p
-            INNER JOIN categorie c ON c.id = p.categorie_id
+            INNER JOIN categorie c
+                ON c.id = p.categorie_id
+            LEFT JOIN stock s
+                ON s.produit_id = p.id
             WHERE p.id = :id
               AND p.deleted_at IS NULL
         ");
 
         $stmt->execute(['id' => $id]);
 
-        return $stmt->fetch() ?: null;
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
+
 
     public function findCategories(): array
     {
@@ -114,8 +130,9 @@ class ProduitRepository
             ORDER BY nom
         ");
 
-        return $stmt->fetchAll();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
 
     public function categorieExiste(int $id): bool
     {
@@ -133,40 +150,67 @@ class ProduitRepository
 
     public function create(array $data): int
     {
-        $stmt = $this->db->prepare("
-            INSERT INTO produit (
-                categorie_id,
-                nom,
-                description,
-                prix,
-                disponible,
-                stock,
-                seuil_stock
-            )
-            VALUES (
-                :categorie_id,
-                :nom,
-                :description,
-                :prix,
-                :disponible,
-                :stock,
-                :seuil_stock
-            )
-        ");
+        try {
+            $this->db->beginTransaction();
 
-        $stmt->execute([
-            'categorie_id' => $data['categorie_id'],
-            'nom' => $data['nom'],
-            'description' => $data['description'],
-            'prix' => $data['prix'],
-            'disponible' => $data['disponible'],
-            'stock' => $data['stock'],
-            'seuil_stock' => $data['seuil_stock']
-        ]);
+            $stmt = $this->db->prepare("
+                INSERT INTO produit (
+                    categorie_id,
+                    nom,
+                    description,
+                    prix,
+                    actif
+                )
+                VALUES (
+                    :categorie_id,
+                    :nom,
+                    :description,
+                    :prix,
+                    :actif
+                )
+            ");
 
-        return (int) $this->db->lastInsertId();
+            $stmt->execute([
+                'categorie_id' => $data['categorie_id'],
+                'nom' => $data['nom'],
+                'description' => $data['description'] ?: null,
+                'prix' => $data['prix'],
+                'actif' => $data['actif'] ?? 1
+            ]);
+
+            $produitId = (int) $this->db->lastInsertId();
+
+            $stmtStock = $this->db->prepare("
+                INSERT INTO stock (
+                    produit_id,
+                    quantite,
+                    seuil_alerte
+                )
+                VALUES (
+                    :produit_id,
+                    0,
+                    5
+                )
+            ");
+
+            $stmtStock->execute([
+                'produit_id' => $produitId
+            ]);
+
+            $this->db->commit();
+
+            return $produitId;
+
+        } catch (Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+
+            throw $e;
+        }
     }
 
+  
     public function update(int $id, array $data): bool
     {
         $stmt = $this->db->prepare("
@@ -175,9 +219,7 @@ class ProduitRepository
                 nom = :nom,
                 description = :description,
                 prix = :prix,
-                disponible = :disponible,
-                stock = :stock,
-                seuil_stock = :seuil_stock,
+                actif = :actif,
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = :id
               AND deleted_at IS NULL
@@ -187,11 +229,9 @@ class ProduitRepository
             'id' => $id,
             'categorie_id' => $data['categorie_id'],
             'nom' => $data['nom'],
-            'description' => $data['description'],
+            'description' => $data['description'] ?: null,
             'prix' => $data['prix'],
-            'disponible' => $data['disponible'],
-            'stock' => $data['stock'],
-            'seuil_stock' => $data['seuil_stock']
+            'actif' => $data['actif'] ?? 1
         ]);
     }
 
@@ -200,7 +240,7 @@ class ProduitRepository
         $stmt = $this->db->prepare("
             UPDATE produit
             SET deleted_at = CURRENT_TIMESTAMP,
-                disponible = 0,
+                actif = 0,
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = :id
               AND deleted_at IS NULL

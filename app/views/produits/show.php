@@ -42,17 +42,22 @@
 
             <p>
                 <strong>Stock :</strong>
-                <?= (int) $produit['stock'] ?>
+                <?= (int) ($produit['stock'] ?? 0) ?>
             </p>
 
             <p>
                 <strong>Seuil d'alerte :</strong>
-                <?= (int) $produit['seuil_stock'] ?>
+                <?= (int) ($produit['seuil_stock'] ?? 5) ?>
             </p>
 
             <p>
                 <strong>Disponibilité :</strong>
-                <?= (int) $produit['disponible'] === 1 ? 'Disponible' : 'Indisponible' ?>
+
+                <?php if ((int) $produit['actif'] === 1): ?>
+                    <span class="badge bg-success">Disponible</span>
+                <?php else: ?>
+                    <span class="badge bg-secondary">Indisponible</span>
+                <?php endif; ?>
             </p>
 
             <p>

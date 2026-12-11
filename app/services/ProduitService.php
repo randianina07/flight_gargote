@@ -50,11 +50,10 @@ class ProduitService
 
         $categorieId = (int) ($data['categorie_id'] ?? 0);
         $prix = $data['prix'] ?? '';
-        $stock = $data['stock'] ?? '';
-        $seuilStock = $data['seuil_stock'] ?? '';
 
-        $disponible = isset($data['disponible'])
-            ? (int) $data['disponible']
+
+        $disponible = isset($data['actif'])
+            ? (int) $data['actif']
             : 0;
 
         if ($nom === '') {
@@ -85,25 +84,7 @@ class ProduitService
             ];
         }
 
-        if (
-            filter_var($stock, FILTER_VALIDATE_INT) === false
-            || (int) $stock < 0
-        ) {
-            return [
-                'success' => false,
-                'message' => 'Le stock doit être un entier positif ou nul.'
-            ];
-        }
 
-        if (
-            filter_var($seuilStock, FILTER_VALIDATE_INT) === false
-            || (int) $seuilStock < 0
-        ) {
-            return [
-                'success' => false,
-                'message' => 'Le seuil de stock doit être un entier positif ou nul.'
-            ];
-        }
 
         if (!in_array($disponible, [0, 1], true)) {
             return [
@@ -119,9 +100,7 @@ class ProduitService
                 'nom' => $nom,
                 'description' => $description !== '' ? $description : null,
                 'prix' => (float) $prix,
-                'disponible' => $disponible,
-                'stock' => (int) $stock,
-                'seuil_stock' => (int) $seuilStock
+                'actif' => $disponible,
             ]
         ];
     }
