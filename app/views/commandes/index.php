@@ -164,6 +164,8 @@ unset($_SESSION['message']);
 
     <?php endif; ?>
 
+    <a href="<?= htmlspecialchars(AuthMiddleware::homeUrl(), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-secondary">Retour</a>
+
 </div>
     <script src="/js/bootstrap.bundle.min.js"></script>
 

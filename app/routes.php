@@ -45,14 +45,11 @@ Flight::route('POST /login', function () {
     Flight::get('authController')->login();
 });
 
-// Test 
+// Tableau de bord commercial : réservé au Gestionnaire (permission dashboard.consulter)
 Flight::route('GET /dashboard', function () {
-    AuthMiddleware::requireLogin();
+    AuthMiddleware::requirePermission('dashboard.consulter');
 
-    Flight::render('dashboard.php', [
-        'user' => $_SESSION['user'],
-        'csrfToken' => csrfToken()
-    ]);
+    Flight::get('dashboardController')->index();
 });
 
 //Liste des utilisateurs 
