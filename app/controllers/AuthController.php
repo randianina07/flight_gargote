@@ -34,4 +34,61 @@ class AuthController
             ]
         ]);
     }
+
+    public function showLogin(): void
+    {
+        Flight::render('auth/login.php', [
+            'error' => null,
+            'old' => []
+        ]);
+    }
+
+    public function login(): void
+    {
+        $data = Flight::request()->data->getData();
+
+        $result = $this->authService->login(
+            $data['email'] ?? '',
+            $data['password'] ?? ''
+        );
+
+        if (!$result['success']) {
+            Flight::render('auth/login.php', [
+                'error' => $result['message'],
+                'old' => [
+                    'email' => $data['email'] ?? ''
+                ]
+            ]);
+            return;
+        }
+
+        session_regenerate_id(true);
+
+        $_SESSION['user'] = $result['user'];
+
+        Flight::redirect('/dashboard');
+    }
+
+    public function logout(): void
+    {
+        $_SESSION = [];
+
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+
+            setcookie(
+                session_name(),
+                '',
+                time() - 42000,
+                $params['path'],
+                $params['domain'],
+                $params['secure'],
+                $params['httponly']
+            );
+        }
+
+        session_destroy();
+
+        Flight::redirect('/login');
+    }
 }
