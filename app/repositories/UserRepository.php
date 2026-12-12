@@ -1,20 +1,44 @@
 <?php
-class UserRepository {
-  private $pdo;
-  public function __construct(PDO $pdo) { $this->pdo = $pdo; }
 
-  public function emailExists($email) {
-    $st = $this->pdo->prepare("SELECT 1 FROM users WHERE email=? LIMIT 1");
-    $st->execute([(string)$email]);
-    return (bool)$st->fetchColumn();
-  }
+class UserRepository
+{
+    private PDO $db;
 
-  public function create($nom, $prenom, $email, $hash, $telephone) {
-    $st = $this->pdo->prepare("
-      INSERT INTO users(nom, prenom, email, password_hash, telephone)
-      VALUES(?,?,?,?,?)
-    ");
-    $st->execute([(string)$nom, (string)$prenom, (string)$email, (string)$hash, (string)$telephone]);
-    return $this->pdo->lastInsertId();
-  }
+    public function __construct(PDO $db)
+    {
+        $this->db = $db;
+    }
+
+    public function findByEmail(string $email): ?array
+    {
+        $sql = "SELECT * FROM users WHERE email = :email LIMIT 1";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['email' => trim($email)]);
+
+        $user = $stmt->fetch();
+
+        return $user ?: null;
+    }
+
+    public function create(
+        string $nom,
+        string $prenom,
+        string $email,
+        string $passwordHash
+    ): bool {
+        $sql = "
+            INSERT INTO users (nom, prenom, email, password_hash)
+            VALUES (:nom, :prenom, :email, :password_hash)
+        ";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            'nom' => $nom,
+            'prenom' => $prenom,
+            'email' => $email,
+            'password_hash' => $passwordHash
+        ]);
+    }
 }
