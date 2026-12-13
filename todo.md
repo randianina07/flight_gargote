@@ -183,7 +183,7 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 
 ## 3.3 Module Gestion des utilisateurs
 - [X] Créer la liste des utilisateurs.
-- [ ] Afficher le nom, l'adresse e-mail, le rôle et le statut du compte.
+- [X] Afficher le nom, l'adresse e-mail, le rôle et le statut du compte.
 - [ ] Créer un compte utilisateur.
 - [ ] Modifier les informations d'un compte.
 - [ ] Attribuer ou modifier un rôle.
