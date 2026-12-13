@@ -42,7 +42,7 @@ class UserRepository
         ]);
     }
 
-    public function findPaginated(string $search, string $role, string $sort, string $direction, int $limit, int $offset): array {
+    public function findPaginated(string $search, string $role, string $statut, string $sort, string $direction, int $limit, int $offset): array {
         $conditions = [];
         $params = [];
 
@@ -64,6 +64,14 @@ class UserRepository
             $role = '';
         }
 
+        $statuts = ['Actif', 'Inactif'];
+        if (in_array($statut, $statuts, true)) {
+            $conditions[] = "statut = :statut";
+            $params[':statut'] = $statut;
+        } else {
+            $statut = '';
+        }
+
         $where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
 
         $countSql = "SELECT COUNT(*) FROM users $where";
@@ -78,7 +86,8 @@ class UserRepository
             'prenom' => 'prenom',
             'email' => 'email',
             'role' => 'role',
-            'date' => 'created_at'
+            'date' => 'created_at',
+            'statut' => 'statut'
         ];
 
         $sortColumn = $colonnesTri[$sort] ?? 'created_at';
@@ -89,7 +98,7 @@ class UserRepository
         }
 
         $sql = "
-            SELECT id, nom, prenom, email, role, created_at
+            SELECT id, nom, prenom, email, role, created_at, statut
             FROM users
             $where
             ORDER BY $sortColumn $direction

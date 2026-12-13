@@ -4,6 +4,7 @@ $e = fn($value) => htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8')
 $users = $users ?? [];
 $search = $search ?? '';
 $role = $role ?? '';
+$statut = $statut ?? '';
 $sort = $sort ?? 'nom';
 $direction = $direction ?? 'ASC';
 $page = $page ?? 1;
@@ -12,6 +13,7 @@ $totalPages = $totalPages ?? 1;
 $params = [
     'search' => $search,
     'role' => $role,
+    'statut' => $statut,
     'sort' => $sort,
     'direction' => $direction
 ];
@@ -160,6 +162,18 @@ $params = [
             </option>
         </select>
 
+        <select name="statut">
+            <option value="">Tous les statuts</option>
+
+            <option value="Actif" <?= $statut === 'Actif' ? 'selected' : '' ?>>
+                Actif
+            </option>
+
+            <option value="Inactif" <?= $statut === 'Inactif' ? 'selected' : '' ?>>
+                Inactif
+            </option>
+        </select>
+
         <select name="sort">
             <option value="nom" <?= $sort === 'nom' ? 'selected' : '' ?>>
                 Trier par nom
@@ -198,6 +212,7 @@ $params = [
                 <th>Email</th>
                 <th>Rôle</th>
                 <th>Date de création</th>
+                <th>Statut</th>
             </tr>
         </thead>
 
@@ -225,6 +240,7 @@ $params = [
                         </span>
                     </td>
                     <td><?= $e($user['created_at'] ?? '') ?></td>
+                    <td><?= $e($user['statut'] ?? '') ?></td>
                 </tr>
             <?php endforeach; ?>
 

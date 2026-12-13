@@ -13,6 +13,7 @@ class UserController
     {
         $search = trim($_GET['search'] ?? '');
         $role = trim($_GET['role'] ?? '');
+        $statut = trim($_GET['statut'] ?? '');
 
         $sort = $_GET['sort'] ?? 'date';
         $direction = $_GET['direction'] ?? 'DESC';
@@ -21,6 +22,7 @@ class UserController
         $data = $this->userService->getUsers(
             $search,
             $role,
+            $statut,
             $sort,
             $direction,
             $page
@@ -33,6 +35,7 @@ class UserController
             'totalPages' => $data['totalPages'],
             'search' => $search,
             'role' => $role,
+            'statut' => $statut,
             'sort' => $sort,
             'direction' => $direction
         ]);

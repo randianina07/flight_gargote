@@ -12,6 +12,7 @@ class UserService
     public function getUsers(
         string $search = '',
         string $role = '',
+        string $statut = '',
         string $sort = 'date',
         string $direction = 'DESC',
         int $page = 1
@@ -23,6 +24,7 @@ class UserService
         $result = $this->userRepository->findPaginated(
             $search,
             $role,
+            $statut,
             $sort,
             $direction,
             $limit,
