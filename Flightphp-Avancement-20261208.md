@@ -22,8 +22,8 @@
 
 ## Prérequis : niveau 1 validé
 
-- [ ] Inscription, connexion et déconnexion fonctionnent (mot de passe haché)
-- [ ] Les rôles et la protection des routes fonctionnent
+- [X] Inscription, connexion et déconnexion fonctionnent (mot de passe haché)
+- [X] Les rôles et la protection des routes fonctionnent
 - [ ] Les clients : liste, détail, création, modification et suppression avec confirmation
 - [ ] La base SQLite se recrée à partir de `schema.sql` et `seed.sql`
 - [ ] Le `README` permet de lancer le projet
@@ -116,6 +116,14 @@
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 |---|---|---|
+| Inscription | Nom obligatoire | Le nom est obligatoire. |
+| Inscription | Email obligatoire et format valide | Adresse email invalide. |
+| Inscription | Mot de passe d'au moins 8 caractères | Le mot de passe doit contenir au moins 8 caractères. |
+| Inscription | Confirmation identique au mot de passe | Les mots de passe ne correspondent pas. |
+| Inscription | Email unique | Cette adresse email est déjà utilisée. |
+| Connexion | Email obligatoire et format valide | Adresse email invalide. |
+| Connexion | Mot de passe obligatoire | Le mot de passe est obligatoire. |
+| Connexion | Identifiants corrects | Email ou mot de passe incorrect. |
 | … | … | … |
 
 ---
@@ -197,14 +205,14 @@
 ## Étape 10 : Jalon final et démonstration
 
 - [ ] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` à jour (installation, lancement, comptes de démonstration)
+- [X] `README` à jour (installation, lancement, comptes de démonstration)
 - [ ] `schema.sql` et `seed.sql` à jour
 - [ ] Maquettes et charte ajoutées au dépôt
 - [ ] Note de recherche complète, sources incluses
 
 **Scénario de démonstration réalisé sans erreur :**
 
-- [ ] S'inscrire, puis se connecter
+- [X] S'inscrire, puis se connecter
 - [ ] Créer un client avec une erreur volontaire dans le formulaire, puis la corriger
 - [ ] Créer une commande de deux lignes pour ce client
 - [ ] Filtrer et trier la liste des commandes, puis ouvrir le détail de l'une d'elles
