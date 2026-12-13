@@ -1,36 +1,92 @@
-# Mini squelette FlightPHP MVC – Validation AJAX (PHP 7 + Bootstrap)
+# Flight Gargote — Installation et lancement
 
-## Objectif
-- Formulaire d’inscription avec **validation AJAX** (endpoint JSON) + **soumission finale** (POST classique).
-- **Une seule source de vérité** des règles de validation côté serveur (`app/services/Validator.php`).
+## 1. Prérequis
 
-## Prérequis
-- PHP 7.x
-- MySQL
-- Apache (XAMPP/WAMP/MAMP)
-- FlightPHP installé (recommandé via Composer)
+Installer les éléments suivants :
 
-## Installation Flight (option Composer)
-1) Ouvrir un terminal dans le dossier du projet
-2) Installer les dépendances :
+- PHP 8.x
+- Composer
+- SQLite
+- Extension PHP `pdo_sqlite`
+
+Vérifier les installations :
+
+```bash
+php -v
+composer --version
+php -m | grep -i sqlite
+```
+
+## 2. Installation du projet
+
+Se placer à la racine
+
+Installer les dépendances :
+
 ```bash
 composer install
 ```
-> Si vous êtes offline, vous pouvez préparer le dossier `vendor/` une fois en ligne et le copier sur les PCs des étudiants.
 
-## Configuration DB
-1) Créer la base et la table : `database/schema.sql`
-2) Configurer l’accès DB : `app/config.php`
+Générer l'autoload :
 
-## Lancement (XAMPP)
-- Placez le projet dans `htdocs/` (ou équivalent).
-- Accès : `http://localhost/flight-mvc-validation-skeleton/public/register`
+```bash
+composer dump-autoload
+```
 
-## Routes
-- GET  /register                 -> page formulaire
-- POST /register                 -> inscription (revalide + insert)
-- POST /api/validate/register     -> validation AJAX (JSON)
+## 3. Initialisation de la base de données
 
-## Notes pédagogiques
-- AJAX améliore l’UX.
-- La sécurité reste côté serveur : `POST /register` **revalide toujours**.
+Créer les tables :
+
+```bash
+sqlite3 database/gargote.sqlite < database/schema.sql
+```
+
+Insérer les utilisateurs de test :
+
+```bash
+sqlite3 database/gargote.sqlite < database/seed.sql
+```
+
+Vérifier les utilisateurs :
+
+```bash
+sqlite3 database/gargote.sqlite "SELECT id, nom, prenom, email, role FROM users;"
+```
+
+## 4. Lancement du serveur
+
+Depuis la racine du projet :
+
+```bash
+php -S localhost:8000 -t public
+```
+
+Ouvrir dans le navigateur :
+
+```text
+http://localhost:8000
+```
+
+Pages disponibles :
+
+- Inscription : `http://localhost:8000/register`
+- Connexion : `http://localhost:8000/login`
+- Tableau de bord : `http://localhost:8000/dashboard`
+
+## 5. Vérification de la syntaxe PHP
+
+Pour vérifier les fichiers PHP :
+
+```bash
+find app public -name "*.php" -exec php -l {} \;
+```
+
+## 6. Réinitialiser la base de données
+
+**Attention : cette commande supprime les données existantes.**
+
+```bash
+rm -f database/gargote.sqlite
+sqlite3 database/gargote.sqlite < database/schema.sql
+sqlite3 database/gargote.sqlite < database/seed.sql
+```
