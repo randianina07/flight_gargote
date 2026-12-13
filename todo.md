@@ -299,3 +299,20 @@ Le Membre 2 développe la sécurité de l'application, les comptes utilisateurs,
 - **Niveau 3 — Avancé :** mot de passe oublié par e-mail, historique, corbeille et journal des actions.
 
 > **Important :** les rôles définissent les droits dans l'application ; les Membres 1 et 2 définissent qui développe chaque module. Même si chacun a un responsable principal, les deux membres doivent participer à la conception, aux tests et à la démonstration.
+
+
+| Fonctionnalités | Visiteur | Utilisateur | Gestionnaire | Administrateur |
+|---|:---:|:---:|:---:|:---:|
+| Consulter les produits | ✓ | ✓ | ✓ | — |
+| Consulter les catégories | ✓ | ✓ | ✓ | — |
+| Gérer les clients | — | Partiel | ✓ | — |
+| Gérer les produits | — | — | ✓ | — |
+| Gérer les catégories | — | — | ✓ | — |
+| Créer une commande | — | ✓ | ✓ | — |
+| Modifier une commande | — | ✓ | ✓ | — |
+| Annuler une commande | — | — | ✓ | — |
+| Consulter les ventes | — | — | ✓ | — |
+| Consulter le tableau de bord | — | — | ✓ | — |
+| Gérer les comptes | — | — | — | ✓ |
+| Attribuer les rôles | — | — | — | ✓ |
+| Consulter le journal des actions | — | — | — | ✓ |
