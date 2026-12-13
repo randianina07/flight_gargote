@@ -41,4 +41,75 @@ class UserRepository
             'password_hash' => $passwordHash
         ]);
     }
+
+    public function findPaginated(string $search, string $role, string $sort, string $direction, int $limit, int $offset): array {
+        $conditions = [];
+        $params = [];
+
+        if ($search !== '') {
+            $conditions[] = "( nom LIKE :search OR prenom LIKE :search OR email LIKE :search )";
+            $params[':search'] = '%' . $search . '%';
+        }
+
+        $rolesAutorises = [
+            'UTILISATEUR',
+            'GESTIONNAIRE',
+            'ADMINISTRATEUR'
+        ];
+
+        if (in_array($role, $rolesAutorises, true)) {
+            $conditions[] = "role = :role";
+            $params[':role'] = $role;
+        } else {
+            $role = '';
+        }
+
+        $where = $conditions ? 'WHERE ' . implode(' AND ', $conditions) : '';
+
+        $countSql = "SELECT COUNT(*) FROM users $where";
+
+        $countStmt = $this->db->prepare($countSql);
+        $countStmt->execute($params);
+
+        $total = (int) $countStmt->fetchColumn();
+
+        $colonnesTri = [
+            'nom' => 'nom',
+            'prenom' => 'prenom',
+            'email' => 'email',
+            'role' => 'role',
+            'date' => 'created_at'
+        ];
+
+        $sortColumn = $colonnesTri[$sort] ?? 'created_at';
+
+        $direction = strtoupper($direction);
+        if (!in_array($direction, ['ASC', 'DESC'], true)) {
+            $direction = 'DESC';
+        }
+
+        $sql = "
+            SELECT id, nom, prenom, email, role, created_at
+            FROM users
+            $where
+            ORDER BY $sortColumn $direction
+            LIMIT :limit OFFSET :offset
+        ";
+
+        $stmt = $this->db->prepare($sql);
+
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value);
+        }
+
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return [
+            'users' => $stmt->fetchAll(PDO::FETCH_ASSOC),
+            'total' => $total
+        ];
+    }
 }
