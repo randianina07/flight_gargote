@@ -38,7 +38,7 @@
 |---|---|---|---|
 | 1 | Mot de passe oublié | Terminé | 14/12/2026 |
 | 2 | Vérification de l'adresse e-mail | Terminé | 14/12/2026 |
-| 3 | Journal des actions sensibles | À faire | … |
+| 3 | Journal des actions sensibles | Terminé | 14/12/2026 |
 | 4 | Historique des changements de statut des commandes | À faire | … |
 | 5 | Tests de sécurité de la partie 1 | À faire | … |
 | 6 | Jalon de la partie 1 | À faire | … |
@@ -94,19 +94,23 @@ Cette règle permet de vérifier que l'adresse e-mail appartient bien à l'utili
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table `AuditLog` ajoutée au schéma | [ ] | … | … |
-| Connexions échouées enregistrées | [ ] | … | … |
-| Suppressions (logiques et définitives) enregistrées | [ ] | … | … |
-| Changements de rôle enregistrés | [ ] | … | … |
-| Écran `/admin/journal` réservé à l'administrateur | [ ] | … | … |
-| Liste paginée avec filtre par action, utilisateur et date | [ ] | … | … |
-| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [ ] | … | … |
+| Table `AuditLog` ajoutée au schéma | [X] | 14/12/2026 | ETU003912 |
+| Connexions échouées enregistrées | [X] | 14/12/2026 | ETU003912 |
+| Suppressions (logiques et définitives) enregistrées | [X] | 14/12/2026 | ETU003912 |
+| Changements de rôle enregistrés | [X] | 14/12/2026 | ETU003912 |
+| Écran `/admin/journal` réservé à l'administrateur | [X] | 14/12/2026 | ETU003912 |
+| Liste paginée avec filtre par action, utilisateur et date | [X] | 14/12/2026 | ETU003912 |
+| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [X] | 14/12/2026 | ETU003912 |
 
 **Liste des actions journalisées et justification de chacune :**
 
 | Action | Raison de la journaliser |
 |---|---|
-| … | … |
+| Connexion échouée (`LOGIN_FAILED`) | Pour savoir quand quelqu'un essaie de se connecter sans succès. |
+| Suppression logique (`USER_SOFT_DELETE`) | Pour garder une trace des utilisateurs désactivés. |
+| Suppression définitive (`USER_HARD_DELETE`) | Pour savoir quel utilisateur a été définitivement supprimé et par qui. |
+| Changement de rôle (`ROLE_CHANGED`) | Pour savoir qui a modifié les permissions d'un utilisateur. |
+| Consultation du journal (`JOURNAL_VIEWED`) | Pour savoir qui consulte l'historique des actions sensibles. |
 
 ---
 
