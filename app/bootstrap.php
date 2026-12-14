@@ -42,8 +42,9 @@ require_once __DIR__ . '/controllers/DashboardController.php';
 require_once __DIR__ . '/controllers/PasswordResetController.php';
 require_once __DIR__ . '/repositories/EmailVerificationRepository.php';
 require_once __DIR__ . '/controllers/EmailVerificationController.php';
-
-
+require_once __DIR__ . '/repositories/AuditLogRepository.php';
+require_once __DIR__ . '/services/AuditLogService.php';
+require_once __DIR__ . '/controllers/AuditLogController.php';
 
 $db = getDatabaseConnection();
 
@@ -57,15 +58,29 @@ if (file_exists($schemaPath)) {
     }
 }
 
+// Journal des actions
+$auditLogRepository = new AuditLogRepository($db);
+$auditLogService = new AuditLogService($auditLogRepository);
 
-
+// Utilisateurs
 $userRepository = new UserRepository($db);
 
-$authService = new AuthService($userRepository);
+$authService = new AuthService(
+    $userRepository,
+    $auditLogService
+);
+
 $authController = new AuthController($authService);
 
-$userService = new UserService($userRepository);
+$userService = new UserService(
+    $userRepository,
+    $auditLogService
+);
+
 $userController = new UserController($userService);
+
+// Controller du journal
+$auditLogController = new AuditLogController($auditLogService);
 
 
 
@@ -122,5 +137,6 @@ Flight::set('commandeController', $commandeController);
 Flight::set('dashboardController', $dashboardController);
 Flight::set('passwordResetController', $passwordResetController);
 Flight::set('emailVerificationController', $emailVerificationController);
+Flight::set('auditLogController', $auditLogController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');

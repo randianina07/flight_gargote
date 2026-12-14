@@ -96,6 +96,11 @@ Flight::route('POST /admin/utilisateurs/@id/supprimer', function ($id) {
     Flight::get('userController')->delete((int) $id);
 });
 
+Flight::route('POST /admin/utilisateurs/@id/supprimer-definitivement', function ($id) {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->permanentlyDelete((int) $id);
+});
+
 // Profil de l'utilisateur connecté
 Flight::route('GET /profile', function () {
     Flight::get('profileController')->index();
@@ -361,4 +366,10 @@ Flight::route('POST /change-email', function () {
 
 Flight::route('POST /resend-verification', function () {
     Flight::get('emailVerificationController')->resendVerification();
+});
+
+// Journal des actions sensibles
+Flight::route('GET /admin/journal', function () {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('auditLogController')->index();
 });

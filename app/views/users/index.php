@@ -225,6 +225,7 @@ $params = [
         <a href="/profile">Mon profil</a>
         <?php include __DIR__ . '/../partials/logout.php'; ?>
         <a href="/dashboard">Tableau de bord</a>
+        <a href="/admin/journal">Journal des actions</a>
     </div>
 
 
@@ -335,6 +336,21 @@ $params = [
                                 value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
 
                             <button type="submit">Supprimer</button>
+                        </form>
+
+                        <form method="POST"
+                            action="/admin/utilisateurs/<?= (int) $user['id'] ?>/supprimer-definitivement"
+                            style="display:inline"
+                            onsubmit="return confirm('ATTENTION : cette suppression est définitive. Continuer ?');">
+
+                            <input type="hidden"
+                                name="csrf_token"
+                                value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
+
+                            <button type="submit"
+                                style="background:#dc2626;">
+                                Supprimer définitivement
+                            </button>
                         </form>
                     </td>
                 </tr>
