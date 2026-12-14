@@ -61,7 +61,7 @@ class AuthService
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
         try {
-            $this->userRepository->create(
+            $userId = $this->userRepository->create(
                 $nom,
                 $prenom,
                 $email,
@@ -78,7 +78,8 @@ class AuthService
 
         return [
             'success' => true,
-            'message' => 'Inscription réussie. Vous pouvez maintenant vous connecter.'
+            'message' => 'Compte créé. Veuillez consulter le lien de vérification de votre adresse e-mail avant de vous connecter.',
+            'user_id' => $userId
         ];
     }
 
@@ -116,6 +117,14 @@ class AuthService
             return [
                 'success' => false,
                 'message' => 'Ce compte est désactivé. Contactez un administrateur.'
+            ];
+        }
+
+        if (empty($user['email_verified_at'])) {
+            return [
+                'success' => false,
+                'message' => 'Veuillez vérifier votre adresse e-mail avant de vous connecter.',
+                'email_not_verified' => $email
             ];
         }
 

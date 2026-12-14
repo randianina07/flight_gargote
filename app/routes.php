@@ -294,11 +294,13 @@ Flight::route('GET /commandes', function () {
 
 // Formulaire de création
 Flight::route('GET /commandes/nouveau', function () {
+    AuthMiddleware::requirePermission('commandes.creer');
     Flight::get('commandeController')->createForm();
 });
 
 // Enregistrement
 Flight::route('POST /commandes', function () {
+    AuthMiddleware::requirePermission('commandes.creer');
     Flight::get('commandeController')->store();
 });
 
@@ -309,11 +311,13 @@ Flight::route('GET /commandes/@id:[0-9]+', function ($id) {
 
 // Formulaire de modification
 Flight::route('GET /commandes/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('commandes.modifier');
     Flight::get('commandeController')->editForm((int) $id);
 });
 
 // Modification
 Flight::route('POST /commandes/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('commandes.modifier');
     Flight::get('commandeController')->update((int) $id);
 });
 
@@ -338,4 +342,23 @@ Flight::route('GET /reset-password', function () {
 
 Flight::route('POST /reset-password', function () {
     Flight::get('passwordResetController')->resetPassword();
+});
+
+// Vérification de l'adresse e-mail
+Flight::route('GET /verify-email', function () {
+    Flight::get('emailVerificationController')->verifyEmail();
+});
+
+// Renvoyer le lien
+Flight::route('POST /resend-verification', function () {
+    Flight::get('emailVerificationController')->resendVerification();
+});
+
+// Demander un changement d'adresse
+Flight::route('POST /change-email', function () {
+    Flight::get('emailVerificationController')->requestEmailChange();
+});
+
+Flight::route('POST /resend-verification', function () {
+    Flight::get('emailVerificationController')->resendVerification();
 });
