@@ -308,3 +308,36 @@ ON email_verifications(user_id);
 
 CREATE INDEX IF NOT EXISTS idx_email_verifications_token
 ON email_verifications(token_hash);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    actor_user_id INTEGER,
+    actor_name TEXT,
+
+    action TEXT NOT NULL,
+
+    entity_name TEXT,
+    entity_id INTEGER,
+
+    description TEXT,
+
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (actor_user_id)
+        REFERENCES users(id)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_actor
+ON audit_logs(actor_user_id);
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_action
+ON audit_logs(action);
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_date
+ON audit_logs(created_at);
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_entity
+ON audit_logs(entity_name, entity_id);

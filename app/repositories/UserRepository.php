@@ -433,4 +433,17 @@ class UserRepository
             throw $e;
         }
     }    
+
+    // Suppression physique définitive
+    public function hardDelete(int $id): bool
+    {
+        $stmt = $this->db->prepare("
+            DELETE FROM users
+            WHERE id = :id
+        ");
+
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->rowCount() > 0;
+    }
 }
