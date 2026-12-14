@@ -54,13 +54,14 @@ class AuthController
     {
         Flight::render('auth/login.php', [
             'error' => $_SESSION['flash_error'] ?? null,
+            'success' => $_SESSION['flash_success'] ?? null,
             'old' => [],
             'csrfToken' => csrfToken()
         ]);
 
-        unset($_SESSION['flash_error']);
+        unset($_SESSION['flash_error'], $_SESSION['flash_success']);
     }
-
+    
     public function login(): void
     {
         if (!verifyCsrfToken()) {
