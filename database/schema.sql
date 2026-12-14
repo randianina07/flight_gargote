@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS categorie (
     CHECK (length(trim(nom)) > 0)
 );
 
-DROP TABLE produit;
+
 
 CREATE TABLE IF NOT EXISTS produit (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS commande (
 
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    deleted_at TEXT,
+    deleted_at TEXT, 
 
     FOREIGN KEY (client_id)
         REFERENCES client(id)

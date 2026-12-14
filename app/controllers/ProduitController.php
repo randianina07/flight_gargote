@@ -146,4 +146,25 @@ class ProduitController
 
         Flight::redirect('/produits');
     }
+
+    public function deleted(): void
+    {
+        AuthMiddleware::requirePermission('produits.gerer');
+
+        $produits = $this->service->findDeleted();
+
+        Flight::render('produits/deleted', [
+            'produits' => $produits
+        ]);
+    }
+    public function reactiver(int $id): void
+    {
+        AuthMiddleware::requirePermission('produits.gerer');
+
+        verifyCsrfToken();
+
+        $this->service->reactiver($id);
+
+        Flight::redirect('/produits/supprimes');
+    }
 }

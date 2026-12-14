@@ -1,3 +1,4 @@
+
 <?php
 
 class ProduitRepository
@@ -8,6 +9,7 @@ class ProduitRepository
     {
         $this->db = $db;
     }
+
     public function findAll(
         string $recherche = '',
         ?int $categorieId = null,
@@ -65,7 +67,6 @@ class ProduitRepository
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-   
     public function countAll(
         string $recherche = '',
         ?int $categorieId = null
@@ -120,7 +121,6 @@ class ProduitRepository
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
-
     public function findCategories(): array
     {
         $stmt = $this->db->query("
@@ -132,7 +132,6 @@ class ProduitRepository
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-
 
     public function categorieExiste(int $id): bool
     {
@@ -210,7 +209,6 @@ class ProduitRepository
         }
     }
 
-  
     public function update(int $id, array $data): bool
     {
         $stmt = $this->db->prepare("
@@ -247,5 +245,37 @@ class ProduitRepository
         ");
 
         return $stmt->execute(['id' => $id]);
+    }
+
+    public function reactiver(int $id): bool
+    {
+        $stmt = $this->db->prepare("
+            UPDATE produit
+            SET actif = 1,
+                deleted_at = NULL,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = :id
+              AND deleted_at IS NOT NULL
+        ");
+
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    public function findDeleted(): array
+    {
+        $stmt = $this->db->query("
+            SELECT
+                p.*,
+                c.nom AS categorie_nom
+            FROM produit p
+            INNER JOIN categorie c
+                ON c.id = p.categorie_id
+            WHERE p.deleted_at IS NOT NULL
+            ORDER BY p.nom
+        ");
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

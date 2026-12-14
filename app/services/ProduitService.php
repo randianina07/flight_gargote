@@ -188,4 +188,17 @@ class ProduitService
             ];
         }
     }
+   public function findDeleted(): array
+{
+    return $this->repository->findDeleted();
+}
+
+public function reactiver(int $id): bool
+{
+    if ($id <= 0) {
+        throw new InvalidArgumentException("Identifiant invalide.");
+    }
+
+    return $this->repository->reactiver($id);
+}
 }

@@ -36,10 +36,9 @@ require_once __DIR__ . '/repositories/CommandeRepository.php';
 require_once __DIR__ . '/services/CommandeService.php';
 require_once __DIR__ . '/controllers/CommandeController.php';
 
-
-
-
-
+require_once __DIR__ . '/repositories/StockRepository.php';
+require_once __DIR__ . '/services/StockService.php';
+require_once __DIR__ . '/controllers/StockController.php';
 
 $db = getDatabaseConnection();
 
@@ -52,8 +51,6 @@ if (file_exists($schemaPath)) {
         $db->exec($schema);
     }
 }
-
-
 
 $userRepository = new UserRepository($db);
 
@@ -95,6 +92,15 @@ $commandeRepository = new CommandeRepository($db);
 $commandeService = new CommandeService($commandeRepository);
 $commandeController = new CommandeController($commandeService);
 
+// Module Stock
+$stockRepository = new StockRepository($db);
+
+$stockService = new StockService($stockRepository);
+
+$stockController = new StockController($stockService);
+
+
+
 
 Flight::set('db', $db);
 
@@ -106,5 +112,6 @@ Flight::set('clientController', $clientController);
 Flight::set('categorieController', $categorieController);
 Flight::set('produitController', $produitController);
 Flight::set('commandeController', $commandeController);
+Flight::set('stockController', $stockController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');
