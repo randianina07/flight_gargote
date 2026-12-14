@@ -39,7 +39,7 @@ require_once __DIR__ . '/controllers/CommandeController.php';
 require_once __DIR__ . '/repositories/DashboardRepository.php';
 require_once __DIR__ . '/services/DashboardService.php';
 require_once __DIR__ . '/controllers/DashboardController.php';
-
+require_once __DIR__ . '/controllers/PasswordResetController.php';
 
 
 
@@ -104,6 +104,8 @@ $dashboardRepository = new DashboardRepository($db);
 $dashboardService = new DashboardService($dashboardRepository);
 $dashboardController = new DashboardController($dashboardService);
 
+$passwordResetController = new PasswordResetController($db, $userRepository);
+
 Flight::set('db', $db);
 
 Flight::set('authController', $authController);
@@ -115,5 +117,6 @@ Flight::set('categorieController', $categorieController);
 Flight::set('produitController', $produitController);
 Flight::set('commandeController', $commandeController);
 Flight::set('dashboardController', $dashboardController);
+Flight::set('passwordResetController', $passwordResetController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');

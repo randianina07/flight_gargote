@@ -69,6 +69,12 @@
 
     <h2>Connexion</h2>
 
+    <?php if (!empty($success)): ?>
+        <p style="background:#dcfce7;color:#166534;padding:10px;border-radius:5px">
+            <?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?>
+        </p>
+    <?php endif; ?>
+
     <?php if (!empty($error)): ?>
         <p class="error">
             <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
@@ -107,6 +113,12 @@
         </button>
 
     </form>
+
+    <p style="text-align:center">
+        <a href="/forgot-password">
+            Mot de passe oublié ?
+        </a>
+    </p>
 
     <p style="text-align:center">
         Pas encore de compte ?

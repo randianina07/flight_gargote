@@ -321,3 +321,21 @@ Flight::route('POST /commandes/@id:[0-9]+/modifier', function ($id) {
 Flight::route('POST /commandes/@id:[0-9]+/statut', function ($id) {
     Flight::get('commandeController')->changerStatut((int) $id);
 });
+
+// Mot de passe oublié
+Flight::route('GET /forgot-password', function () {
+    Flight::get('passwordResetController')->showRequestForm();
+});
+
+Flight::route('POST /forgot-password', function () {
+    Flight::get('passwordResetController')->requestReset();
+});
+
+// Réinitialisation du mot de passe
+Flight::route('GET /reset-password', function () {
+    Flight::get('passwordResetController')->showResetForm();
+});
+
+Flight::route('POST /reset-password', function () {
+    Flight::get('passwordResetController')->resetPassword();
+});

@@ -264,3 +264,29 @@ CREATE TABLE IF NOT EXISTS mouvement_stock (
     FOREIGN KEY (produit_id) REFERENCES produit(id),
     FOREIGN KEY (utilisateur_id) REFERENCES users(id)
 );
+
+CREATE TABLE IF NOT EXISTS password_resets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    user_id INTEGER,
+
+    email_hash TEXT NOT NULL,
+
+    token_hash TEXT UNIQUE,
+
+    expires_at TEXT,
+
+    used_at TEXT,
+
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_password_resets_email_date
+ON password_resets(email_hash, created_at);
+
+CREATE INDEX IF NOT EXISTS idx_password_resets_token
+ON password_resets(token_hash);
