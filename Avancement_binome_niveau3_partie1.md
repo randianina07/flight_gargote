@@ -84,7 +84,9 @@ Cela réduit le risque qu'une personne non autorisée accède au compte de l'uti
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 
-…
+Tant que l'utilisateur n'a pas vérifié son adresse e-mail, il ne peut pas accéder aux fonctions principales de l'application.
+Il peut seulement :Se connecter pour accéder à la page de vérification, demander un nouvel e-mail de vérification, modifier son adresse e-mail.
+Cette règle permet de vérifier que l'adresse e-mail appartient bien à l'utilisateur. Elle évite aussi que des personnes utilisent de fausses adresses pour accéder aux fonctionnalités de l'application.
 
 ---
 
