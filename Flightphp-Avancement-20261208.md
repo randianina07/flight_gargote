@@ -91,11 +91,11 @@ ETU004060
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
-| Recherche textuelle avec délai de déclenchement | [ ] | … | … |
-| Filtres (statut, date, catégorie) | [ ] | … | … |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Tri par colonne sur l'ensemble des données (côté serveur) | [X] | 14/12/2026 |ETU004060 |
+| Recherche textuelle avec délai de déclenchement | [X] | 14/12/2026 |ETU004060 |
+| Filtres (statut, date, catégorie) | [X] | 14/12/2026 |ETU004060 |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [X] | 14/12/2026 |ETU004060 |
+| Message clair quand aucun résultat ne correspond | [X] | 14/12/2026 |ETU004060 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
@@ -131,8 +131,8 @@ ETU004060
 
 - [X] Champ `deleted_at` présent sur les entités concernées
 - [X] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
-- [ ] Les listes et les recherches ignorent les lignes supprimées
-- [ ] Suppression définitive réservée à l'administrateur
+- [X] Les listes et les recherches ignorent les lignes supprimées
+- [] Suppression définitive réservée à l'administrateur
 - [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
 **Règle choisie pour les données liées et justification :**
