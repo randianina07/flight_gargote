@@ -27,7 +27,7 @@ unset($_SESSION['message']);
     <link rel="stylesheet" href="/css/clients.css">
 </head>
 <body>
-
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -47,34 +47,20 @@ unset($_SESSION['message']);
         </div>
     <?php endif; ?>
 
-    <form method="GET" action="/stocks" class="mb-3">
-        <div class="input-group">
-            <input
-                type="text"
-                name="recherche"
-                class="form-control"
-                placeholder="Rechercher un produit..."
-                value="<?= e($recherche) ?>"
-            >
-
-            <button class="btn btn-primary" type="submit">
-                Rechercher
-            </button>
-
-            <a href="/stocks" class="btn btn-secondary">
-                Réinitialiser
-            </a>
-        </div>
-    </form>
+    <form method="GET" action="/stocks" class="card card-body mb-3" data-live-search><div class="row g-2 align-items-end">
+        <div class="col-md-4"><label class="form-label">Recherche</label><input type="search" name="recherche" class="form-control" placeholder="Produit ou catégorie" value="<?= e($recherche) ?>"></div>
+        <div class="col-md-3"><label class="form-label">État du stock</label><select name="etat" class="form-select"><option value="">Tous</option><option value="RUPTURE" <?= ($etat??'')==='RUPTURE'?'selected':'' ?>>Rupture</option><option value="FAIBLE" <?= ($etat??'')==='FAIBLE'?'selected':'' ?>>Stock faible</option><option value="NORMAL" <?= ($etat??'')==='NORMAL'?'selected':'' ?>>Normal</option></select></div>
+        <div class="col-md-3"><label class="form-label">Trier par</label><select name="tri" class="form-select"><option value="nom" <?= ($tri??'')==='nom'?'selected':'' ?>>Produit</option><option value="quantite" <?= ($tri??'')==='quantite'?'selected':'' ?>>Quantité</option><option value="categorie" <?= ($tri??'')==='categorie'?'selected':'' ?>>Catégorie</option><option value="date" <?= ($tri??'')==='date'?'selected':'' ?>>Mise à jour</option></select></div>
+        <div class="col-md-2"><label class="form-label">Ordre</label><select name="ordre" class="form-select"><option value="ASC" <?= ($ordre??'')==='ASC'?'selected':'' ?>>Croissant</option><option value="DESC" <?= ($ordre??'')==='DESC'?'selected':'' ?>>Décroissant</option></select></div>
+        <div class="col-12"><button class="btn btn-primary">Appliquer</button> <a href="/stocks" class="btn btn-outline-secondary">Réinitialiser</a></div>
+    </div></form>
 
     <div class="card shadow-sm">
         <div class="card-body">
 
             <?php if (empty($stocks)): ?>
 
-                <div class="alert alert-warning mb-0">
-                    Aucun stock trouvé.
-                </div>
+                <div class="empty-state"><h3>📦 Aucun stock correspondant</h3><p class="mb-0">Modifiez vos critères ou réinitialisez les filtres.</p></div>
 
             <?php else: ?>
 
@@ -150,12 +136,16 @@ unset($_SESSION['message']);
         </div>
     </div>
 
+    <?php if (($total ?? 0) > 0): ?><nav aria-label="Pagination"><ul class="pagination mt-3"><?php for($i=1;$i<=$nombrePages;$i++): ?><li class="page-item <?= $page===$i?'active':'' ?>"><a class="page-link" href="/stocks?<?= e(http_build_query(array_merge($_GET,['page'=>$i]))) ?>"><?= $i ?></a></li><?php endfor ?></ul></nav><?php endif ?>
+    <p class="text-muted">Total : <?= (int)($total??0) ?> ligne(s) de stock.</p>
     <a href="/produits" class="btn btn-secondary mt-3">
         Retour aux produits
     </a>
 
 </div>
 
-<script src="/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

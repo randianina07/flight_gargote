@@ -23,6 +23,11 @@ class ProduitController
             ? (int) $_GET['categorie_id']
             : null;
 
+        $tri = $_GET['tri'] ?? 'nom';
+        $ordre = strtoupper($_GET['ordre'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
+        $statut = (string) ($_GET['statut'] ?? '');
+        $dateDu = trim($_GET['date_du'] ?? '');
+        $dateAu = trim($_GET['date_au'] ?? '');
         $page = max(1, (int) ($_GET['page'] ?? 1));
 
         $limite = 10;
@@ -31,13 +36,12 @@ class ProduitController
         $produits = $this->service->rechercher(
             $recherche,
             $categorieId,
-            $limite,
-            $decalage
+            $limite, $decalage, $tri, $ordre, $statut, $dateDu, $dateAu
         );
 
         $total = $this->service->compter(
             $recherche,
-            $categorieId
+            $categorieId, $statut, $dateDu, $dateAu
         );
 
         Flight::render('produits/index.php', [
@@ -45,6 +49,7 @@ class ProduitController
             'categories' => $this->service->obtenirCategories(),
             'recherche' => $recherche,
             'categorieId' => $categorieId,
+            'tri' => $tri, 'ordre' => $ordre, 'statut' => $statut, 'dateDu' => $dateDu, 'dateAu' => $dateAu,
             'page' => $page,
             'total' => $total,
             'nombrePages' => max(1, (int) ceil($total / $limite))
@@ -94,6 +99,7 @@ class ProduitController
             return;
         }
 
+        $_SESSION['message'] = 'Produit créé avec succès.';
         Flight::redirect('/produits/' . $resultat['id']);
     }
 
@@ -130,6 +136,7 @@ class ProduitController
             return;
         }
 
+        $_SESSION['message'] = 'Produit modifié avec succès.';
         Flight::redirect('/produits/' . $id);
     }
 

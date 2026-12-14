@@ -22,10 +22,18 @@ class StockController
     public function index(): void
     {
         $recherche = trim($_GET['recherche'] ?? '');
-
+        $etat = $_GET['etat'] ?? '';
+        $tri = $_GET['tri'] ?? 'nom';
+        $ordre = strtoupper($_GET['ordre'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limite = 20;
+        $total = $this->service->compterStocks($recherche, $etat);
+        $nombrePages = max(1, (int)ceil($total / $limite));
+        if ($page > $nombrePages) $page = $nombrePages;
         Flight::render('stocks/index.php', [
-            'stocks' => $this->service->obtenirStocks($recherche),
-            'recherche' => $recherche
+            'stocks' => $this->service->obtenirStocks($recherche, $etat, $tri, $ordre, $limite, ($page - 1) * $limite),
+            'recherche' => $recherche, 'etat' => $etat, 'tri' => $tri, 'ordre' => $ordre,
+            'page' => $page, 'total' => $total, 'nombrePages' => $nombrePages
         ]);
     }
 

@@ -42,7 +42,7 @@ $prochainIndex = empty($lignes)
 </head>
 
 <body>
-
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container mt-4">
 
     <div class="mb-4">
@@ -491,6 +491,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
     <script src="/js/bootstrap.bundle.min.js"></script>
-
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

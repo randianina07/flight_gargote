@@ -26,7 +26,7 @@ function e($valeur): string
     <link rel="stylesheet" href="/css/clients.css">
 </head>
 <body>
-
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -157,7 +157,7 @@ function e($valeur): string
                 </div>
 
                 <!-- Pagination -->
-                <?php if ($nombrePages > 1): ?>
+                <?php if (($total ?? 0) > 0): ?>
 
                     <nav>
                         <ul class="pagination">
@@ -168,7 +168,7 @@ function e($valeur): string
 
                                     <a
                                         class="page-link"
-                                        href="/stocks/mouvements?page=<?= $i ?>&recherche=<?= urlencode($recherche) ?>"
+                                        href="/stocks/mouvements?<?= htmlspecialchars(http_build_query(array_merge($_GET, ['page' => $i])), ENT_QUOTES, 'UTF-8') ?>"
                                     >
                                         <?= $i ?>
                                     </a>
@@ -190,5 +190,7 @@ function e($valeur): string
 </div>
 
 <script src="/js/bootstrap.bundle.min.js"></script>
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

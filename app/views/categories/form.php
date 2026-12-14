@@ -19,7 +19,7 @@ $valeur = function (string $champ) use ($categorie): string {
     <link rel="stylesheet" href="/css/bootstrap.min.css">
 </head>
 <body>
-
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container mt-5">
 
     <h1 class="mb-4">
@@ -75,6 +75,7 @@ $valeur = function (string $champ) use ($categorie): string {
     </form>
 
 </div>
-
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

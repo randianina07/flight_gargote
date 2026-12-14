@@ -104,6 +104,7 @@ $action = $action ?? '';
 </style>
 </head>
 <body>
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 
 <h1><?= $user ? 'Modifier un utilisateur' : 'Créer un utilisateur' ?></h1>
 
@@ -154,5 +155,6 @@ $action = $action ?? '';
 
 </form>
 
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

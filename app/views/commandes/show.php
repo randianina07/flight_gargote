@@ -38,6 +38,7 @@ $couleur = $couleurs[$statut] ?? 'secondary';
 </head>
 
 <body>
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -392,6 +393,7 @@ $couleur = $couleurs[$statut] ?? 'secondary';
 
 </div>
     <script src="/js/bootstrap.bundle.min.js"></script>
-
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

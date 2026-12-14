@@ -14,8 +14,13 @@ class ProduitRepository
         string $recherche = '',
         ?int $categorieId = null,
         int $limite = 10,
-        int $decalage = 0
+        int $decalage = 0,
+        string $tri = 'nom', string $ordre = 'ASC',
+        string $statut = '', string $dateDu = '', string $dateAu = ''
     ): array {
+        $colonnesTri = ['nom' => 'p.nom', 'prix' => 'p.prix', 'stock' => 'stock', 'date' => 'p.created_at'];
+        $colonneTri = $colonnesTri[$tri] ?? 'p.nom';
+        $ordreSql = strtoupper($ordre) === 'DESC' ? 'DESC' : 'ASC';
         $sql = "
             SELECT
                 p.*,
@@ -44,8 +49,11 @@ class ProduitRepository
             $params['categorie_id'] = $categorieId;
         }
 
+        if ($statut !== '' && in_array($statut, ['0','1'], true)) { $sql .= ' AND p.actif = :statut'; $params['statut'] = (int)$statut; }
+        if ($dateDu !== '') { $sql .= ' AND date(p.created_at) >= :date_du'; $params['date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(p.created_at) <= :date_au'; $params['date_au'] = $dateAu; }
         $sql .= "
-            ORDER BY p.nom
+            ORDER BY {$colonneTri} {$ordreSql}
             LIMIT :limite OFFSET :decalage
         ";
 
@@ -69,7 +77,7 @@ class ProduitRepository
 
     public function countAll(
         string $recherche = '',
-        ?int $categorieId = null
+        ?int $categorieId = null, string $statut = '', string $dateDu = '', string $dateAu = ''
     ): int {
         $sql = "
             SELECT COUNT(*)
@@ -93,6 +101,9 @@ class ProduitRepository
             $params['categorie_id'] = $categorieId;
         }
 
+        if ($statut !== '' && in_array($statut, ['0','1'], true)) { $sql .= ' AND p.actif = :statut'; $params['statut'] = (int)$statut; }
+        if ($dateDu !== '') { $sql .= ' AND date(p.created_at) >= :date_du'; $params['date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(p.created_at) <= :date_au'; $params['date_au'] = $dateAu; }
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
 

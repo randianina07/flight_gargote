@@ -379,8 +379,12 @@ Flight::route('GET /stocks/mouvements', function () {
     Flight::get('stockController')->historique();
 });
 
-Flight::route('GET /produits/supprimes', [$produitController, 'deleted']);
+Flight::route('GET /produits/supprimes', function () {
+    AuthMiddleware::requirePermission('produits.gerer');
+    Flight::get('produitController')->deleted();
+});
 
-Flight::route('POST /produits/@id/reactiver', function ($id) use ($produitController) {
-    $produitController->reactiver((int) $id);
+Flight::route('POST /produits/@id/reactiver', function ($id) {
+    AuthMiddleware::requirePermission('produits.gerer');
+    Flight::get('produitController')->reactiver((int) $id);
 });

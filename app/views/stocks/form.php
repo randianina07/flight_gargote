@@ -26,7 +26,7 @@ $produitId = (int) ($stock['produit_id'] ?? 0);
     <link rel="stylesheet" href="/css/clients.css">
 </head>
 <body>
-
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container mt-4">
 
     <h2 class="mb-4">
@@ -208,5 +208,7 @@ $produitId = (int) ($stock['produit_id'] ?? 0);
 </div>
 
 <script src="/js/bootstrap.bundle.min.js"></script>
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

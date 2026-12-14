@@ -9,40 +9,43 @@ class StockRepository
         $this->db = $db;
     }
 
-    public function findAll(string $recherche = ''): array
+    public function findAll(string $recherche = '', string $etat = '', string $tri = 'nom', string $ordre = 'ASC', int $limite = 20, int $decalage = 0): array
     {
-        $stmt = $this->db->prepare("
-            SELECT
-                s.id AS stock_id,
-                s.produit_id,
-                s.quantite,
-                s.seuil_alerte,
-                s.updated_at,
-                p.nom AS produit_nom,
-                p.prix,
-                c.nom AS categorie_nom,
-                CASE
-                    WHEN s.quantite = 0 THEN 'RUPTURE'
-                    WHEN s.quantite <= s.seuil_alerte THEN 'FAIBLE'
-                    ELSE 'NORMAL'
-                END AS etat
-            FROM stock s
-            INNER JOIN produit p ON p.id = s.produit_id
-            INNER JOIN categorie c ON c.id = p.categorie_id
-            WHERE p.deleted_at IS NULL
-              AND c.deleted_at IS NULL
-              AND (
-                  p.nom LIKE :recherche
-                  OR c.nom LIKE :recherche
-              )
-            ORDER BY p.nom
-        ");
-
-        $stmt->execute([
-            'recherche' => '%' . $recherche . '%'
-        ]);
-
+        $colonnes = ['nom' => 'p.nom', 'quantite' => 's.quantite', 'categorie' => 'c.nom', 'date' => 's.updated_at'];
+        $colonne = $colonnes[$tri] ?? 'p.nom';
+        $direction = strtoupper($ordre) === 'DESC' ? 'DESC' : 'ASC';
+        $sql = "SELECT s.id AS stock_id, s.produit_id, s.quantite, s.seuil_alerte, s.updated_at,
+                       p.nom AS produit_nom, p.prix, c.nom AS categorie_nom,
+                       CASE WHEN s.quantite = 0 THEN 'RUPTURE'
+                            WHEN s.quantite <= s.seuil_alerte THEN 'FAIBLE' ELSE 'NORMAL' END AS etat
+                FROM stock s INNER JOIN produit p ON p.id=s.produit_id
+                INNER JOIN categorie c ON c.id=p.categorie_id
+                WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL
+                  AND (p.nom LIKE :recherche OR c.nom LIKE :recherche)";
+        if ($etat === 'RUPTURE') $sql .= ' AND s.quantite = 0';
+        elseif ($etat === 'FAIBLE') $sql .= ' AND s.quantite > 0 AND s.quantite <= s.seuil_alerte';
+        elseif ($etat === 'NORMAL') $sql .= ' AND s.quantite > s.seuil_alerte';
+        $sql .= " ORDER BY {$colonne} {$direction} LIMIT :limite OFFSET :decalage";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':recherche', '%' . $recherche . '%');
+        $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+        $stmt->bindValue(':decalage', $decalage, PDO::PARAM_INT);
+        $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function countAll(string $recherche = '', string $etat = ''): int
+    {
+        $sql = "SELECT COUNT(*) FROM stock s INNER JOIN produit p ON p.id=s.produit_id
+                INNER JOIN categorie c ON c.id=p.categorie_id
+                WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL
+                  AND (p.nom LIKE :recherche OR c.nom LIKE :recherche)";
+        if ($etat === 'RUPTURE') $sql .= ' AND s.quantite = 0';
+        elseif ($etat === 'FAIBLE') $sql .= ' AND s.quantite > 0 AND s.quantite <= s.seuil_alerte';
+        elseif ($etat === 'NORMAL') $sql .= ' AND s.quantite > s.seuil_alerte';
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['recherche' => '%' . $recherche . '%']);
+        return (int) $stmt->fetchColumn();
     }
 
     public function findByProduitId(int $produitId): ?array

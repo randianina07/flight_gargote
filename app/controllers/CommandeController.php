@@ -57,38 +57,34 @@ class CommandeController
     }
 
 
-  public function index(): void
-{
-    $this->verifierConnexion();
-
-    try {
-        $commandes = $this->service->getAll(
-            $this->estGestionnaire(),
-            $this->utilisateurId()
-        );
-
-        Flight::render('commandes/index.php', [
-            'commandes' => $commandes,
-            'gestionnaire' => $this->estGestionnaire()
-        ]);
-
-    } catch (Throwable $e) {
-
-        $erreur = 
-            "Erreur : " . $e->getMessage()
-            . "\nFichier : " . $e->getFile()
-            . "\nLigne : " . $e->getLine();
-
-        file_put_contents(
-            '/tmp/gargote-commandes-error.log',
-            $erreur . "\n\n",
-            FILE_APPEND
-        );
-
-        Flight::halt(500, 'Erreur lors du chargement des commandes.');
+    public function index(): void
+    {
+        $this->verifierConnexion();
+        $recherche = trim($_GET['recherche'] ?? '');
+        $statut = trim($_GET['statut'] ?? '');
+        $dateDu = trim($_GET['date_du'] ?? '');
+        $dateAu = trim($_GET['date_au'] ?? '');
+        $tri = $_GET['tri'] ?? 'date';
+        $ordre = strtoupper($_GET['ordre'] ?? 'DESC') === 'ASC' ? 'ASC' : 'DESC';
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $limite = 20;
+        $total = $this->service->compterAll($this->estGestionnaire(), $this->utilisateurId(), $recherche, $statut, $dateDu, $dateAu);
+        $nombrePages = max(1, (int)ceil($total / $limite));
+        if ($page > $nombrePages) $page = $nombrePages;
+        try {
+            Flight::render('commandes/index.php', [
+                'commandes' => $this->service->getAll($this->estGestionnaire(), $this->utilisateurId(), $recherche, $statut, $dateDu, $dateAu, $tri, $ordre, $limite, ($page - 1) * $limite),
+                'gestionnaire' => $this->estGestionnaire(), 'recherche' => $recherche, 'statut' => $statut,
+                'dateDu' => $dateDu, 'dateAu' => $dateAu, 'tri' => $tri, 'ordre' => $ordre,
+                'page' => $page, 'total' => $total, 'nombrePages' => $nombrePages,
+                'statuts' => $this->service->getStatuts()
+            ]);
+        } catch (Throwable $e) {
+            error_log('Chargement commandes : ' . $e->getMessage());
+            Flight::halt(500, 'Une erreur est survenue lors du chargement des commandes.');
+        }
     }
-}
-    
+
     public function createForm(): void
     {
         $this->verifierConnexion();

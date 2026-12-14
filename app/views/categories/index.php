@@ -9,9 +9,10 @@ $role = $_SESSION['user']['role'] ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Catégories</title>
     <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/clients.css">
 </head>
 <body>
-
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container mt-5">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -31,24 +32,19 @@ $role = $_SESSION['user']['role'] ?? '';
         <?php unset($_SESSION['message']); ?>
     <?php endif; ?>
 
-    <form method="GET" action="/categories" class="mb-4">
-        <div class="input-group">
-            <input
-                type="search"
-                name="recherche"
-                class="form-control"
-                placeholder="Rechercher une catégorie..."
-                value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>"
-            >
-            <button class="btn btn-outline-primary">Rechercher</button>
-            <a href="/categories" class="btn btn-outline-secondary">Réinitialiser</a>
+    <form method="GET" action="/categories" class="card card-body mb-4" data-live-search>
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4"><label class="form-label" for="recherche">Recherche</label><input id="recherche" type="search" name="recherche" class="form-control" placeholder="Nom de catégorie…" value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>"></div>
+            <div class="col-md-2"><label class="form-label">Tri</label><select name="tri" class="form-select"><option value="nom" <?= ($tri??'nom')==='nom'?'selected':'' ?>>Nom</option><option value="date" <?= ($tri??'')==='date'?'selected':'' ?>>Date</option><option value="produits" <?= ($tri??'')==='produits'?'selected':'' ?>>Nombre de produits</option></select></div>
+            <div class="col-md-2"><label class="form-label">Ordre</label><select name="ordre" class="form-select"><option value="ASC" <?= ($ordre??'ASC')==='ASC'?'selected':'' ?>>Croissant</option><option value="DESC" <?= ($ordre??'')==='DESC'?'selected':'' ?>>Décroissant</option></select></div>
+            <div class="col-md-2"><label class="form-label">Créée du</label><input type="date" name="date_du" class="form-control" value="<?= htmlspecialchars($dateDu??'') ?>"></div>
+            <div class="col-md-2"><label class="form-label">Au</label><input type="date" name="date_au" class="form-control" value="<?= htmlspecialchars($dateAu??'') ?>"></div>
+            <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit">Appliquer</button><a href="/categories" class="btn btn-outline-secondary">Réinitialiser</a></div>
         </div>
     </form>
 
     <?php if (empty($categories)): ?>
-        <div class="alert alert-warning">
-            Aucune catégorie trouvée.
-        </div>
+        <div class="empty-state"><h3>🗂️ Aucune catégorie trouvée</h3><p>Modifiez vos critères ou créez une catégorie.</p></div>
     <?php else: ?>
 
         <div class="table-responsive">
@@ -120,14 +116,14 @@ $role = $_SESSION['user']['role'] ?? '';
 
     <?php endif; ?>
 
-    <?php if ($nombrePages > 1): ?>
+    <?php if (($total ?? 0) > 0): ?>
         <nav>
             <ul class="pagination">
                 <?php for ($i = 1; $i <= $nombrePages; $i++): ?>
                     <li class="page-item <?= $page === $i ? 'active' : '' ?>">
                         <a
                             class="page-link"
-                            href="/categories?recherche=<?= urlencode($recherche) ?>&page=<?= $i ?>"
+                            href="/categories?<?= htmlspecialchars(http_build_query(array_merge($_GET, ['page'=>$i])), ENT_QUOTES, 'UTF-8') ?>"
                         >
                             <?= $i ?>
                         </a>
@@ -145,5 +141,7 @@ $role = $_SESSION['user']['role'] ?? '';
 
 </div>
 
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

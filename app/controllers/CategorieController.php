@@ -17,6 +17,10 @@ class CategorieController
     public function index(): void
     {
         $recherche = trim($_GET['recherche'] ?? '');
+        $tri = $_GET['tri'] ?? 'nom';
+        $ordre = strtoupper($_GET['ordre'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
+        $dateDu = trim($_GET['date_du'] ?? '');
+        $dateAu = trim($_GET['date_au'] ?? '');
         $page = max(1, (int) ($_GET['page'] ?? 1));
 
         $limite = 10;
@@ -24,15 +28,15 @@ class CategorieController
 
         $categories = $this->service->rechercher(
             $recherche,
-            $limite,
-            $decalage
+            $limite, $decalage, $tri, $ordre, $dateDu, $dateAu
         );
 
-        $total = $this->service->compter($recherche);
+        $total = $this->service->compter($recherche, $dateDu, $dateAu);
 
         Flight::render('categories/index.php', [
             'categories' => $categories,
             'recherche' => $recherche,
+            'tri' => $tri, 'ordre' => $ordre, 'dateDu' => $dateDu, 'dateAu' => $dateAu,
             'page' => $page,
             'total' => $total,
             'nombrePages' => max(1, (int) ceil($total / $limite))
@@ -77,6 +81,7 @@ class CategorieController
             return;
         }
 
+        $_SESSION['message'] = 'Catégorie créée avec succès.';
         Flight::redirect('/categories/' . $resultat['id']);
     }
 
@@ -111,6 +116,7 @@ class CategorieController
             return;
         }
 
+        $_SESSION['message'] = 'Catégorie modifiée avec succès.';
         Flight::redirect('/categories/' . $id);
     }
 

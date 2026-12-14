@@ -137,7 +137,7 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 </head>
 
 <body>
-
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 <div class="container">
 
     <div class="top-actions">
@@ -286,6 +286,6 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     </div>
 
 </div>
-
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

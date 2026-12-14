@@ -10,7 +10,9 @@ $produits = $produits ?? [];
     <link rel="stylesheet" href="/css/bootstrap.min.css">
 </head>
 
-<body class="container mt-4">
+<body>
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
+    
 
     <h2>Produits supprimés</h2>
 
@@ -78,6 +80,7 @@ $produits = $produits ?? [];
         </table>
 
     <?php endif; ?>
-
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

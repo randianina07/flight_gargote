@@ -10,11 +10,12 @@ $role = $_SESSION['user']['role'] ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Produits</title>
     <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/clients.css">
 </head>
 
 <body>
-
-    <div class="container mt-5">
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
+<div class="container mt-5">
 
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Produits</h1>
@@ -33,41 +34,20 @@ $role = $_SESSION['user']['role'] ?? '';
             <?php unset($_SESSION['message']); ?>
         <?php endif; ?>
 
-        <form method="GET" action="/produits" class="mb-4">
-            <div class="row g-2">
-
-                <div class="col-md-6">
-                    <input type="search" name="recherche" class="form-control" placeholder="Rechercher un produit..."
-                        value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>">
-                </div>
-
-                <div class="col-md-4">
-                    <select name="categorie_id" class="form-select">
-                        <option value="">Toutes les catégories</option>
-
-                        <?php foreach ($categories as $categorie): ?>
-                            <option value="<?= (int) $categorie['id'] ?>" <?= (int) ($categorieId ?? 0) === (int) $categorie['id']
-                                   ? 'selected'
-                                   : '' ?>>
-                                <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-outline-primary w-100">
-                        Rechercher
-                    </button>
-                </div>
-
+        <form method="GET" action="/produits" class="card card-body mb-4" data-live-search>
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3"><label class="form-label">Recherche</label><input type="search" name="recherche" class="form-control" placeholder="Nom ou description…" value="<?= htmlspecialchars($recherche, ENT_QUOTES, 'UTF-8') ?>"></div>
+                <div class="col-md-2"><label class="form-label">Catégorie</label><select name="categorie_id" class="form-select"><option value="">Toutes</option><?php foreach($categories as $categorie): ?><option value="<?= (int)$categorie['id'] ?>" <?= (int)($categorieId??0)===(int)$categorie['id']?'selected':'' ?>><?= htmlspecialchars($categorie['nom'],ENT_QUOTES,'UTF-8') ?></option><?php endforeach ?></select></div>
+                <div class="col-md-2"><label class="form-label">Disponibilité</label><select name="statut" class="form-select"><option value="">Toutes</option><option value="1" <?= ($statut??'')==='1'?'selected':'' ?>>Actif</option><option value="0" <?= ($statut??'')==='0'?'selected':'' ?>>Inactif</option></select></div>
+                <div class="col-md-2"><label class="form-label">Trier par</label><select name="tri" class="form-select"><option value="nom" <?= ($tri??'')==='nom'?'selected':'' ?>>Nom</option><option value="prix" <?= ($tri??'')==='prix'?'selected':'' ?>>Prix</option><option value="stock" <?= ($tri??'')==='stock'?'selected':'' ?>>Stock</option><option value="date" <?= ($tri??'')==='date'?'selected':'' ?>>Date</option></select></div>
+                <div class="col-md-1"><label class="form-label">Ordre</label><select name="ordre" class="form-select"><option value="ASC" <?= ($ordre??'')==='ASC'?'selected':'' ?>>↑</option><option value="DESC" <?= ($ordre??'')==='DESC'?'selected':'' ?>>↓</option></select></div>
+                <div class="col-md-2"><label class="form-label">Du / au</label><input type="date" name="date_du" class="form-control mb-1" value="<?= htmlspecialchars($dateDu??'') ?>"><input type="date" name="date_au" class="form-control" value="<?= htmlspecialchars($dateAu??'') ?>"></div>
+                <div class="col-12"><button type="submit" class="btn btn-primary">Appliquer</button> <a href="/produits" class="btn btn-outline-secondary">Réinitialiser</a></div>
             </div>
         </form>
 
         <?php if (empty($produits)): ?>
-            <div class="alert alert-warning">
-                Aucun produit trouvé.
-            </div>
+            <div class="empty-state"><h3>📦 Aucun produit correspondant</h3><p>Modifiez votre recherche ou réinitialisez les filtres.</p></div>
         <?php else: ?>
 
             <div class="table-responsive">
@@ -158,14 +138,14 @@ $role = $_SESSION['user']['role'] ?? '';
 
         <?php endif; ?>
 
-        <?php if ($nombrePages > 1): ?>
+        <?php if (($total ?? 0) > 0): ?>
             <nav>
                 <ul class="pagination">
 
                     <?php for ($i = 1; $i <= $nombrePages; $i++): ?>
                         <li class="page-item <?= $page === $i ? 'active' : '' ?>">
                             <a class="page-link"
-                                href="/produits?recherche=<?= urlencode($recherche) ?>&categorie_id=<?= (int) ($categorieId ?? 0) ?>&page=<?= $i ?>">
+                                href="/produits?<?= htmlspecialchars(http_build_query(array_merge($_GET, ['page' => $i])), ENT_QUOTES, 'UTF-8') ?>">
                                 <?= $i ?>
                             </a>
                         </li>
@@ -186,6 +166,8 @@ $role = $_SESSION['user']['role'] ?? '';
 
     </div>
 
+<script src="/js/gargote-ui.js"></script>
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 
 </html>

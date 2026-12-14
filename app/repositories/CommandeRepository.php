@@ -9,7 +9,7 @@ class CommandeRepository
         $this->db = $db;
     }
 
-    public function findAll(bool $gestionnaire, int $utilisateurId): array
+    public function findAll(bool $gestionnaire, int $utilisateurId, string $recherche = '', string $statut = '', string $dateDu = '', string $dateAu = '', string $tri = 'date', string $ordre = 'DESC', int $limite = 20, int $decalage = 0): array
     {
         $sql = "
             SELECT
@@ -34,14 +34,36 @@ class CommandeRepository
             $params['utilisateur_id'] = $utilisateurId;
         }
 
-        $sql .= "
-            ORDER BY co.date_commande DESC, co.id DESC
-        ";
+        if ($recherche !== '') { $sql .= ' AND (co.numero LIKE :recherche OR c.nom LIKE :recherche OR c.prenom LIKE :recherche)'; $params['recherche'] = '%' . $recherche . '%'; }
+        if ($statut !== '') { $sql .= ' AND sc.code = :statut'; $params['statut'] = $statut; }
+        if ($dateDu !== '') { $sql .= ' AND date(co.date_commande) >= :date_du'; $params['date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(co.date_commande) <= :date_au'; $params['date_au'] = $dateAu; }
+        $colonnes = ['date' => 'co.date_commande', 'numero' => 'co.numero', 'total' => 'co.total', 'statut' => 'sc.libelle'];
+        $colonne = $colonnes[$tri] ?? 'co.date_commande';
+        $direction = strtoupper($ordre) === 'ASC' ? 'ASC' : 'DESC';
+        $sql .= " ORDER BY {$colonne} {$direction}, co.id DESC LIMIT :limite OFFSET :decalage";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
+        $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+        $stmt->bindValue(':decalage', $decalage, PDO::PARAM_INT);
+        foreach ($params as $cle => $valeur) { $stmt->bindValue(':' . $cle, $valeur); }
+        $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function countAll(bool $gestionnaire, int $utilisateurId, string $recherche = '', string $statut = '', string $dateDu = '', string $dateAu = ''): int
+    {
+        $sql = "SELECT COUNT(*) FROM commande co LEFT JOIN client c ON c.id=co.client_id
+                INNER JOIN statut_commande sc ON sc.id=co.statut_id WHERE co.deleted_at IS NULL";
+        $params = [];
+        if (!$gestionnaire) { $sql .= ' AND co.utilisateur_id = :utilisateur_id'; $params['utilisateur_id'] = $utilisateurId; }
+        if ($recherche !== '') { $sql .= ' AND (co.numero LIKE :recherche OR c.nom LIKE :recherche OR c.prenom LIKE :recherche)'; $params['recherche'] = '%' . $recherche . '%'; }
+        if ($statut !== '') { $sql .= ' AND sc.code = :statut'; $params['statut'] = $statut; }
+        if ($dateDu !== '') { $sql .= ' AND date(co.date_commande) >= :date_du'; $params['date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(co.date_commande) <= :date_au'; $params['date_au'] = $dateAu; }
+        $stmt = $this->db->prepare($sql); $stmt->execute($params);
+        return (int)$stmt->fetchColumn();
     }
 
     public function findById(int $id): ?array

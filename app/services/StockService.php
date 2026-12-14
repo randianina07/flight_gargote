@@ -9,9 +9,14 @@ class StockService
         $this->repository = $repository;
     }
 
-    public function obtenirStocks(string $recherche = ''): array
+    public function obtenirStocks(string $recherche = '', string $etat = '', string $tri = 'nom', string $ordre = 'ASC', int $limite = 20, int $decalage = 0): array
     {
-        return $this->repository->findAll(trim($recherche));
+        return $this->repository->findAll(trim($recherche), $etat, $tri, $ordre, $limite, $decalage);
+    }
+
+    public function compterStocks(string $recherche = '', string $etat = ''): int
+    {
+        return $this->repository->countAll(trim($recherche), $etat);
     }
 
     public function obtenirParProduit(int $produitId): ?array
