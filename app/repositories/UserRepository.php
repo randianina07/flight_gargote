@@ -26,7 +26,7 @@ class UserRepository
         string $prenom,
         string $email,
         string $passwordHash
-    ): bool {
+    ): int {
         $sql = "
             INSERT INTO users (nom, prenom, email, password_hash)
             VALUES (:nom, :prenom, :email, :password_hash)
@@ -34,12 +34,14 @@ class UserRepository
 
         $stmt = $this->db->prepare($sql);
 
-        return $stmt->execute([
+        $stmt->execute([
             'nom' => $nom,
             'prenom' => $prenom,
             'email' => $email,
             'password_hash' => $passwordHash
         ]);
+
+        return (int) $this->db->lastInsertId();
     }
 
     public function findPaginated(string $search, string $role, string $statut, string $sort, string $direction, int $limit, int $offset): array {
@@ -122,23 +124,11 @@ class UserRepository
         ];
     }
 
-    // public function findById(int $id): ?array
-    // {
-    //     $stmt = $this->db->prepare(
-    //         "SELECT id, nom, prenom, email, role, statut, created_at
-    //         FROM users WHERE id = :id LIMIT 1"
-    //     );
-
-    //     $stmt->execute(['id' => $id]);
-
-    //     return $stmt->fetch() ?: null;
-    // }
-
     public function findById(int $id): ?array
     {
         $stmt = $this->db->prepare("
             SELECT id, nom, prenom, email, password_hash,
-                role, statut, created_at
+                role, statut, created_at, email_verified_at, pending_email
             FROM users
             WHERE id = :id
             LIMIT 1
@@ -258,21 +248,18 @@ class UserRepository
     public function updateProfile(
         int $id,
         string $nom,
-        string $prenom,
-        string $email
+        string $prenom
     ): bool {
         $stmt = $this->db->prepare("
             UPDATE users
             SET nom = :nom,
                 prenom = :prenom,
-                email = :email
             WHERE id = :id
         ");
 
         return $stmt->execute([
             'nom' => $nom,
             'prenom' => $prenom,
-            'email' => $email,
             'id' => $id
         ]);
     }

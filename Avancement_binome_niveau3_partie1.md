@@ -37,7 +37,7 @@
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
 | 1 | Mot de passe oublié | Terminé | 14/12/2026 |
-| 2 | Vérification de l'adresse e-mail | À faire | … |
+| 2 | Vérification de l'adresse e-mail | Terminé | 14/12/2026 |
 | 3 | Journal des actions sensibles | À faire | … |
 | 4 | Historique des changements de statut des commandes | À faire | … |
 | 5 | Tests de sécurité de la partie 1 | À faire | … |
@@ -75,12 +75,12 @@ Cela réduit le risque qu'une personne non autorisée accède au compte de l'uti
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ] | … | … |
-| Lien de vérification envoyé à l'inscription | [ ] | … | … |
-| Renvoi possible du lien | [ ] | … | … |
-| Accès limité tant que l'adresse n'est pas vérifiée | [ ] | … | … |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [ ] | … | … |
-| Ancienne adresse conservée jusqu'à la confirmation | [ ] | … | … |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [X] | 14/12/2026 | ETU003912 |
+| Lien de vérification envoyé à l'inscription | [X] | 14/12/2026 | ETU003912 |
+| Renvoi possible du lien | [X] | 14/12/2026 | ETU003912 |
+| Accès limité tant que l'adresse n'est pas vérifiée | [X] | 14/12/2026 | ETU003912 |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [X] | 14/12/2026 | ETU003912 |
+| Ancienne adresse conservée jusqu'à la confirmation | [X] | 14/12/2026 | ETU003912 |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 

@@ -11,7 +11,9 @@ CREATE TABLE IF NOT EXISTS users (
     role TEXT NOT NULL DEFAULT 'UTILISATEUR'
         CHECK (role IN ('UTILISATEUR', 'GESTIONNAIRE', 'ADMINISTRATEUR')),
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    statut TEXT NOT NULL DEFAULT 'Actif'
+    statut TEXT NOT NULL DEFAULT 'Actif',
+    email_verified_at TEXT,
+    pending_email TEXT
 );
 
 CREATE TABLE IF NOT EXISTS client (
@@ -46,7 +48,6 @@ CREATE TABLE IF NOT EXISTS categorie (
     CHECK (length(trim(nom)) > 0)
 );
 
-DROP TABLE produit;
 
 CREATE TABLE IF NOT EXISTS produit (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -290,3 +291,20 @@ ON password_resets(email_hash, created_at);
 
 CREATE INDEX IF NOT EXISTS idx_password_resets_token
 ON password_resets(token_hash);
+
+CREATE TABLE IF NOT EXISTS email_verifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    email TEXT NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_email_verifications_user
+ON email_verifications(user_id);
+
+CREATE INDEX IF NOT EXISTS idx_email_verifications_token
+ON email_verifications(token_hash);

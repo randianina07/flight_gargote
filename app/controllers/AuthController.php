@@ -38,6 +38,18 @@ class AuthController
 
         $result = $this->authService->register($data);
 
+        // Si l'inscription a réussi, envoyer le lien de vérification
+        if ($result['success']) {
+
+            $userId = $result['user_id'] ?? null;
+            $email = $data['email'] ?? '';
+
+            if ($userId !== null) {
+                Flight::get('emailVerificationController')
+                    ->sendVerificationLink((int) $userId, $email);
+            }
+        }
+
         Flight::render('auth/register.php', [
             'error' => $result['success'] ? null : $result['message'],
             'success' => $result['success'] ? $result['message'] : null,
@@ -84,6 +96,7 @@ class AuthController
         if (!$result['success']) {
             Flight::render('auth/login.php', [
                 'error' => $result['message'],
+                'emailNotVerified' => $result['email_not_verified'] ?? null,
                 'old' => [
                     'email' => $data['email'] ?? ''
                 ],
