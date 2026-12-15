@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (user git) | randianina07 |
+| ETU 1 (numéro étudiant du membre 1) | ETU004060 |
+| Membre 2 (user git) | meltine-sun |
+| ETU 2 (numéro étudiant du membre 2) | ETU003912 |
+| Contexte choisi (gargote, papeterie, autre) | gargote |
+| Nom du projet | gargote |
+| Adresse du dépôt Git | https://github.com/randianina07/flight_gargote.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -22,11 +22,11 @@
 
 ## Prérequis : niveau 2 validé
 
-- [ ] Produits, commandes et lignes de commande fonctionnent, avec le total recalculé
-- [ ] Tri, recherche et filtres fonctionnent côté serveur
-- [ ] La suppression logique (`deleted_at`) fonctionne
-- [ ] Le tableau de bord, le profil et les retours à l'utilisateur sont en place
-- [ ] Le `README` et les scripts `schema.sql` et `seed.sql` sont à jour
+- [X] Produits, commandes et lignes de commande fonctionnent, avec le total recalculé
+- [X] Tri, recherche et filtres fonctionnent côté serveur
+- [X] La suppression logique (`deleted_at`) fonctionne
+- [X] Le tableau de bord, le profil et les retours à l'utilisateur sont en place
+- [X] Le `README` et les scripts `schema.sql` et `seed.sql` sont à jour
 
 **Points du niveau 2 encore fragiles à corriger avant de continuer :** …
 
@@ -110,17 +110,19 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [ ] | … | … |
-| Enregistrement automatique à chaque changement de statut | [ ] | … | … |
-| Affichage chronologique dans le détail d'une commande | [ ] | … | … |
-| Transitions de statut autorisées définies et contrôlées côté serveur | [ ] | … | … |
+| Table d'historique (commande, ancien statut, nouveau statut, utilisateur, date) | [X] | 15/12/2026 | ETU004060 |
+| Enregistrement automatique à chaque changement de statut | [X] | 15/12/2026 | ETU004060 |
+| Affichage chronologique dans le détail d'une commande | [X] | 15/12/2026 | ETU004060 |
+| Transitions de statut autorisées définies et contrôlées côté serveur | [X] | 15/12/2026 | ETU004060 |
 
 **Transitions autorisées (à compléter) :**
 
 | Statut de départ | Statuts possibles ensuite | Rôle autorisé |
 |---|---|---|
-| … | … | … |
-
+| en attente | annulé , en préparation | GESTIONNAIRE, ADMINISTRATEUR |
+| en préparation | annulé , terminé | GESTIONNAIRE, ADMINISTRATEUR |
+| terminé | aucun | aucun |
+| terminé | aucun | aucun |
 ---
 
 ## Étape 5 : Tests de sécurité de la partie 1
