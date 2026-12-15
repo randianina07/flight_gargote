@@ -36,7 +36,7 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Produits et catégories | `Terminé`| … |
+| 1 | Produits et catégories | À faire | … |
 | 2 | Commandes et lignes de commande | À faire | … |
 | 3 | Tri, recherche et filtres | À faire | … |
 | 4 | Formulaires complets | À faire | … |
@@ -53,15 +53,15 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [X] | 11/12/2026 | ETU004060 |
-| Liste des produits avec leur catégorie | [X] | 11/12/2026 | ETU004060 |
-| Détail d'un produit | [ ] | 11/12/2026 | ETU004060 |
-| Création et modification d'un produit (prix, stock, catégorie) | [X] | 11/12/2026 | ETU004060 |
-| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [X] | 11/12/2026 | ETU004060 |
+| Tables `Category` et `Product` ajoutées au schéma | [ ] | … | … |
+| Liste des produits avec leur catégorie | [ ] | … | … |
+| Détail d'un produit | [ ] | … | … |
+| Création et modification d'un produit (prix, stock, catégorie) | [ ] | … | … |
+| Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**
 
-ETU004060
+…
 
 ---
 
@@ -69,16 +69,17 @@ ETU004060
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Order` et `OrderLine` ajoutées au schéma | [X] | 11/12/2026 |ETU004060 |
-| Création d'une commande avec plusieurs lignes | [X] | 11/12/2026 |ETU004060 |
-| Prix unitaire copié dans la ligne (`unit_price`) | [X] | 11/12/2026 |ETU004060 |
-| Total de la commande recalculé à chaque modification des lignes | [X] | 11/12/2026 |ETU004060 |
-| Statuts (draft, validated, delivered, cancelled) et changements de statut | [X] | 11/12/2026 |ETU004060 |
-| Liste et détail d'une commande avec le client et les lignes | [X] | 11/12/2026 |ETU004060 |
-| Un utilisateur ne modifie que ses propres commandes | [X] | 11/12/2026 |ETU004060 |
-| Annulation d'une commande par le gestionnaire | [X] | 11/12/2026 |ETU004060 |
+| Tables `Order` et `OrderLine` ajoutées au schéma | [ ] | … | … |
+| Création d'une commande avec plusieurs lignes | [ ] | … | … |
+| Prix unitaire copié dans la ligne (`unit_price`) | [ ] | … | … |
+| Total de la commande recalculé à chaque modification des lignes | [ ] | … | … |
+| Statuts (draft, validated, delivered, cancelled) et changements de statut | [ ] | … | … |
+| Liste et détail d'une commande avec le client et les lignes | [ ] | … | … |
+| Un utilisateur ne modifie que ses propres commandes | [ ] | … | … |
+| Annulation d'une commande par le gestionnaire | [ ] | … | … |
 
 **Explication en 3 lignes : comment le total d'une commande est calculé et pourquoi le prix unitaire est copié :**
+
 …
 
 **Test réalisé pour vérifier la règle des droits (exemple : un utilisateur ouvre la commande d'un autre) et résultat :**
@@ -91,11 +92,11 @@ ETU004060
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [X] | 14/12/2026 |ETU004060 |
-| Recherche textuelle avec délai de déclenchement | [X] | 14/12/2026 |ETU004060 |
-| Filtres (statut, date, catégorie) | [X] | 14/12/2026 |ETU004060 |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [X] | 14/12/2026 |ETU004060 |
-| Message clair quand aucun résultat ne correspond | [X] | 14/12/2026 |ETU004060 |
+| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
+| Recherche textuelle avec délai de déclenchement | [ ] | … | … |
+| Filtres (statut, date, catégorie) | [ ] | … | … |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
+| Message clair quand aucun résultat ne correspond | [ ] | … | … |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
@@ -108,10 +109,10 @@ ETU004060
 ## Étape 4 : Formulaires complets
 
 - [ ] Message d'erreur affiché près du champ concerné
-- [X] Saisie conservée après une erreur
-- [X] Protection contre le double envoi (bouton désactivé ou jeton)
-- [X] Validation côté serveur au moins aussi stricte que côté client
-- [X] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
+- [ ] Saisie conservée après une erreur
+- [ ] Protection contre le double envoi (bouton désactivé ou jeton)
+- [ ] Validation côté serveur au moins aussi stricte que côté client
+- [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 |---|---|---|
@@ -129,10 +130,10 @@ ETU004060
 
 ## Étape 5 : Suppression logique et suppression définitive
 
-- [X] Champ `deleted_at` présent sur les entités concernées
-- [X] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
-- [X] Les listes et les recherches ignorent les lignes supprimées
-- [] Suppression définitive réservée à l'administrateur
+- [ ] Champ `deleted_at` présent sur les entités concernées
+- [ ] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
+- [ ] Les listes et les recherches ignorent les lignes supprimées
+- [ ] Suppression définitive réservée à l'administrateur
 - [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
 **Règle choisie pour les données liées et justification :**
@@ -164,10 +165,10 @@ ETU004060
 
 ## Étape 7 : Profil et paramètres
 
-- [X] Modification du nom et de l'e-mail
-- [X] Changement de mot de passe avec saisie de l'ancien
-- [X] Aucun champ « rôle » accepté dans une requête de profil
-- [X] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
+- [ ] Modification du nom et de l'e-mail
+- [ ] Changement de mot de passe avec saisie de l'ancien
+- [ ] Aucun champ « rôle » accepté dans une requête de profil
+- [ ] Test réalisé pour vérifier que le rôle ne peut pas être modifié depuis le profil
 
 **Résultat du test :** …
 
@@ -177,9 +178,9 @@ ETU004060
 
 - [ ] Fil d'Ariane sur les écrans de détail et de formulaire
 - [ ] Retour arrière et rafraîchissement sans perte de contexte
-- [] Message de succès et d'erreur après chaque action
+- [ ] Message de succès et d'erreur après chaque action
 - [ ] Indicateur de chargement ou retour visuel après une action
-- [] État « liste vide » avec consigne
+- [ ] État « liste vide » avec consigne
 - [ ] Aucune trace technique affichée à l'utilisateur
 - [ ] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
 
@@ -205,7 +206,7 @@ ETU004060
 
 - [ ] Dépôt Git propre, avec un historique de commits lisible
 - [X] `README` à jour (installation, lancement, comptes de démonstration)
-- [] `schema.sql` et `seed.sql` à jour
+- [ ] `schema.sql` et `seed.sql` à jour
 - [ ] Maquettes et charte ajoutées au dépôt
 - [ ] Note de recherche complète, sources incluses
 

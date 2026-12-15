@@ -13,7 +13,7 @@ class ClientService
     {
         return preg_replace('/\D/', '', $telephone);
     }
-//test
+
     public function creer(array $data): array
     {
         $nom = trim($data['nom'] ?? '');
@@ -23,7 +23,6 @@ class ClientService
         );
         $email = trim($data['email'] ?? '');
         $adresse = trim($data['adresse'] ?? '');
-        
 
         if (
             $nom === '' ||
@@ -226,5 +225,4 @@ class ClientService
 
     return $this->clientRepository->delete($id);
 }
-
 }
