@@ -3,10 +3,11 @@
 class UserService
 {
     private UserRepository $userRepository;
+    private AuditLogService $auditLogService;
 
-    public function __construct(UserRepository $userRepository)
-    {
+    public function __construct(UserRepository $userRepository, AuditLogService $auditLogService) {
         $this->userRepository = $userRepository;
+        $this->auditLogService = $auditLogService;
     }
 
     public function getUsers(
@@ -145,8 +146,17 @@ class UserService
             return ['success' => false, 'message' => 'Utilisateur introuvable.'];
         }
 
+        $oldRole = $user['role'];
+
+        if ($oldRole === $newRole) {
+            return [
+                'success' => false,
+                'message' => 'Le rôle est déjà identique.'
+            ];
+        }
+
         if (
-            $user['role'] === 'ADMINISTRATEUR'
+            $oldRole === 'ADMINISTRATEUR'
             && $user['statut'] === 'Actif'
             && $newRole !== 'ADMINISTRATEUR'
             && $this->userRepository->countActiveAdministrators() <= 1
@@ -158,6 +168,15 @@ class UserService
         }
 
         $updated = $this->userRepository->updateRole($id, $newRole);
+
+        if ($updated) {
+            $this->auditLogService->log(
+                'ROLE_CHANGED',
+                'users',
+                $id,
+                "Rôle modifié : $oldRole vers $newRole."
+            );
+        }
 
         return [
             'success' => $updated,
@@ -220,7 +239,24 @@ class UserService
             ];
         }
 
+        if ($user['statut'] === 'Inactif') {
+            return [
+                'success' => false,
+                'message' => 'Ce compte est déjà désactivé.'
+            ];
+        }
+
         $deleted = $this->userRepository->softDelete($id);
+
+        if ($deleted) {
+            $this->auditLogService->log(
+                'USER_SOFT_DELETE',
+                'users',
+                $id,
+                'Suppression logique du compte : ' .
+                    $user['prenom'] . ' ' . $user['nom']
+            );
+        }
 
         return [
             'success' => $deleted,
@@ -228,6 +264,71 @@ class UserService
                 ? 'Compte désactivé. Son historique est conservé.'
                 : 'Impossible de désactiver ce compte.'
         ];
+    }
+
+    public function permanentlyDeleteUser(int $id): array
+    {
+        $user = $this->userRepository->findById($id);
+
+        if (!$user) {
+            return [
+                'success' => false,
+                'message' => 'Utilisateur introuvable.'
+            ];
+        }
+
+        // Empêcher l'administrateur de supprimer son propre compte
+        if ((int) ($_SESSION['user']['id'] ?? 0) === $id) {
+            return [
+                'success' => false,
+                'message' => 'Vous ne pouvez pas supprimer votre propre compte.'
+            ];
+        }
+
+        if (
+            $user['role'] === 'ADMINISTRATEUR'
+            && $user['statut'] === 'Actif'
+            && $this->userRepository->countActiveAdministrators() <= 1
+        ) {
+            return [
+                'success' => false,
+                'message' => 'Impossible de supprimer le dernier administrateur actif.'
+            ];
+        }
+
+        try {
+            $deleted = $this->userRepository->hardDelete($id);
+
+            if (!$deleted) {
+                return [
+                    'success' => false,
+                    'message' => 'La suppression définitive a échoué.'
+                ];
+            }
+
+            // Enregistrement après suppression réussie.
+            // L'ID de l'utilisateur supprimé reste dans entity_id.
+            $this->auditLogService->log(
+                'USER_HARD_DELETE',
+                'users',
+                $id,
+                'Suppression définitive du compte : ' .
+                    $user['prenom'] . ' ' . $user['nom']
+            );
+
+            return [
+                'success' => true,
+                'message' => 'Utilisateur supprimé définitivement.'
+            ];
+
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+
+            return [
+                'success' => false,
+                'message' => 'Suppression impossible : cet utilisateur possède peut-être des données liées.'
+            ];
+        }
     }
 
     public function getUserById(int $id): ?array

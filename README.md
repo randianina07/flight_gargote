@@ -90,3 +90,9 @@ rm -f database/gargote.sqlite
 sqlite3 database/gargote.sqlite < database/schema.sql
 sqlite3 database/gargote.sqlite < database/seed.sql
 ```
+
+## Mot de passe oublier :
+Pour avoir le lien de réinitialisation qui est écrit pour le moment dans php-errors.log voici le commande
+```bash
+tail -n 30 php-errors.log
+```

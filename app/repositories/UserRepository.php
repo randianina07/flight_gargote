@@ -26,7 +26,7 @@ class UserRepository
         string $prenom,
         string $email,
         string $passwordHash
-    ): bool {
+    ): int {
         $sql = "
             INSERT INTO users (nom, prenom, email, password_hash)
             VALUES (:nom, :prenom, :email, :password_hash)
@@ -34,12 +34,14 @@ class UserRepository
 
         $stmt = $this->db->prepare($sql);
 
-        return $stmt->execute([
+        $stmt->execute([
             'nom' => $nom,
             'prenom' => $prenom,
             'email' => $email,
             'password_hash' => $passwordHash
         ]);
+
+        return (int) $this->db->lastInsertId();
     }
 
     public function findPaginated(string $search, string $role, string $statut, string $sort, string $direction, int $limit, int $offset): array {
@@ -122,23 +124,11 @@ class UserRepository
         ];
     }
 
-    // public function findById(int $id): ?array
-    // {
-    //     $stmt = $this->db->prepare(
-    //         "SELECT id, nom, prenom, email, role, statut, created_at
-    //         FROM users WHERE id = :id LIMIT 1"
-    //     );
-
-    //     $stmt->execute(['id' => $id]);
-
-    //     return $stmt->fetch() ?: null;
-    // }
-
     public function findById(int $id): ?array
     {
         $stmt = $this->db->prepare("
             SELECT id, nom, prenom, email, password_hash,
-                role, statut, created_at
+                role, statut, created_at, email_verified_at, pending_email
             FROM users
             WHERE id = :id
             LIMIT 1
@@ -258,21 +248,18 @@ class UserRepository
     public function updateProfile(
         int $id,
         string $nom,
-        string $prenom,
-        string $email
+        string $prenom
     ): bool {
         $stmt = $this->db->prepare("
             UPDATE users
             SET nom = :nom,
                 prenom = :prenom,
-                email = :email
             WHERE id = :id
         ");
 
         return $stmt->execute([
             'nom' => $nom,
             'prenom' => $prenom,
-            'email' => $email,
             'id' => $id
         ]);
     }
@@ -304,5 +291,159 @@ class UserRepository
             'password_hash' => $passwordHash,
             'id' => $id
         ]);
+    }
+
+    // Rechercher un utilisateur par son adresse e-mail
+    public function findByEmailForReset(string $email): ?array
+    {
+        $stmt = $this->db->prepare("
+            SELECT id, email
+            FROM users
+            WHERE email = :email
+            AND statut = 'Actif'
+            LIMIT 1
+        ");
+
+        $stmt->execute(['email' => trim($email)]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    // Compter les demandes des 15 dernières minutes
+    public function countRecentResetRequests(string $emailHash): int
+    {
+        $stmt = $this->db->prepare("
+            SELECT COUNT(*)
+            FROM password_resets
+            WHERE email_hash = :email_hash
+            AND created_at >= datetime('now', '-15 minutes')
+        ");
+
+        $stmt->execute(['email_hash' => $emailHash]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    // Enregistrer une demande, même si le compte n'existe pas
+    public function createResetRequest(
+        string $emailHash,
+        ?int $userId,
+        ?string $tokenHash,
+        ?string $expiresAt
+    ): bool {
+        $stmt = $this->db->prepare("
+            INSERT INTO password_resets
+                (email_hash, user_id, token_hash, expires_at)
+            VALUES
+                (:email_hash, :user_id, :token_hash, :expires_at)
+        ");
+
+        return $stmt->execute([
+            'email_hash' => $emailHash,
+            'user_id' => $userId,
+            'token_hash' => $tokenHash,
+            'expires_at' => $expiresAt
+        ]);
+    }
+
+    // Invalider les anciens jetons encore utilisables
+    public function invalidateOldResetTokens(int $userId): void
+    {
+        $stmt = $this->db->prepare("
+            UPDATE password_resets
+            SET used_at = CURRENT_TIMESTAMP
+            WHERE user_id = :user_id
+            AND used_at IS NULL
+        ");
+
+        $stmt->execute(['user_id' => $userId]);
+    }
+
+    // Rechercher un jeton valide
+    public function findValidResetToken(string $tokenHash): ?array
+    {
+        $stmt = $this->db->prepare("
+            SELECT id, user_id
+            FROM password_resets
+            WHERE token_hash = :token_hash
+            AND used_at IS NULL
+            AND expires_at > datetime('now')
+            LIMIT 1
+        ");
+
+        $stmt->execute(['token_hash' => $tokenHash]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    // Changer le mot de passe et invalider le jeton
+    public function resetPassword(
+        int $resetId,
+        int $userId,
+        string $passwordHash
+    ): bool {
+        try {
+            $this->db->beginTransaction();
+
+            $stmt = $this->db->prepare("
+                UPDATE users
+                SET password_hash = :password_hash
+                WHERE id = :user_id
+                AND statut = 'Actif'
+            ");
+
+            $stmt->execute([
+                'password_hash' => $passwordHash,
+                'user_id' => $userId
+            ]);
+
+            if ($stmt->rowCount() !== 1) {
+                $this->db->rollBack();
+                return false;
+            }
+
+            $stmt = $this->db->prepare("
+                UPDATE password_resets
+                SET used_at = CURRENT_TIMESTAMP
+                WHERE id = :reset_id
+                AND user_id = :user_id
+                AND used_at IS NULL
+                AND expires_at > datetime('now')
+            ");
+
+            $stmt->execute([
+                'reset_id' => $resetId,
+                'user_id' => $userId
+            ]);
+
+            if ($stmt->rowCount() !== 1) {
+                $this->db->rollBack();
+                return false;
+            }
+
+            $this->db->commit();
+
+            return true;
+
+        } catch (Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+
+            throw $e;
+        }
+    }    
+
+    // Suppression physique définitive
+    public function hardDelete(int $id): bool
+    {
+        $stmt = $this->db->prepare("
+            DELETE FROM users
+            WHERE id = :id
+        ");
+
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->rowCount() > 0;
     }
 }

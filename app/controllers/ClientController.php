@@ -12,7 +12,7 @@ class ClientController
     private function verifierCsrf(): bool
     {
         return verifyCsrfToken();
-    }
+    } //test
 
     public function index(): void
     {
