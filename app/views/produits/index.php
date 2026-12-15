@@ -159,11 +159,10 @@ $role = $_SESSION['user']['role'] ?? '';
             Total : <?= (int) $total ?> produit(s)
         </p>
 
-        <a href="/dashboard" class="btn btn-secondary">Retour</a>
         <a href="/produits/supprimes" class="btn btn-outline-secondary">
             Voir les produits supprimés
         </a>
-    <a href="<?= htmlspecialchars(AuthMiddleware::homeUrl(), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-secondary">Retour</a>
+   
 
     </div>
 

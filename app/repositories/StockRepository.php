@@ -21,13 +21,15 @@ class StockRepository
                 FROM stock s INNER JOIN produit p ON p.id=s.produit_id
                 INNER JOIN categorie c ON c.id=p.categorie_id
                 WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL
-                  AND (p.nom LIKE :recherche OR c.nom LIKE :recherche)";
+                  AND (p.nom LIKE :recherche_produit OR c.nom LIKE :recherche_categorie)";
         if ($etat === 'RUPTURE') $sql .= ' AND s.quantite = 0';
         elseif ($etat === 'FAIBLE') $sql .= ' AND s.quantite > 0 AND s.quantite <= s.seuil_alerte';
         elseif ($etat === 'NORMAL') $sql .= ' AND s.quantite > s.seuil_alerte';
         $sql .= " ORDER BY {$colonne} {$direction} LIMIT :limite OFFSET :decalage";
         $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':recherche', '%' . $recherche . '%');
+        $valeurRecherche = '%' . $recherche . '%';
+        $stmt->bindValue(':recherche_produit', $valeurRecherche, PDO::PARAM_STR);
+        $stmt->bindValue(':recherche_categorie', $valeurRecherche, PDO::PARAM_STR);
         $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
         $stmt->bindValue(':decalage', $decalage, PDO::PARAM_INT);
         $stmt->execute();
@@ -39,12 +41,16 @@ class StockRepository
         $sql = "SELECT COUNT(*) FROM stock s INNER JOIN produit p ON p.id=s.produit_id
                 INNER JOIN categorie c ON c.id=p.categorie_id
                 WHERE p.deleted_at IS NULL AND c.deleted_at IS NULL
-                  AND (p.nom LIKE :recherche OR c.nom LIKE :recherche)";
+                  AND (p.nom LIKE :recherche_produit OR c.nom LIKE :recherche_categorie)";
         if ($etat === 'RUPTURE') $sql .= ' AND s.quantite = 0';
         elseif ($etat === 'FAIBLE') $sql .= ' AND s.quantite > 0 AND s.quantite <= s.seuil_alerte';
         elseif ($etat === 'NORMAL') $sql .= ' AND s.quantite > s.seuil_alerte';
         $stmt = $this->db->prepare($sql);
-        $stmt->execute(['recherche' => '%' . $recherche . '%']);
+        $valeurRecherche = '%' . $recherche . '%';
+        $stmt->execute([
+            'recherche_produit' => $valeurRecherche,
+            'recherche_categorie' => $valeurRecherche
+        ]);
         return (int) $stmt->fetchColumn();
     }
 

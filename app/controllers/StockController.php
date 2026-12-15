@@ -46,9 +46,12 @@ class StockController
             return;
         }
 
+        $message = $_SESSION['message'] ?? null;
+        unset($_SESSION['message']);
+
         Flight::render('stocks/form.php', [
             'stock' => $stock,
-            'erreur' => null
+            'erreur' => $message
         ]);
     }
 
@@ -108,6 +111,9 @@ class StockController
         $decalage = ($page - 1) * $limite;
 
         $total = $this->service->compterHistorique($recherche);
+        $nombrePages = max(1, (int) ceil($total / $limite));
+        $page = min($page, $nombrePages);
+        $decalage = ($page - 1) * $limite;
 
         Flight::render('stocks/historique.php', [
             'mouvements' => $this->service->obtenirHistorique(
@@ -118,7 +124,7 @@ class StockController
             'recherche' => $recherche,
             'page' => $page,
             'total' => $total,
-            'nombrePages' => max(1, (int) ceil($total / $limite))
+            'nombrePages' => $nombrePages
         ]);
     }
 }

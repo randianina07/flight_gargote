@@ -59,7 +59,7 @@ unset($_SESSION['message']);
 
     <?php if (empty($commandes)): ?>
 
-        <div class="empty-state"><h3>🧾 Aucune commande trouvée</h3><p>Modifiez les filtres ou créez une nouvelle commande.</p><a href="/commandes/nouveau" class="btn btn-primary">Créer une commande</a></div>
+        <div class="empty-state"><h3>🧾 Aucune commande trouvée</h3><p>Modifiez les filtres ou créez une nouvelle commande.</p></div>
 
     <?php else: ?>
 

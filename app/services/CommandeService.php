@@ -274,8 +274,17 @@ class CommandeService
         int $id,
         int $statutId,
         int $utilisateurId,
-        ?string $commentaire = null
+        ?string $commentaire = null,
+        string $role = ''
     ): array {
+        // La règle est vérifiée dans le service, même si le contrôleur est contourné.
+        if (!in_array($role, ['GESTIONNAIRE', 'ADMINISTRATEUR'], true)) {
+            return [
+                'success' => false,
+                'message' => 'Seuls un gestionnaire ou un administrateur peuvent changer le statut.'
+            ];
+        }
+
         $commande = $this->repository->findById($id);
 
         if (!$commande) {

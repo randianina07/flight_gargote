@@ -156,7 +156,7 @@ class CommandeController
             'lignes' => $lignes,
             'historique' => $historique,
             'statuts' => $statuts,
-            'estGestionnaire' => $this->estGestionnaire()
+            'gestionnaire' => $this->estGestionnaire()
         ]);
     }
 
@@ -269,7 +269,8 @@ class CommandeController
             $id,
             $statutId,
             $this->utilisateurId(),
-            $commentaire !== '' ? $commentaire : null
+            $commentaire !== '' ? $commentaire : null,
+            (string) ($_SESSION['user']['role'] ?? '')
         );
 
         if (!$resultat['success']) {

@@ -102,7 +102,8 @@ class StockService
 
         $motif = trim($data['motif'] ?? '');
 
-        if (mb_strlen($motif) > 255) {
+        $longueurMotif = function_exists('mb_strlen') ? mb_strlen($motif, 'UTF-8') : strlen($motif);
+        if ($longueurMotif > 255) {
             return [
                 'success' => false,
                 'message' => 'Le motif ne doit pas dépasser 255 caractères.'
