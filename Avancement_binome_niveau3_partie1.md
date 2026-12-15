@@ -36,9 +36,9 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Mot de passe oublié | À faire | … |
-| 2 | Vérification de l'adresse e-mail | À faire | … |
-| 3 | Journal des actions sensibles | À faire | … |
+| 1 | Mot de passe oublié | Terminé | 14/12/2026 |
+| 2 | Vérification de l'adresse e-mail | Terminé | 14/12/2026 |
+| 3 | Journal des actions sensibles | Terminé | 14/12/2026 |
 | 4 | Historique des changements de statut des commandes | À faire | … |
 | 5 | Tests de sécurité de la partie 1 | À faire | … |
 | 6 | Jalon de la partie 1 | À faire | … |
@@ -49,23 +49,25 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Page de demande de réinitialisation | [ ] | … | … |
-| Jeton aléatoire stocké avec une date d'expiration | [ ] | … | … |
-| Lien de réinitialisation envoyé (envoi réel ou simulé) | [ ] | … | … |
-| Page de saisie du nouveau mot de passe | [ ] | … | … |
-| Jeton à usage unique, invalidé après emploi | [ ] | … | … |
-| Message identique que le compte existe ou non | [ ] | … | … |
-| Limite du nombre de demandes par adresse ou par période | [ ] | … | … |
+| Page de demande de réinitialisation | [X] | 14/12/2026 | ETU003912 |
+| Jeton aléatoire stocké avec une date d'expiration | [X] | 14/12/2026 | ETU003912 |
+| Lien de réinitialisation envoyé (envoi réel ou simulé) | [X] | 14/12/2026 | ETU003912 |
+| Page de saisie du nouveau mot de passe | [X] | 14/12/2026 | ETU003912 |
+| Jeton à usage unique, invalidé après emploi | [X] | 14/12/2026 | ETU003912 |
+| Message identique que le compte existe ou non | [X] | 14/12/2026 | ETU003912 |
+| Limite du nombre de demandes par adresse ou par période | [X] | 14/12/2026 | ETU003912 |
 
 **Choix à justifier :**
 
-- Durée de validité du jeton et raison de ce choix : …
-- Jeton stocké en clair ou haché, avec la raison : …
-- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : …
+- Durée de validité du jeton et raison de ce choix : Jeton valable pendant 30 minutes. Cela laisse assez de temps à l'utilisateur de le changer mais elle ne reste pas non plus trop longtemps
+- Jeton stocké en clair ou haché, avec la raison : Le jeton est stocké sous forme hachée dans la base de données. Cela permet de protéger le jeton si quelqu'un accède à la base de données
+- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : J'ai choisi un envoi simulé. Le lien de réinitialisation est enregistré dans le fichier php-errors.log. Cela permet de tester la fonction sans avoir besoin d'un vrai service d'envoi d'e-mails.
 
 **Explication en 3 lignes : pourquoi le jeton doit expirer et ne servir qu'une fois :**
 
-…
+Le jeton doit expirer pour éviter qu'une personne utilise un ancien lien après un long moment.
+Il doit servir une seule fois pour empêcher une deuxième utilisation du même lien.
+Cela réduit le risque qu'une personne non autorisée accède au compte de l'utilisateur.
 
 ---
 
@@ -73,16 +75,18 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ] | … | … |
-| Lien de vérification envoyé à l'inscription | [ ] | … | … |
-| Renvoi possible du lien | [ ] | … | … |
-| Accès limité tant que l'adresse n'est pas vérifiée | [ ] | … | … |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [ ] | … | … |
-| Ancienne adresse conservée jusqu'à la confirmation | [ ] | … | … |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [X] | 14/12/2026 | ETU003912 |
+| Lien de vérification envoyé à l'inscription | [X] | 14/12/2026 | ETU003912 |
+| Renvoi possible du lien | [X] | 14/12/2026 | ETU003912 |
+| Accès limité tant que l'adresse n'est pas vérifiée | [X] | 14/12/2026 | ETU003912 |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [X] | 14/12/2026 | ETU003912 |
+| Ancienne adresse conservée jusqu'à la confirmation | [X] | 14/12/2026 | ETU003912 |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 
-…
+Tant que l'utilisateur n'a pas vérifié son adresse e-mail, il ne peut pas accéder aux fonctions principales de l'application.
+Il peut seulement :Se connecter pour accéder à la page de vérification, demander un nouvel e-mail de vérification, modifier son adresse e-mail.
+Cette règle permet de vérifier que l'adresse e-mail appartient bien à l'utilisateur. Elle évite aussi que des personnes utilisent de fausses adresses pour accéder aux fonctionnalités de l'application.
 
 ---
 
@@ -90,19 +94,23 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table `AuditLog` ajoutée au schéma | [ ] | … | … |
-| Connexions échouées enregistrées | [ ] | … | … |
-| Suppressions (logiques et définitives) enregistrées | [ ] | … | … |
-| Changements de rôle enregistrés | [ ] | … | … |
-| Écran `/admin/journal` réservé à l'administrateur | [ ] | … | … |
-| Liste paginée avec filtre par action, utilisateur et date | [ ] | … | … |
-| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [ ] | … | … |
+| Table `AuditLog` ajoutée au schéma | [X] | 14/12/2026 | ETU003912 |
+| Connexions échouées enregistrées | [X] | 14/12/2026 | ETU003912 |
+| Suppressions (logiques et définitives) enregistrées | [X] | 14/12/2026 | ETU003912 |
+| Changements de rôle enregistrés | [X] | 14/12/2026 | ETU003912 |
+| Écran `/admin/journal` réservé à l'administrateur | [X] | 14/12/2026 | ETU003912 |
+| Liste paginée avec filtre par action, utilisateur et date | [X] | 14/12/2026 | ETU003912 |
+| Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [X] | 14/12/2026 | ETU003912 |
 
 **Liste des actions journalisées et justification de chacune :**
 
 | Action | Raison de la journaliser |
 |---|---|
-| … | … |
+| Connexion échouée (`LOGIN_FAILED`) | Pour savoir quand quelqu'un essaie de se connecter sans succès. |
+| Suppression logique (`USER_SOFT_DELETE`) | Pour garder une trace des utilisateurs désactivés. |
+| Suppression définitive (`USER_HARD_DELETE`) | Pour savoir quel utilisateur a été définitivement supprimé et par qui. |
+| Changement de rôle (`ROLE_CHANGED`) | Pour savoir qui a modifié les permissions d'un utilisateur. |
+| Consultation du journal (`JOURNAL_VIEWED`) | Pour savoir qui consulte l'historique des actions sensibles. |
 
 ---
 
@@ -155,9 +163,11 @@
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
-| Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
+| Étape | Outil utilisé | Demande faite | Vérification effectuée | Modifications apportées |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Étape 1 | ChatGPT | Gestion des jetons sécurisés et de leur expiration | Test du lien et de son utilisation unique | Implémentation du jeton dans le code |
+| Étape 2 | ChatGPT | Gestion de la vérification et du changement d'e-mail | Test des liens et des accès | Utilisation de `email_verified_at` et `pending_email` |
+| Étape 3 | ChatGPT | Création du journal d'audit avec filtres et pagination | Vérification des accès et des actions enregistrées | Adaptation des repositories, services, contrôleurs et vues |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
