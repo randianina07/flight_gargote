@@ -3,12 +3,10 @@
 class AuthService
 {
     private UserRepository $userRepository;
-    private AuditLogService $auditLogService;
 
-    public function __construct(UserRepository $userRepository, AuditLogService $auditLogService)
+    public function __construct(UserRepository $userRepository)
     {
         $this->userRepository = $userRepository;
-        $this->auditLogService = $auditLogService;
     }
 
     public function register(array $data): array
@@ -63,7 +61,7 @@ class AuthService
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
         try {
-            $userId = $this->userRepository->create(
+            $this->userRepository->create(
                 $nom,
                 $prenom,
                 $email,
@@ -80,8 +78,7 @@ class AuthService
 
         return [
             'success' => true,
-            'message' => 'Compte créé. Veuillez consulter le lien de vérification de votre adresse e-mail avant de vous connecter.',
-            'user_id' => $userId
+            'message' => 'Inscription réussie. Vous pouvez maintenant vous connecter.'
         ];
     }
 
@@ -109,13 +106,6 @@ class AuthService
             !$user ||
             !password_verify($password, $user['password_hash'])
         ) {
-            $this->auditLogService->log(
-                'LOGIN_FAILED',
-                'users',
-                $user ? (int) $user['id'] : null,
-                'Tentative de connexion échouée.'
-            );
-
             return [
                 'success' => false,
                 'message' => 'Email ou mot de passe incorrect.'
@@ -123,33 +113,9 @@ class AuthService
         }
 
         if (($user['statut'] ?? '') !== 'Actif') {
-
-            $this->auditLogService->log(
-                'LOGIN_FAILED',
-                'users',
-                (int) $user['id'],
-                'Tentative de connexion avec un compte désactivé.'
-            );
-
             return [
                 'success' => false,
                 'message' => 'Ce compte est désactivé. Contactez un administrateur.'
-            ];
-        }
-
-        if (empty($user['email_verified_at'])) {
-
-            $this->auditLogService->log(
-                'LOGIN_FAILED',
-                'users',
-                (int) $user['id'],
-                'Tentative de connexion avec une adresse e-mail non vérifiée.'
-            );
-
-            return [
-                'success' => false,
-                'message' => 'Veuillez vérifier votre adresse e-mail avant de vous connecter.',
-                'email_not_verified' => $email
             ];
         }
 

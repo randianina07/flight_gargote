@@ -2,7 +2,7 @@
 
 class ClientRepository
 {
-    private PDO $db; //test
+    private PDO $db;
 
     public function __construct(PDO $db)
     {

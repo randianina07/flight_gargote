@@ -151,18 +151,4 @@ class UserController
             'type' => $type
         ];
     }
-
-    public function permanentlyDelete(int $id): void
-    {
-        $this->verifyCsrf();
-
-        $result = $this->userService->permanentlyDeleteUser($id);
-
-        $this->flash(
-            $result['message'],
-            $result['success'] ? 'success' : 'error'
-        );
-
-        Flight::redirect('/admin/utilisateurs');
-    }
 }

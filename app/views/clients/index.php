@@ -14,8 +14,8 @@ $role = $_SESSION['user']['role'] ?? '';
 </head>
 
 <body>
-<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
-<div class="container mt-5">
+
+    <div class="container mt-5">
         <?php if (!empty($_SESSION['message'])): ?>
 
             <div class="alert alert-success alert-dismissible fade show">
@@ -41,12 +41,9 @@ $role = $_SESSION['user']['role'] ?? '';
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Liste des clients</h1>
 
-            <?php if (AuthMiddleware::hasPermission('dashboard.consulter')): ?>
-                <a href="/dashboard" class="btn btn-secondary">
-                    Tableau de bord
-                </a>
-            <?php endif; ?>
-            <?php include __DIR__ . '/../partials/logout.php'; ?>
+            <a href="/dashboard" class="btn btn-secondary">
+                Retour
+            </a>
         </div>
 
         <form method="GET" action="/clients" class="mb-4">
@@ -146,24 +143,24 @@ $role = $_SESSION['user']['role'] ?? '';
 
         <?php endif; ?>
 
-        <?php if (($total ?? 0) > 0): ?>
-            <?php $paramsPagination = $_GET; ?>
-            <nav aria-label="Pagination des clients" class="mt-4">
-                <ul class="pagination justify-content-center flex-wrap">
-                    <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
-                        <a class="page-link" href="?<?= htmlspecialchars(http_build_query(array_merge($paramsPagination, ['page' => max(1, $page - 1)])), ENT_QUOTES, 'UTF-8') ?>">Précédent</a>
-                    </li>
+        <?php if ($nombrePages > 1): ?>
+
+            <nav aria-label="Pagination">
+                <ul class="pagination">
+
                     <?php for ($i = 1; $i <= $nombrePages; $i++): ?>
+
                         <li class="page-item <?= $page === $i ? 'active' : '' ?>">
-                            <a class="page-link" href="?<?= htmlspecialchars(http_build_query(array_merge($paramsPagination, ['page' => $i])), ENT_QUOTES, 'UTF-8') ?>" <?= $page === $i ? 'aria-current="page"' : '' ?>><?= $i ?></a>
+                            <a class="page-link" href="/clients?recherche=<?= urlencode($recherche) ?>&page=<?= $i ?>">
+                                <?= $i ?>
+                            </a>
                         </li>
+
                     <?php endfor; ?>
-                    <li class="page-item <?= $page >= $nombrePages ? 'disabled' : '' ?>">
-                        <a class="page-link" href="?<?= htmlspecialchars(http_build_query(array_merge($paramsPagination, ['page' => min($nombrePages, $page + 1)])), ENT_QUOTES, 'UTF-8') ?>">Suivant</a>
-                    </li>
+
                 </ul>
-                <p class="text-center text-muted small">Page <?= (int)$page ?> sur <?= (int)$nombrePages ?></p>
             </nav>
+
         <?php endif; ?>
 
         <p class="text-muted">
@@ -171,7 +168,7 @@ $role = $_SESSION['user']['role'] ?? '';
         </p>
 
     </div>
-<script src="/js/gargote-ui.js"></script>
-<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
+
 </body>
-<!-- </html> test -->
+
+</html>

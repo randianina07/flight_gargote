@@ -82,7 +82,7 @@ class AuthMiddleware
 
     public static function requireRole(array $roles): void
     {
-        self::requireVerifiedEmail();
+        self::requireLogin();
 
         $role = $_SESSION['user']['role'] ?? '';
 
@@ -121,7 +121,7 @@ class AuthMiddleware
      */
     public static function requirePermission(string $permission): void
     {
-        self::requireVerifiedEmail();
+        self::requireLogin();
 
         if (!self::hasPermission($permission)) {
             self::deny();
@@ -144,32 +144,5 @@ class AuthMiddleware
         http_response_code(403);
         Flight::render('errors/403.php');
         exit;
-    }
-
-    public static function requireVerifiedEmail(): void
-    {
-        self::requireLogin();
-
-        $db = Flight::get('db');
-
-        $stmt = $db->prepare("
-            SELECT email_verified_at
-            FROM users
-            WHERE id = ?
-        ");
-
-        $stmt->execute([
-            $_SESSION['user']['id']
-        ]);
-
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if (!$user || empty($user['email_verified_at'])) {
-            $_SESSION['profile_error'] =
-                'Veuillez vérifier votre adresse e-mail avant d\'utiliser cette fonctionnalité.';
-
-            Flight::redirect('/profile');
-            exit;
-        }
     }
 }
