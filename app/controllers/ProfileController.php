@@ -60,7 +60,6 @@ class ProfileController
 
         $nom = trim($_POST['nom'] ?? '');
         $prenom = trim($_POST['prenom'] ?? '');
-        $email = trim($_POST['email'] ?? '');
 
         if ($nom === '' || $prenom === '' || $email === '') {
             $_SESSION['profile_error'] = 'Tous les champs sont obligatoires.';
@@ -68,21 +67,9 @@ class ProfileController
             return;
         }
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $_SESSION['profile_error'] = 'Adresse e-mail invalide.';
-            Flight::redirect('/profile');
-            return;
-        }
-
         $repository = new UserRepository($this->db);
 
-        if ($repository->emailExistsForOtherUser($email, $userId)) {
-            $_SESSION['profile_error'] = 'Cette adresse e-mail est déjà utilisée.';
-            Flight::redirect('/profile');
-            return;
-        }
-
-        $repository->updateProfile($userId, $nom, $prenom, $email);
+        $repository->updateProfile($userId, $nom, $prenom);
 
         $_SESSION['profile_message'] = 'Votre profil a été modifié avec succès.';
 

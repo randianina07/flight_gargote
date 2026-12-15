@@ -175,6 +175,8 @@ unset($_SESSION['message']);
 
     <?php if (($total ?? 0) > 0): ?><nav aria-label="Pagination"><ul class="pagination mt-3"><?php for($i=1;$i<=$nombrePages;$i++): ?><li class="page-item <?= $page===$i?'active':'' ?>"><a class="page-link" href="/commandes?<?= e(http_build_query(array_merge($_GET,['page'=>$i]))) ?>"><?= $i ?></a></li><?php endfor ?></ul></nav><?php endif ?>
     <p class="text-muted">Total : <?= (int)($total??0) ?> commande(s).</p>
+    <a href="<?= htmlspecialchars(AuthMiddleware::homeUrl(), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-secondary">Retour</a>
+
 </div>
     
 

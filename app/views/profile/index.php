@@ -208,18 +208,64 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
                 maxlength="150"
             >
 
-            <label for="email">Adresse e-mail</label>
+            <button type="submit">
+                Enregistrer les modifications
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Vérification de l'adresse e-mail -->
+    <div class="card">
+
+        <?php if (empty($user['email_verified_at']) || !empty($user['pending_email'])): ?>
+            <h2>Vérification de l'adresse e-mail</h2>
+
+            <form action="/resend-verification" method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="<?= $e($csrfToken) ?>"
+                >
+
+                <button type="submit">
+                    Renvoyer le lien de vérification
+                </button>
+
+            </form>
+
+        <?php endif; ?>
+
+        <h3>Changer mon adresse e-mail</h3>
+
+        <?php if (!empty($user['pending_email'])): ?>
+            <p>
+                Nouvelle adresse en attente :
+                <strong><?= $e($user['pending_email']) ?></strong>
+            </p>
+        <?php endif; ?>
+
+        <form action="/change-email" method="POST">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= $e($csrfToken) ?>"
+            >
+
+            <label for="new_email">Nouvelle adresse e-mail</label>
 
             <input
                 type="email"
-                id="email"
+                id="new_email"
                 name="email"
-                value="<?= $e($user['email']) ?>"
                 required
             >
 
             <button type="submit">
-                Enregistrer les modifications
+                Demander le changement
             </button>
 
         </form>

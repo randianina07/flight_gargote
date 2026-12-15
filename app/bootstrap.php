@@ -1,9 +1,9 @@
-
 <?php
 
 
 require_once __DIR__ . '/config.php';
 
+date_default_timezone_set('Indian/Antananarivo');
 
 
 require_once __DIR__ . '/helpers/security.php';
@@ -36,6 +36,15 @@ require_once __DIR__ . '/repositories/CommandeRepository.php';
 require_once __DIR__ . '/services/CommandeService.php';
 require_once __DIR__ . '/controllers/CommandeController.php';
 
+require_once __DIR__ . '/repositories/DashboardRepository.php';
+require_once __DIR__ . '/services/DashboardService.php';
+require_once __DIR__ . '/controllers/DashboardController.php';
+require_once __DIR__ . '/controllers/PasswordResetController.php';
+require_once __DIR__ . '/repositories/EmailVerificationRepository.php';
+require_once __DIR__ . '/controllers/EmailVerificationController.php';
+require_once __DIR__ . '/repositories/AuditLogRepository.php';
+require_once __DIR__ . '/services/AuditLogService.php';
+require_once __DIR__ . '/controllers/AuditLogController.php';
 require_once __DIR__ . '/repositories/StockRepository.php';
 require_once __DIR__ . '/services/StockService.php';
 require_once __DIR__ . '/controllers/StockController.php';
@@ -52,13 +61,30 @@ if (file_exists($schemaPath)) {
     }
 }
 
+// Journal des actions
+$auditLogRepository = new AuditLogRepository($db);
+$auditLogService = new AuditLogService($auditLogRepository);
+
+// Utilisateurs
+
 $userRepository = new UserRepository($db);
 
-$authService = new AuthService($userRepository);
+$authService = new AuthService(
+    $userRepository,
+    $auditLogService
+);
+
 $authController = new AuthController($authService);
 
-$userService = new UserService($userRepository);
+$userService = new UserService(
+    $userRepository,
+    $auditLogService
+);
+
 $userController = new UserController($userService);
+
+// Controller du journal
+$auditLogController = new AuditLogController($auditLogService);
 
 
 
@@ -102,6 +128,15 @@ $stockController = new StockController($stockService);
 
 
 
+$dashboardRepository = new DashboardRepository($db);
+$dashboardService = new DashboardService($dashboardRepository);
+$dashboardController = new DashboardController($dashboardService);
+
+$passwordResetController = new PasswordResetController($db, $userRepository);
+
+$emailVerificationRepository = new EmailVerificationRepository($db);
+$emailVerificationController = new EmailVerificationController($db, $emailVerificationRepository);
+
 Flight::set('db', $db);
 
 Flight::set('authController', $authController);
@@ -112,6 +147,10 @@ Flight::set('clientController', $clientController);
 Flight::set('categorieController', $categorieController);
 Flight::set('produitController', $produitController);
 Flight::set('commandeController', $commandeController);
+Flight::set('dashboardController', $dashboardController);
+Flight::set('passwordResetController', $passwordResetController);
+Flight::set('emailVerificationController', $emailVerificationController);
+Flight::set('auditLogController', $auditLogController);
 Flight::set('stockController', $stockController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');

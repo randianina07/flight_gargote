@@ -45,14 +45,11 @@ Flight::route('POST /login', function () {
     Flight::get('authController')->login();
 });
 
-// Test 
+// Tableau de bord commercial : réservé au Gestionnaire (permission dashboard.consulter)
 Flight::route('GET /dashboard', function () {
-    AuthMiddleware::requireLogin();
+    AuthMiddleware::requirePermission('dashboard.consulter');
 
-    Flight::render('dashboard.php', [
-        'user' => $_SESSION['user'],
-        'csrfToken' => csrfToken()
-    ]);
+    Flight::get('dashboardController')->index();
 });
 
 //Liste des utilisateurs 
@@ -97,6 +94,11 @@ Flight::route('POST /admin/utilisateurs/@id/statut', function ($id) {
 Flight::route('POST /admin/utilisateurs/@id/supprimer', function ($id) {
     AuthMiddleware::requireRole(['ADMINISTRATEUR']);
     Flight::get('userController')->delete((int) $id);
+});
+
+Flight::route('POST /admin/utilisateurs/@id/supprimer-definitivement', function ($id) {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('userController')->permanentlyDelete((int) $id);
 });
 
 // Profil de l'utilisateur connecté
@@ -297,11 +299,13 @@ Flight::route('GET /commandes', function () {
 
 // Formulaire de création
 Flight::route('GET /commandes/nouveau', function () {
+    AuthMiddleware::requirePermission('commandes.creer');
     Flight::get('commandeController')->createForm();
 });
 
 // Enregistrement
 Flight::route('POST /commandes', function () {
+    AuthMiddleware::requirePermission('commandes.creer');
     Flight::get('commandeController')->store();
 });
 
@@ -312,11 +316,13 @@ Flight::route('GET /commandes/@id:[0-9]+', function ($id) {
 
 // Formulaire de modification
 Flight::route('GET /commandes/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('commandes.modifier');
     Flight::get('commandeController')->editForm((int) $id);
 });
 
 // Modification
 Flight::route('POST /commandes/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requirePermission('commandes.modifier');
     Flight::get('commandeController')->update((int) $id);
 });
 
@@ -387,4 +393,47 @@ Flight::route('GET /produits/supprimes', function () {
 Flight::route('POST /produits/@id/reactiver', function ($id) {
     AuthMiddleware::requirePermission('produits.gerer');
     Flight::get('produitController')->reactiver((int) $id);
+});
+
+// Mot de passe oublié
+Flight::route('GET /forgot-password', function () {
+    Flight::get('passwordResetController')->showRequestForm();
+});
+
+Flight::route('POST /forgot-password', function () {
+    Flight::get('passwordResetController')->requestReset();
+});
+
+// Réinitialisation du mot de passe
+Flight::route('GET /reset-password', function () {
+    Flight::get('passwordResetController')->showResetForm();
+});
+
+Flight::route('POST /reset-password', function () {
+    Flight::get('passwordResetController')->resetPassword();
+});
+
+// Vérification de l'adresse e-mail
+Flight::route('GET /verify-email', function () {
+    Flight::get('emailVerificationController')->verifyEmail();
+});
+
+// Renvoyer le lien
+Flight::route('POST /resend-verification', function () {
+    Flight::get('emailVerificationController')->resendVerification();
+});
+
+// Demander un changement d'adresse
+Flight::route('POST /change-email', function () {
+    Flight::get('emailVerificationController')->requestEmailChange();
+});
+
+Flight::route('POST /resend-verification', function () {
+    Flight::get('emailVerificationController')->resendVerification();
+});
+
+// Journal des actions sensibles
+Flight::route('GET /admin/journal', function () {
+    AuthMiddleware::requireRole(['ADMINISTRATEUR']);
+    Flight::get('auditLogController')->index();
 });

@@ -41,9 +41,12 @@ $role = $_SESSION['user']['role'] ?? '';
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Liste des clients</h1>
 
-            <a href="/dashboard" class="btn btn-secondary">
-                Retour
-            </a>
+            <?php if (AuthMiddleware::hasPermission('dashboard.consulter')): ?>
+                <a href="/dashboard" class="btn btn-secondary">
+                    Tableau de bord
+                </a>
+            <?php endif; ?>
+            <?php include __DIR__ . '/../partials/logout.php'; ?>
         </div>
 
         <form method="GET" action="/clients" class="mb-4">

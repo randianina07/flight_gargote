@@ -163,6 +163,7 @@ $role = $_SESSION['user']['role'] ?? '';
         <a href="/produits/supprimes" class="btn btn-outline-secondary">
             Voir les produits supprimés
         </a>
+    <a href="<?= htmlspecialchars(AuthMiddleware::homeUrl(), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-secondary">Retour</a>
 
     </div>
 
