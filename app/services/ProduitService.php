@@ -13,23 +13,23 @@ class ProduitService
         string $recherche,
         ?int $categorieId,
         int $limite,
-        int $decalage
+        int $decalage, string $tri = 'nom', string $ordre = 'ASC',
+        string $statut = '', string $dateDu = '', string $dateAu = ''
     ): array {
         return $this->repository->findAll(
             trim($recherche),
             $categorieId,
-            $limite,
-            $decalage
+            $limite, $decalage, $tri, $ordre, $statut, $dateDu, $dateAu
         );
     }
 
     public function compter(
         string $recherche,
-        ?int $categorieId
+        ?int $categorieId, string $statut = '', string $dateDu = '', string $dateAu = ''
     ): int {
         return $this->repository->countAll(
             trim($recherche),
-            $categorieId
+            $categorieId, $statut, $dateDu, $dateAu
         );
     }
 
@@ -188,4 +188,17 @@ class ProduitService
             ];
         }
     }
+   public function findDeleted(): array
+{
+    return $this->repository->findDeleted();
+}
+
+public function reactiver(int $id): bool
+{
+    if ($id <= 0) {
+        throw new InvalidArgumentException("Identifiant invalide.");
+    }
+
+    return $this->repository->reactiver($id);
+}
 }

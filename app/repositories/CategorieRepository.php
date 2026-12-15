@@ -12,8 +12,15 @@ class CategorieRepository
     public function findAll(
         string $recherche = '',
         int $limite = 10,
-        int $decalage = 0
+        int $decalage = 0,
+        string $tri = 'nom',
+        string $ordre = 'ASC',
+        string $dateDu = '',
+        string $dateAu = ''
     ): array {
+        $colonnesTri = ['nom' => 'c.nom', 'date' => 'c.created_at', 'produits' => 'nombre_produits'];
+        $colonneTri = $colonnesTri[$tri] ?? 'c.nom';
+        $ordreSql = strtoupper($ordre) === 'DESC' ? 'DESC' : 'ASC';
         $sql = "
             SELECT c.*,
                    COUNT(p.id) AS nombre_produits
@@ -23,13 +30,18 @@ class CategorieRepository
                 AND p.deleted_at IS NULL
             WHERE c.deleted_at IS NULL
               AND c.nom LIKE :recherche
+        ";
+        $params = [':recherche' => '%' . $recherche . '%'];
+        if ($dateDu !== '') { $sql .= ' AND date(c.created_at) >= :date_du'; $params[':date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(c.created_at) <= :date_au'; $params[':date_au'] = $dateAu; }
+        $sql .= "
             GROUP BY c.id
-            ORDER BY c.nom
+            ORDER BY {$colonneTri} {$ordreSql}
             LIMIT :limite OFFSET :decalage
         ";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->bindValue(':recherche', '%' . $recherche . '%');
+        foreach ($params as $cle => $valeur) { $stmt->bindValue($cle, $valeur); }
         $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
         $stmt->bindValue(':decalage', $decalage, PDO::PARAM_INT);
         $stmt->execute();
@@ -37,19 +49,14 @@ class CategorieRepository
         return $stmt->fetchAll();
     }
 
-    public function countAll(string $recherche = ''): int
+    public function countAll(string $recherche = '', string $dateDu = '', string $dateAu = ''): int
     {
-        $stmt = $this->db->prepare("
-            SELECT COUNT(*)
-            FROM categorie
-            WHERE deleted_at IS NULL
-              AND nom LIKE :recherche
-        ");
-
-        $stmt->execute([
-            'recherche' => '%' . $recherche . '%'
-        ]);
-
+        $sql = "SELECT COUNT(*) FROM categorie WHERE deleted_at IS NULL AND nom LIKE :recherche";
+        $params = ['recherche' => '%' . $recherche . '%'];
+        if ($dateDu !== '') { $sql .= ' AND date(created_at) >= :date_du'; $params['date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(created_at) <= :date_au'; $params['date_au'] = $dateAu; }
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
         return (int) $stmt->fetchColumn();
     }
 

@@ -45,6 +45,9 @@ require_once __DIR__ . '/controllers/EmailVerificationController.php';
 require_once __DIR__ . '/repositories/AuditLogRepository.php';
 require_once __DIR__ . '/services/AuditLogService.php';
 require_once __DIR__ . '/controllers/AuditLogController.php';
+require_once __DIR__ . '/repositories/StockRepository.php';
+require_once __DIR__ . '/services/StockService.php';
+require_once __DIR__ . '/controllers/StockController.php';
 
 $db = getDatabaseConnection();
 
@@ -63,6 +66,7 @@ $auditLogRepository = new AuditLogRepository($db);
 $auditLogService = new AuditLogService($auditLogRepository);
 
 // Utilisateurs
+
 $userRepository = new UserRepository($db);
 
 $authService = new AuthService(
@@ -114,6 +118,15 @@ $commandeRepository = new CommandeRepository($db);
 $commandeService = new CommandeService($commandeRepository);
 $commandeController = new CommandeController($commandeService);
 
+// Module Stock
+$stockRepository = new StockRepository($db);
+
+$stockService = new StockService($stockRepository);
+
+$stockController = new StockController($stockService);
+
+
+
 
 $dashboardRepository = new DashboardRepository($db);
 $dashboardService = new DashboardService($dashboardRepository);
@@ -138,5 +151,6 @@ Flight::set('dashboardController', $dashboardController);
 Flight::set('passwordResetController', $passwordResetController);
 Flight::set('emailVerificationController', $emailVerificationController);
 Flight::set('auditLogController', $auditLogController);
+Flight::set('stockController', $stockController);
 
 Flight::set('flight.views.path', __DIR__ . '/views');

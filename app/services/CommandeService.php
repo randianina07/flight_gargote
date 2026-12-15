@@ -9,9 +9,14 @@ class CommandeService
         $this->repository = $repository;
     }
 
-    public function getAll(bool $gestionnaire, int $utilisateurId): array
+    public function getAll(bool $gestionnaire, int $utilisateurId, string $recherche = '', string $statut = '', string $dateDu = '', string $dateAu = '', string $tri = 'date', string $ordre = 'DESC', int $limite = 20, int $decalage = 0): array
     {
-        return $this->repository->findAll($gestionnaire, $utilisateurId);
+        return $this->repository->findAll($gestionnaire, $utilisateurId, $recherche, $statut, $dateDu, $dateAu, $tri, $ordre, $limite, $decalage);
+    }
+
+    public function compterAll(bool $gestionnaire, int $utilisateurId, string $recherche = '', string $statut = '', string $dateDu = '', string $dateAu = ''): int
+    {
+        return $this->repository->countAll($gestionnaire, $utilisateurId, $recherche, $statut, $dateDu, $dateAu);
     }
 
     public function getById(int $id): ?array

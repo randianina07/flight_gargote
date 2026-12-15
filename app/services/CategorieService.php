@@ -12,18 +12,20 @@ class CategorieService
     public function rechercher(
         string $recherche,
         int $limite,
-        int $decalage
+        int $decalage,
+        string $tri = 'nom', string $ordre = 'ASC',
+        string $dateDu = '', string $dateAu = ''
     ): array {
         return $this->repository->findAll(
             trim($recherche),
             $limite,
-            $decalage
+            $decalage, $tri, $ordre, $dateDu, $dateAu
         );
     }
 
-    public function compter(string $recherche): int
+    public function compter(string $recherche, string $dateDu = '', string $dateAu = ''): int
     {
-        return $this->repository->countAll(trim($recherche));
+        return $this->repository->countAll(trim($recherche), $dateDu, $dateAu);
     }
 
     public function obtenirParId(int $id): ?array

@@ -1,3 +1,4 @@
+
 <?php
 
 class ProduitRepository
@@ -8,12 +9,18 @@ class ProduitRepository
     {
         $this->db = $db;
     }
+
     public function findAll(
         string $recherche = '',
         ?int $categorieId = null,
         int $limite = 10,
-        int $decalage = 0
+        int $decalage = 0,
+        string $tri = 'nom', string $ordre = 'ASC',
+        string $statut = '', string $dateDu = '', string $dateAu = ''
     ): array {
+        $colonnesTri = ['nom' => 'p.nom', 'prix' => 'p.prix', 'stock' => 'stock', 'date' => 'p.created_at'];
+        $colonneTri = $colonnesTri[$tri] ?? 'p.nom';
+        $ordreSql = strtoupper($ordre) === 'DESC' ? 'DESC' : 'ASC';
         $sql = "
             SELECT
                 p.*,
@@ -42,8 +49,11 @@ class ProduitRepository
             $params['categorie_id'] = $categorieId;
         }
 
+        if ($statut !== '' && in_array($statut, ['0','1'], true)) { $sql .= ' AND p.actif = :statut'; $params['statut'] = (int)$statut; }
+        if ($dateDu !== '') { $sql .= ' AND date(p.created_at) >= :date_du'; $params['date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(p.created_at) <= :date_au'; $params['date_au'] = $dateAu; }
         $sql .= "
-            ORDER BY p.nom
+            ORDER BY {$colonneTri} {$ordreSql}
             LIMIT :limite OFFSET :decalage
         ";
 
@@ -65,10 +75,9 @@ class ProduitRepository
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-   
     public function countAll(
         string $recherche = '',
-        ?int $categorieId = null
+        ?int $categorieId = null, string $statut = '', string $dateDu = '', string $dateAu = ''
     ): int {
         $sql = "
             SELECT COUNT(*)
@@ -92,6 +101,9 @@ class ProduitRepository
             $params['categorie_id'] = $categorieId;
         }
 
+        if ($statut !== '' && in_array($statut, ['0','1'], true)) { $sql .= ' AND p.actif = :statut'; $params['statut'] = (int)$statut; }
+        if ($dateDu !== '') { $sql .= ' AND date(p.created_at) >= :date_du'; $params['date_du'] = $dateDu; }
+        if ($dateAu !== '') { $sql .= ' AND date(p.created_at) <= :date_au'; $params['date_au'] = $dateAu; }
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
 
@@ -120,7 +132,6 @@ class ProduitRepository
         return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
-
     public function findCategories(): array
     {
         $stmt = $this->db->query("
@@ -132,7 +143,6 @@ class ProduitRepository
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-
 
     public function categorieExiste(int $id): bool
     {
@@ -210,7 +220,6 @@ class ProduitRepository
         }
     }
 
-  
     public function update(int $id, array $data): bool
     {
         $stmt = $this->db->prepare("
@@ -247,5 +256,37 @@ class ProduitRepository
         ");
 
         return $stmt->execute(['id' => $id]);
+    }
+
+    public function reactiver(int $id): bool
+    {
+        $stmt = $this->db->prepare("
+            UPDATE produit
+            SET actif = 1,
+                deleted_at = NULL,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = :id
+              AND deleted_at IS NOT NULL
+        ");
+
+        $stmt->execute(['id' => $id]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    public function findDeleted(): array
+    {
+        $stmt = $this->db->query("
+            SELECT
+                p.*,
+                c.nom AS categorie_nom
+            FROM produit p
+            INNER JOIN categorie c
+                ON c.id = p.categorie_id
+            WHERE p.deleted_at IS NOT NULL
+            ORDER BY p.nom
+        ");
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

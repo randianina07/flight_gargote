@@ -146,6 +146,7 @@ $params = [
 </head>
 
 <body>
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 
 <div class="container">
 
@@ -362,7 +363,7 @@ $params = [
     </table>
 
     <!-- Pagination -->
-    <?php if ($totalPages > 1): ?>
+    <?php if (($total ?? 0) > 0): ?>
         <div class="pagination">
 
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
@@ -385,6 +386,6 @@ $params = [
     <?php endif; ?>
 
 </div>
-
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

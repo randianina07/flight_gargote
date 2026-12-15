@@ -330,6 +330,70 @@ Flight::route('POST /commandes/@id:[0-9]+/modifier', function ($id) {
 Flight::route('POST /commandes/@id:[0-9]+/statut', function ($id) {
     Flight::get('commandeController')->changerStatut((int) $id);
 });
+// =====================================================
+// MODULE STOCK
+// Gestionnaire et administrateur uniquement
+// =====================================================
+
+// Liste des stocks
+Flight::route('GET /stocks', function () {
+    AuthMiddleware::requireRole([
+        'GESTIONNAIRE',
+        'ADMINISTRATEUR'
+    ]);
+
+    Flight::get('stockController')->index();
+});
+
+// Formulaire de gestion d'un stock
+Flight::route('GET /stocks/@id:[0-9]+/modifier', function ($id) {
+    AuthMiddleware::requireRole([
+        'GESTIONNAIRE',
+        'ADMINISTRATEUR'
+    ]);
+
+    Flight::get('stockController')->editForm((int) $id);
+});
+
+// Modifier le seuil d'alerte
+Flight::route('POST /stocks/@id:[0-9]+/seuil', function ($id) {
+    AuthMiddleware::requireRole([
+        'GESTIONNAIRE',
+        'ADMINISTRATEUR'
+    ]);
+
+    Flight::get('stockController')->updateSeuil((int) $id);
+});
+
+// Enregistrer une entrée ou une sortie
+Flight::route('POST /stocks/@id:[0-9]+/mouvement', function ($id) {
+    AuthMiddleware::requireRole([
+        'GESTIONNAIRE',
+        'ADMINISTRATEUR'
+    ]);
+
+    Flight::get('stockController')->mouvement((int) $id);
+});
+
+// Historique des mouvements
+Flight::route('GET /stocks/mouvements', function () {
+    AuthMiddleware::requireRole([
+        'GESTIONNAIRE',
+        'ADMINISTRATEUR'
+    ]);
+
+    Flight::get('stockController')->historique();
+});
+
+Flight::route('GET /produits/supprimes', function () {
+    AuthMiddleware::requirePermission('produits.gerer');
+    Flight::get('produitController')->deleted();
+});
+
+Flight::route('POST /produits/@id/reactiver', function ($id) {
+    AuthMiddleware::requirePermission('produits.gerer');
+    Flight::get('produitController')->reactiver((int) $id);
+});
 
 // Mot de passe oublié
 Flight::route('GET /forgot-password', function () {
