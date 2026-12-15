@@ -9,7 +9,7 @@
 
     body {
         font-family: Arial, sans-serif;
-        background: linear-gradient(135deg, #e8f5e9, #f3f4f6);
+        background: linear-gradient(135deg, #fff1dc, #f3f6fa);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -29,7 +29,7 @@
 
     h2 {
         text-align: center;
-        color: #198754;
+        color: #294b66;
         margin-bottom: 25px;
         font-size: 28px;
     }
@@ -53,7 +53,7 @@
     }
 
     input:focus {
-        border-color: #198754;
+        border-color: #294b66;
         box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
     }
 
@@ -61,7 +61,7 @@
         width: 100%;
         padding: 13px;
         margin-top: 22px;
-        background: #198754;
+        background: #294b66;
         color: white;
         border: none;
         border-radius: 8px;
@@ -72,7 +72,7 @@
     }
 
     button:hover {
-        background: #146c43;
+        background: #20364b;
     }
 
     button:disabled {
@@ -90,8 +90,8 @@
 
     .success {
         padding: 12px;
-        color: #166534;
-        background: #dcfce7;
+        color: #20364b;
+        background: #fff1dc;
         border-radius: 8px;
         font-size: 14px;
     }
@@ -104,7 +104,7 @@
     }
 
     a {
-        color: #198754;
+        color: #294b66;
         text-decoration: none;
         font-weight: bold;
     }
@@ -120,13 +120,13 @@
         margin-top: 20px;
         padding: 25px;
         background: #fff;
-        border: 1px solid #f0c36d;
+        border: 1px solid #f2d5a8;
         border-radius: 16px;
         box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
     }
 
     .verification-box h3 {
-        color: #9a6700;
+        color: #8d5814;
         margin-top: 0;
         font-size: 18px;
     }
@@ -138,11 +138,11 @@
     }
 
     .verification-box button {
-        background: #d97706;
+        background: #f2a23a;
     }
 
     .verification-box button:hover {
-        background: #b45309;
+        background: #d88a25;
     }
 
     @media (max-width: 480px) {

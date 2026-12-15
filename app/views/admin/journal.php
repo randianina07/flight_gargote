@@ -28,109 +28,13 @@ $params = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Journal des actions</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            padding: 30px;
-            color: #1e293b;
-        }
 
-        .container {
-            max-width: 1250px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.08);
-        }
-
-        h1 {
-            color: #1e40af;
-        }
-
-        .filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 25px 0;
-        }
-
-        input, select, button {
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #e2e8f0;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        th {
-            background: #eff6ff;
-        }
-
-        .action {
-            font-weight: bold;
-            color: #1d4ed8;
-        }
-
-        .pagination {
-            display: flex;
-            gap: 8px;
-            margin-top: 25px;
-        }
-
-        .pagination a {
-            padding: 8px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            text-decoration: none;
-            color: #2563eb;
-        }
-
-        .pagination a.active {
-            background: #2563eb;
-            color: white;
-        }
-
-        .empty {
-            text-align: center;
-            padding: 30px;
-        }
-
-        .top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .top a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-    </style>
 </head>
 
 <body>
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 
-<div class="container">
+<div class="container-fluid">
 
     <div class="top">
         <h1>Journal des actions sensibles</h1>
@@ -142,9 +46,9 @@ $params = [
         <strong><?= (int) ($total ?? 0) ?></strong>
     </p>
 
-    <form method="GET" action="/admin/journal" class="filters">
+    <form method="GET" action="/admin/journal" class="card card-body mb-4"><div class="row g-2 align-items-end">
 
-        <select name="action">
+        <div class="col-md-3"><select name="action" class="form-select">
             <option value="">Toutes les actions</option>
 
             <?php foreach ($actions as $action): ?>
@@ -153,9 +57,9 @@ $params = [
                     <?= $e($action) ?>
                 </option>
             <?php endforeach; ?>
-        </select>
+        </select></div>
 
-        <select name="user">
+        <div class="col-md-3"><select name="user" class="form-select">
             <option value="">Tous les utilisateurs</option>
 
             <?php foreach ($users as $user): ?>
@@ -165,23 +69,22 @@ $params = [
                     <?= $e($user['actor_name']) ?>
                 </option>
             <?php endforeach; ?>
-        </select>
+        </select></div>
 
-        <label>Du :</label>
-        <input type="date" name="date_from"
-            value="<?= $e($filters['date_from'] ?? '') ?>">
+        <div class="col-md-2"><label class="form-label">Du :</label>
+        <input class="form-control" type="date" name="date_from"
+            value="<?= $e($filters['date_from'] ?? '') ?>"></div>
 
-        <label>Au :</label>
-        <input type="date" name="date_to"
-            value="<?= $e($filters['date_to'] ?? '') ?>">
+        <div class="col-md-2"><label class="form-label">Au :</label>
+        <input class="form-control" type="date" name="date_to"
+            value="<?= $e($filters['date_to'] ?? '') ?>"></div>
 
-        <button type="submit">Filtrer</button>
+        <div class="col-12"><button type="submit" class="btn btn-primary">Filtrer</button>
+        <a class="btn btn-outline-secondary" href="/admin/journal">Réinitialiser</a></div>
 
-        <a href="/admin/journal">Réinitialiser</a>
+    </div></form>
 
-    </form>
-
-    <table>
+    <div class="card"><div class="card-body table-responsive"><table class="table table-hover align-middle">
         <thead>
             <tr>
                 <th>Date</th>
@@ -226,10 +129,10 @@ $params = [
         <?php endif; ?>
 
         </tbody>
-    </table>
+    </table></div></div>
 
     <?php if ($totalPages > 1): ?>
-        <div class="pagination">
+        <div class="d-flex flex-wrap gap-2 mt-3">
 
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
 
@@ -239,7 +142,7 @@ $params = [
                 ?>
 
                 <a href="<?= $e($url) ?>"
-                   class="<?= $page === $i ? 'active' : '' ?>">
+                   class="btn btn-sm <?= $page === $i ? 'btn-primary' : 'btn-outline-secondary' ?>">
                     <?= $i ?>
                 </a>
 
@@ -249,6 +152,6 @@ $params = [
     <?php endif; ?>
 
 </div>
-
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>

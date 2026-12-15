@@ -161,9 +161,11 @@ Cette règle permet de vérifier que l'adresse e-mail appartient bien à l'utili
 
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
-| Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
+| Étape | Outil utilisé | Demande faite | Vérification effectuée | Modifications apportées |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Étape 1 | ChatGPT | Gestion des jetons sécurisés et de leur expiration | Test du lien et de son utilisation unique | Implémentation du jeton dans le code |
+| Étape 2 | ChatGPT | Gestion de la vérification et du changement d'e-mail | Test des liens et des accès | Utilisation de `email_verified_at` et `pending_email` |
+| Étape 3 | ChatGPT | Création du journal d'audit avec filtres et pagination | Vérification des accès et des actions enregistrées | Adaptation des repositories, services, contrôleurs et vues |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 

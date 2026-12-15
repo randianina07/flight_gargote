@@ -17,7 +17,7 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 
     body {
         font-family: Arial, sans-serif;
-        background: linear-gradient(135deg, #e8f5e9, #f3f4f6);
+        background: linear-gradient(135deg, #fff1dc, #f3f6fa);
         display: flex;
         justify-content: center;
         align-items: center;
@@ -37,7 +37,7 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 
     h2 {
         text-align: center;
-        color: #198754;
+        color: #294b66;
         margin-bottom: 20px;
         font-size: 27px;
     }
@@ -69,7 +69,7 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 
     input:focus {
-        border-color: #198754;
+        border-color: #294b66;
         box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.12);
     }
 
@@ -77,7 +77,7 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
         width: 100%;
         padding: 13px;
         margin-top: 22px;
-        background: #198754;
+        background: #294b66;
         color: white;
         border: none;
         border-radius: 8px;
@@ -88,7 +88,7 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 
     button:hover {
-        background: #146c43;
+        background: #20364b;
     }
 
     button:disabled {
@@ -97,8 +97,8 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 
     .message {
-        background: #dcfce7;
-        color: #166534;
+        background: #fff1dc;
+        color: #20364b;
         padding: 12px;
         border-radius: 8px;
         font-size: 14px;
@@ -116,7 +116,7 @@ $e = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
         display: block;
         text-align: center;
         margin-top: 22px;
-        color: #198754;
+        color: #294b66;
         text-decoration: none;
         font-weight: bold;
         font-size: 14px;

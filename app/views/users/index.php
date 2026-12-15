@@ -142,6 +142,116 @@ $params = [
             background: #fee2e2;
             color: #991b1b;
         }
+
+        .top-actions { 
+            display:flex; 
+            justify-content:flex-end; 
+            gap:10px; 
+            margin: 0 0 18px; 
+        }
+        
+        .top-actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #176b45;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .top-actions a:hover {
+            background: #105638;
+        }
+
+        .filters button,
+        .action-buttons button {
+            border-radius: 999px;
+            padding: 9px 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .filters button {
+            background: #176b45;
+        }
+
+        .filters button:hover {
+            background: #105638;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            min-width: 260px;
+        }
+
+        .action-buttons form {
+            display: inline-flex;
+            margin: 0;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 0;
+            border-radius: 999px;
+            padding: 8px 12px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-edit {
+            background: #2563eb;
+        }
+
+        .btn-role {
+            background: #64748b;
+        }
+
+        .btn-status {
+            background: #d97706;
+        }
+
+        .btn-delete {
+            background: #b45309;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .action-buttons a:hover,
+        .action-buttons button:hover {
+            filter: brightness(.9);
+            transform: translateY(-1px);
+        }
+
+        .action-buttons select {
+            max-width: 145px;
+            padding: 8px 10px;
+            border-radius: 9px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 1000px;
+            }
+        }
     </style>
 </head>
 
@@ -222,11 +332,7 @@ $params = [
     </form>
 
     <div class="top-actions">
-        <a href="/admin/utilisateurs/nouveau">+ Créer un utilisateur</a>
-        <a href="/profile">Mon profil</a>
-        <?php include __DIR__ . '/../partials/logout.php'; ?>
-        <a href="/dashboard">Tableau de bord</a>
-        <a href="/admin/journal">Journal des actions</a>
+        <a href="/admin/utilisateurs/nouveau"><span aria-hidden="true">＋</span> Créer un utilisateur</a>
     </div>
 
 
@@ -250,7 +356,7 @@ $params = [
         <?php if (empty($users)): ?>
 
             <tr>
-                <td colspan="7" class="empty">
+                <td colspan="8" class="empty">
                     Aucun utilisateur trouvé.
                 </td>
             </tr>
@@ -282,9 +388,8 @@ $params = [
                         </span>
                     </td>
                     <td>
-                        <a href="/admin/utilisateurs/<?= (int)$user['id'] ?>/modifier">
-                            Modifier
-                        </a>
+                        <div class="action-buttons">
+                        <a class="btn-edit" title="Modifier cet utilisateur" href="/admin/utilisateurs/<?= (int)$user['id'] ?>/modifier">✎ Modifier</a>
 
                         <form method="POST"
                             action="/admin/utilisateurs/<?= (int)$user['id'] ?>/role"
@@ -310,7 +415,7 @@ $params = [
                                 </option>
                             </select>
 
-                            <button type="submit">Changer le rôle</button>
+                            <button class="btn-role" type="submit" title="Enregistrer le nouveau rôle">♙ Rôle</button>
                         </form>
 
                         <form method="POST"
@@ -323,20 +428,9 @@ $params = [
                             <input type="hidden" name="statut"
                                 value="<?= $user['statut'] === 'Actif' ? 'Inactif' : 'Actif' ?>">
 
-                            <button type="submit">
-                                <?= $user['statut'] === 'Actif' ? 'Désactiver' : 'Activer' ?>
+                            <button class="btn-status" type="submit">
+                                <?= $user['statut'] === 'Actif' ? '⏸ Désactiver' : '▶ Activer' ?>
                             </button>
-                        </form>
-
-                        <form method="POST"
-                            action="/admin/utilisateurs/<?= (int)$user['id'] ?>/supprimer"
-                            style="display:inline"
-                            onsubmit="return confirm('Voulez-vous vraiment désactiver ce compte ? Son historique sera conservé.');">
-
-                            <input type="hidden" name="csrf_token"
-                                value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
-
-                            <button type="submit">Supprimer</button>
                         </form>
 
                         <form method="POST"
@@ -348,11 +442,9 @@ $params = [
                                 name="csrf_token"
                                 value="<?= $e($_SESSION['csrf_token'] ?? '') ?>">
 
-                            <button type="submit"
-                                style="background:#dc2626;">
-                                Supprimer définitivement
-                            </button>
+                            <button class="btn-danger" type="submit" title="Suppression définitive">✕ Supprimer</button>
                         </form>
+                        </div>
                     </td>
                 </tr>
             <?php endforeach; ?>

@@ -22,6 +22,7 @@ $menu = [
     ['label' => 'Gestion du stock', 'url' => '/stocks', 'icon' => '▥', 'show' => in_array($role, ['GESTIONNAIRE', 'ADMINISTRATEUR'], true)],
     ['label' => 'Mouvements', 'url' => '/stocks/mouvements', 'icon' => '↕', 'show' => in_array($role, ['GESTIONNAIRE', 'ADMINISTRATEUR'], true)],
     ['label' => 'Utilisateurs', 'url' => '/admin/utilisateurs', 'icon' => '♧', 'show' => $role === 'ADMINISTRATEUR'],
+    ['label' => 'Journal', 'url' => '/admin/journal', 'icon' => '▤', 'show' => $role === 'ADMINISTRATEUR'],
 ];
 $pageTitles = [
     '/dashboard' => 'Tableau de bord', '/clients' => 'Gestion des clients',

@@ -21,38 +21,50 @@ $titresGraphique = [
     <title>Tableau de bord commercial</title>
     <link rel="stylesheet" href="/css/bootstrap.min.css">
     <style>
-        body { background: #f5f6fa; }
-        .card { border: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
-        .indicateur .valeur { font-size: 1.8rem; font-weight: 700; }
-        .graphique { width: 100%; height: auto; }
-        .graphique .barre { fill: #0d6efd; }
-        .graphique .barre:hover { fill: #0a58ca; }
-        .graphique .barre.autre { fill: #adb5bd; }
-        .graphique text { font-size: 11px; fill: #6c757d; }
-        .graphique .grille { stroke: #e9ecef; }
-        .barre-produit { height: 8px; background: #0d6efd; border-radius: 4px; }
+        .indicateur .valeur { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+        }
+
+        .graphique { 
+            width: 100%; 
+            height: auto; 
+        }
+
+        .graphique .barre { 
+            fill: #294b66; 
+        }
+
+        .graphique .barre:hover { 
+            fill: #f2a23a; 
+        }
+
+        .graphique .barre.autre { 
+            fill: #adb5bd;
+        }
+
+        .graphique text { 
+            font-size: 11px; 
+            fill: #6c757d; 
+        }
+
+        .graphique .grille { 
+            stroke: #e9ecef; 
+        }
+
+        .barre-produit { 
+            height: 8px; 
+            background: #f2a23a; 
+            border-radius: 4px; 
+        }
     </style>
 </head>
 <body>
+<?php require dirname(__DIR__) . '/layouts/app-start.php'; ?>
 
-<div class="container my-5">
+<div class="container-fluid">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <h1 class="h3 mb-0">Tableau de bord commercial</h1>
-
-        <div class="d-flex align-items-center gap-3">
-            <?php if ($role === 'GESTIONNAIRE'): ?>
-                <a href="/commandes">Commandes</a>
-                <a href="/clients">Clients</a>
-                <a href="/produits">Produits</a>
-                <a href="/categories">Catégories</a>
-            <?php else: ?>
-                <a href="<?= $e(AuthMiddleware::homeUrl()) ?>">← Retour</a>
-            <?php endif; ?>
-            <a href="/profile">Mon profil</a>
-            <?php include __DIR__ . '/../partials/logout.php'; ?>
-        </div>
-    </div>
+    <h1 class="h3 mb-4">Tableau de bord commercial</h1>
 
     <!-- Filtres -->
     <form method="GET" action="/dashboard" class="card card-body mb-4">
@@ -202,6 +214,6 @@ $titresGraphique = [
     <?php endif; ?>
 
 </div>
-
+<?php require dirname(__DIR__) . '/layouts/app-end.php'; ?>
 </body>
 </html>
