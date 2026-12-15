@@ -10,8 +10,9 @@ function e($valeur): string
     return htmlspecialchars((string) ($valeur ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
-$message = $_SESSION['message'] ?? null;
-unset($_SESSION['message']);
+$message = $_SESSION['success'] ?? $_SESSION['message'] ?? null;
+$erreur = $_SESSION['error'] ?? null;
+unset($_SESSION['success'], $_SESSION['message'], $_SESSION['error']);
 
 $statut = $commande['statut_code'] ?? '';
 
@@ -75,8 +76,14 @@ $couleur = $couleurs[$statut] ?? 'secondary';
     </div>
 
     <?php if ($message): ?>
-        <div class="alert alert-info">
+        <div class="alert alert-success">
             <?= e($message) ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($erreur): ?>
+        <div class="alert alert-danger">
+            <?= e($erreur) ?>
         </div>
     <?php endif; ?>
 
@@ -233,85 +240,53 @@ $couleur = $couleurs[$statut] ?? 'secondary';
     ): ?>
 
         <div class="card shadow-sm mb-4">
-
             <div class="card-header">
                 <h5 class="mb-0">Changer le statut</h5>
             </div>
-
             <div class="card-body">
-
-                <form
-                    method="POST"
-                    action="/commandes/<?= (int) $commande['id'] ?>/statut"
-                >
-
-                    <input
-                        type="hidden"
-                        name="csrf_token"
-                        value="<?= e($_SESSION['csrf_token'] ?? '') ?>"
-                    >
+                <form method="POST" action="/commandes/<?= (int) $commande['id'] ?>/statut">
+                    <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
 
                     <div class="mb-3">
+                        <label for="commentaire_statut" class="form-label">Commentaire (facultatif)</label>
+                        <textarea name="commentaire" id="commentaire_statut"
+                            class="form-control" rows="2" maxlength="500"
+                            placeholder="Motif du changement de statut..."></textarea>
+                    </div>
 
-                        <label for="statut_id" class="form-label">
-                            Nouveau statut
-                        </label>
-
-                        <select
-                            name="statut_id"
-                            id="statut_id"
-                            class="form-select"
-                            required
-                        >
-
-                            <option value="">
-                                Choisir un statut
-                            </option>
-
-                            <?php
-                            $statutsAutorises = $statut === 'EN_ATTENTE'
-                                ? ['EN_PREPARATION', 'ANNULEE']
-                                : ['TERMINEE', 'ANNULEE'];
-                            ?>
-
+                    <p class="mb-2">Choisissez directement le nouveau statut :</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <?php if ($statut === 'EN_ATTENTE'): ?>
                             <?php foreach ($statuts as $s): ?>
-
-                                <?php if (in_array($s['code'], $statutsAutorises, true)): ?>
-
-                                    <option value="<?= (int) $s['id'] ?>">
-                                        <?= e($s['libelle']) ?>
-                                    </option>
-
+                                <?php if ($s['code'] === 'EN_PREPARATION'): ?>
+                                    <button type="submit" name="statut_id" value="<?= (int) $s['id'] ?>"
+                                        class="btn btn-primary">
+                                        Démarrer la préparation
+                                    </button>
+                                <?php elseif ($s['code'] === 'ANNULEE'): ?>
+                                    <button type="submit" name="statut_id" value="<?= (int) $s['id'] ?>"
+                                        class="btn btn-outline-danger">
+                                        Annuler la commande
+                                    </button>
                                 <?php endif; ?>
-
                             <?php endforeach; ?>
-
-                        </select>
-
+                        <?php elseif ($statut === 'EN_PREPARATION'): ?>
+                            <?php foreach ($statuts as $s): ?>
+                                <?php if ($s['code'] === 'TERMINEE'): ?>
+                                    <button type="submit" name="statut_id" value="<?= (int) $s['id'] ?>"
+                                        class="btn btn-success">
+                                        Marquer comme terminée
+                                    </button>
+                                <?php elseif ($s['code'] === 'ANNULEE'): ?>
+                                    <button type="submit" name="statut_id" value="<?= (int) $s['id'] ?>"
+                                        class="btn btn-outline-danger">
+                                        Annuler la commande
+                                    </button>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
                     </div>
-
-                    <div class="mb-3">
-
-                        <label for="commentaire_statut" class="form-label">
-                            Commentaire
-                        </label>
-
-                        <textarea
-                            name="commentaire"
-                            id="commentaire_statut"
-                            class="form-control"
-                            rows="2"
-                            placeholder="Motif du changement de statut..."
-                        ></textarea>
-
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">
-                        Enregistrer le nouveau statut
-                    </button>
-
                 </form>
-
             </div>
         </div>
 

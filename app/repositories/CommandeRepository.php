@@ -470,7 +470,7 @@ class CommandeRepository
             INNER JOIN users u
                 ON u.id = h.utilisateur_id
             WHERE h.commande_id = :commande_id
-            ORDER BY h.date_changement DESC, h.id DESC
+            ORDER BY h.date_changement ASC, h.id ASC
         ");
 
         $stmt->execute(['commande_id' => $commandeId]);
