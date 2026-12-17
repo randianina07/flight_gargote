@@ -15,6 +15,7 @@ class Commande
 
     private array $lignes = [];
 
+ 
     public function __construct(
         string $numero = '',
         ?int $client_id = null,

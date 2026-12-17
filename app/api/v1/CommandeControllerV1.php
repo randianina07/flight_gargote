@@ -11,26 +11,26 @@ class CommandeControllerV1
         $this->db = $db;
     }
 
-    /* =====================================================
-       EN-TÊTES DE DÉPRÉCIATION V1
-    ===================================================== */
-
     private function ajouterHeadersDeprecation(): void
     {
         header('Deprecation: true');
         header('Sunset: Wed, 30 Jun 2027 23:59:59 GMT');
         header('Link: </api/v2>; rel="successor-version"');
     }
-
-    /* =====================================================
-       RÉPONSE JSON
-    ===================================================== */
-
     private function repondre(
         array $donnees,
         int $code = 200
     ): void {
-        Flight::json($donnees, $code);
+        http_response_code($code);
+
+        header('Content-Type: application/json; charset=utf-8');
+
+        echo json_encode(
+            $donnees,
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR
+        );
+
+        exit;
     }
 
     private function erreur(
@@ -41,6 +41,7 @@ class CommandeControllerV1
             'erreur' => $message
         ], $code);
     }
+
 
     /* =====================================================
        UTILISATEUR CONNECTÉ
@@ -134,7 +135,7 @@ class CommandeControllerV1
        AFFICHER UNE COMMANDE
     ===================================================== */
 
-    public function show(int $id): void
+    public function show( $id): void
     {
         $this->ajouterHeadersDeprecation();
 
@@ -163,7 +164,7 @@ class CommandeControllerV1
             if (
                 !$this->estGestionnaire($utilisateur)
                 && (int) $commande['utilisateur_id']
-                    !== (int) $utilisateur['id']
+                !== (int) $utilisateur['id']
             ) {
                 $this->erreur('Accès interdit.', 403);
                 return;
@@ -172,6 +173,12 @@ class CommandeControllerV1
             $this->repondre($commande);
 
         } catch (Throwable $e) {
+            error_log(
+                'ERREUR API SHOW COMMANDE : ' . $e->getMessage()
+                . ' dans ' . $e->getFile()
+                . ' ligne ' . $e->getLine()
+            );
+
             $this->erreur(
                 'Erreur lors de la récupération de la commande.',
                 500
@@ -257,7 +264,7 @@ class CommandeControllerV1
             if (
                 !$this->estGestionnaire($utilisateur)
                 && (int) $commande['utilisateur_id']
-                    !== (int) $utilisateur['id']
+                !== (int) $utilisateur['id']
             ) {
                 $this->erreur('Accès interdit.', 403);
                 return;
@@ -344,3 +351,4 @@ class CommandeControllerV1
         }
     }
 }
+
