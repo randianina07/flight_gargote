@@ -10,7 +10,41 @@ class CommandeControllerV1
     {
         $this->db = $db;
     }
- 
+
+    /* =====================================================
+       EN-TÊTES DE DÉPRÉCIATION V1
+    ===================================================== */
+
+    private function ajouterHeadersDeprecation(): void
+    {
+        header('Deprecation: true');
+        header('Sunset: Wed, 30 Jun 2027 23:59:59 GMT');
+        header('Link: </api/v2>; rel="successor-version"');
+    }
+
+    /* =====================================================
+       RÉPONSE JSON
+    ===================================================== */
+
+    private function repondre(
+        array $donnees,
+        int $code = 200
+    ): void {
+        Flight::json($donnees, $code);
+    }
+
+    private function erreur(
+        string $message,
+        int $code
+    ): void {
+        $this->repondre([
+            'erreur' => $message
+        ], $code);
+    }
+
+    /* =====================================================
+       UTILISATEUR CONNECTÉ
+    ===================================================== */
 
     private function utilisateurConnecte(): ?array
     {
@@ -60,13 +94,13 @@ class CommandeControllerV1
 
     public function index(): void
     {
-       
+        $this->ajouterHeadersDeprecation();
 
         try {
             $utilisateur = $this->utilisateurConnecte();
 
             if (!$utilisateur) {
-               
+                $this->erreur('Authentification requise.', 401);
                 return;
             }
 
@@ -85,10 +119,13 @@ class CommandeControllerV1
                 0
             );
 
-           
+            $this->repondre($commandes);
 
         } catch (Throwable $e) {
-          throw $e;
+            $this->erreur(
+                'Erreur lors de la récupération des commandes.',
+                500
+            );
         }
     }
 
@@ -99,25 +136,25 @@ class CommandeControllerV1
 
     public function show(int $id): void
     {
-       
+        $this->ajouterHeadersDeprecation();
 
         try {
             $utilisateur = $this->utilisateurConnecte();
 
             if (!$utilisateur) {
-               
+                $this->erreur('Authentification requise.', 401);
                 return;
             }
 
             if ($id <= 0) {
-               
+                $this->erreur('Identifiant invalide.', 400);
                 return;
             }
 
             $commande = Commande::trouver($this->db, $id);
 
             if (!$commande) {
-               
+                $this->erreur('Commande introuvable.', 404);
                 return;
             }
 
@@ -128,14 +165,17 @@ class CommandeControllerV1
                 && (int) $commande['utilisateur_id']
                     !== (int) $utilisateur['id']
             ) {
-              
+                $this->erreur('Accès interdit.', 403);
                 return;
             }
 
-            Flight::json($commande, 200);
+            $this->repondre($commande);
 
         } catch (Throwable $e) {
-           throw $e;
+            $this->erreur(
+                'Erreur lors de la récupération de la commande.',
+                500
+            );
         }
     }
 
@@ -146,13 +186,13 @@ class CommandeControllerV1
 
     public function store(): void
     {
-       
+        $this->ajouterHeadersDeprecation();
 
         try {
             $utilisateur = $this->utilisateurConnecte();
 
             if (!$utilisateur) {
-               
+                $this->erreur('Authentification requise.', 401);
                 return;
             }
 
@@ -166,16 +206,22 @@ class CommandeControllerV1
 
             $commande = Commande::trouver($this->db, $id);
 
-             Flight::json($commande, 201);
+            $this->repondre($commande ?? [
+                'message' => 'Commande créée.',
+                'id' => $id
+            ], 201);
 
         } catch (InvalidArgumentException $e) {
-           throw $e;
+            $this->erreur($e->getMessage(), 400);
 
         } catch (RuntimeException $e) {
-           throw $e;
+            $this->erreur($e->getMessage(), 400);
 
         } catch (Throwable $e) {
-            throw $e;
+            $this->erreur(
+                'Erreur lors de la création de la commande.',
+                500
+            );
         }
     }
 
@@ -186,25 +232,25 @@ class CommandeControllerV1
 
     public function update(int $id): void
     {
-       
+        $this->ajouterHeadersDeprecation();
 
         try {
             $utilisateur = $this->utilisateurConnecte();
 
             if (!$utilisateur) {
-               
+                $this->erreur('Authentification requise.', 401);
                 return;
             }
 
             if ($id <= 0) {
-                
+                $this->erreur('Identifiant invalide.', 400);
                 return;
             }
 
             $commande = Commande::trouver($this->db, $id);
 
             if (!$commande) {
-                
+                $this->erreur('Commande introuvable.', 404);
                 return;
             }
 
@@ -213,7 +259,7 @@ class CommandeControllerV1
                 && (int) $commande['utilisateur_id']
                     !== (int) $utilisateur['id']
             ) {
-              
+                $this->erreur('Accès interdit.', 403);
                 return;
             }
 
@@ -231,16 +277,19 @@ class CommandeControllerV1
                 $id
             );
 
-           
+            $this->repondre($commandeModifiee);
 
         } catch (InvalidArgumentException $e) {
-           throw $e;
+            $this->erreur($e->getMessage(), 400);
 
         } catch (RuntimeException $e) {
-            
+            $this->erreur($e->getMessage(), 409);
 
         } catch (Throwable $e) {
-           
+            $this->erreur(
+                'Erreur lors de la modification de la commande.',
+                500
+            );
         }
     }
 
@@ -251,42 +300,47 @@ class CommandeControllerV1
 
     public function destroy(int $id): void
     {
-       
+        $this->ajouterHeadersDeprecation();
 
         try {
             $utilisateur = $this->utilisateurConnecte();
 
             if (!$utilisateur) {
-               
+                $this->erreur('Authentification requise.', 401);
                 return;
             }
 
             if ($id <= 0) {
-                
+                $this->erreur('Identifiant invalide.', 400);
                 return;
             }
 
             // Seul le gestionnaire ou l'administrateur
             // peut supprimer une commande.
             if (!$this->estGestionnaire($utilisateur)) {
-              
+                $this->erreur('Accès interdit.', 403);
                 return;
             }
 
             $supprimee = Commande::supprimer($this->db, $id);
 
             if (!$supprimee) {
-                
+                $this->erreur('Commande introuvable.', 404);
                 return;
             }
 
-           
+            $this->repondre([
+                'message' => 'Commande supprimée avec succès.'
+            ]);
 
         } catch (RuntimeException $e) {
-        
+            $this->erreur($e->getMessage(), 409);
 
         } catch (Throwable $e) {
-          
+            $this->erreur(
+                'Erreur lors de la suppression de la commande.',
+                500
+            );
         }
     }
 }
