@@ -42,3 +42,42 @@ Flight::route(
     'DELETE /api/v1/commandes/@id:[0-9]+',
     [$commandeControllerV1, 'destroy']
 );
+
+// =====================================================
+// API VERSION 2
+// =====================================================
+
+require_once __DIR__ . '/v2/CommandePresenterV2.php';
+require_once __DIR__ . '/v2/CommandeControllerV2.php';
+
+$commandeControllerV2 = new CommandeControllerV2($db);
+
+// GET : Liste des commandes
+Flight::route(
+    'GET /api/v2/commandes',
+    [$commandeControllerV2, 'index']
+);
+
+// GET : Une commande
+Flight::route(
+    'GET /api/v2/commandes/@id:[0-9]+',
+    [$commandeControllerV2, 'show']
+);
+
+// POST : Créer une commande
+Flight::route(
+    'POST /api/v2/commandes',
+    [$commandeControllerV2, 'store']
+);
+
+// PUT : Modifier une commande
+Flight::route(
+    'PUT /api/v2/commandes/@id:[0-9]+',
+    [$commandeControllerV2, 'update']
+);
+
+// DELETE : Supprimer une commande
+Flight::route(
+    'DELETE /api/v2/commandes/@id:[0-9]+',
+    [$commandeControllerV2, 'destroy']
+);
