@@ -31,3 +31,4 @@ class AuditLogController
         Flight::render('admin/journal.php', $data);
     }
 }
+
