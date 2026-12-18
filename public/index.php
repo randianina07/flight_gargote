@@ -30,6 +30,15 @@ require_once __DIR__ . '/../app/bootstrap.php';
 require_once __DIR__ . '/../app/routes.php';
 
 Flight::map('notFound', function () {
+    $url = Flight::request()->url;
+
+    if (str_starts_with($url, '/api')) {
+        Flight::json([
+            'erreur' => 'Route introuvable'
+        ], 404);
+
+        return;
+    }
 
     http_response_code(404);
 
